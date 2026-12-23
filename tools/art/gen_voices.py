@@ -1,7 +1,7 @@
 """Generate every voice line with VoiceStudio (local MCP server, VoxCPM2 engine — commercial OK).
 
 Reads script/voice/lines.csv (exported from the game, so file names match what the game looks for) and writes
-assets/audio/voice/<id>.ogg. A designed voice is only a description, so VoxCPM2 re-imagines the speaker on every
+assets/audio/voice/<speaker>/<id>.ogg. A designed voice is only a description, so VoxCPM2 re-imagines the speaker on every
 line; to keep each character's voice identical, every character gets ONE reference sample (art/src/voice_refs/<who>.wav,
 the Detective's is the take you approved) and is cloned from it. All lines are generated from the clone.
 Lines that already have a file are skipped, so the script can be stopped and re-run at any time.
@@ -17,6 +17,8 @@ import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # project root (tools/art/..)
 CSV = os.path.join(ROOT, 'script', 'voice', 'lines.csv')
 OUT = os.path.join(ROOT, 'assets', 'audio', 'voice')
+def out_path(f):                                       # one folder per character: assets/audio/voice/<speaker>/<file>
+    return os.path.join(OUT, f.rsplit('_', 1)[0], f)
 URL = 'http://127.0.0.1:3900/mcp/'
 STEPS = int(sys.argv[sys.argv.index('--steps') + 1]) if '--steps' in sys.argv else 32
 REST = int(sys.argv[sys.argv.index('--rest') + 1]) if '--rest' in sys.argv else 0   # seconds of GPU rest between lines (laptops: keeps heat down)
@@ -137,7 +139,7 @@ def main():
         prof[who] = voices[clone]
 
     rank = lambda r: next((i for i, p in enumerate(PRIORITY) if r['where in the game'].startswith(p)), len(PRIORITY))
-    todo = sorted((r for r in rows if not os.path.exists(os.path.join(OUT, r['file']))), key=rank)
+    todo = sorted((r for r in rows if not os.path.exists(out_path(r['file']))), key=rank)
     print(f'{len(rows)} lines, {len(rows) - len(todo)} done, {len(todo)} to generate (steps {STEPS})', flush=True)
     t0 = time.time()
     for i, r in enumerate(todo, 1):
@@ -152,9 +154,10 @@ def main():
             print(f'[{i}/{len(todo)}] FAILED {r["file"]}: {e}', flush=True); continue
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as f: f.write(base64.b64decode(res['wav_base64'])); wav = f.name
         # trim both ends, level to -16 LUFS, Ogg Vorbis mono 48 kHz
+        os.makedirs(os.path.dirname(out_path(r['file'])), exist_ok=True)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af',
                         'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,loudnorm=I=-16:TP=-1.5:LRA=11',
-                        '-ar', '48000', '-ac', '1', '-c:a', 'libvorbis', '-q:a', '5', os.path.join(OUT, r['file'])], check=True)
+                        '-ar', '48000', '-ac', '1', '-c:a', 'libvorbis', '-q:a', '5', out_path(r['file'])], check=True)
         os.unlink(wav)
         el = time.time() - t0; eta = el / i * (len(todo) - i)
         print(f'[{i}/{len(todo)}] {who:9} {time.time() - t:5.0f}s  {r["file"]}  "{r["line"][:50]}"  ETA {eta / 60:.0f} min', flush=True)

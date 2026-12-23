@@ -1,6 +1,6 @@
 // Voice lines. Every spoken line is identified by speaker + a fingerprint of its exact text, so a recording only
 // plays for the words it was made for: edit a line and its old take stops matching (the line falls back to blips).
-// Recordings live in assets/audio/voice/<id>.ogg (or .mp3 / .wav); see script/voice/VOICES.md.
+// Recordings live in assets/audio/voice/<speaker>/<id>.ogg (or .mp3 / .wav), one folder per character; see script/voice/VOICES.md.
 import { STORY, type Line } from './story';
 import { ROWAN, CONTEXT, EVIDENCE, lines as mdLines, type Evidence } from './content';
 
@@ -11,7 +11,7 @@ export function voiceId(who: string, text: string) {
 }
 
 // recorded takes present in the folder (Vite picks up new files on reload)
-const FILES = import.meta.glob('../../assets/audio/voice/*.{ogg,mp3,wav}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
+const FILES = import.meta.glob('../../assets/audio/voice/**/*.{ogg,mp3,wav}', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 const TAKES: Record<string, string> = {};
 for (const [p, url] of Object.entries(FILES)) TAKES[p.split('/').pop()!.replace(/\.(ogg|mp3|wav)$/, '')] = url;
 export const take = (who: string, text: string) => TAKES[voiceId(who, text)] ?? null;

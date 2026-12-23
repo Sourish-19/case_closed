@@ -19,7 +19,7 @@ VoiceStudio's default model (OmniVoice) is **non-commercial only (CC-BY-NC)**. I
 The **mood** column (neutral, concerned, sad, think, determined…) is the line's direction: use it to choose the take.
 
 ## Saving the files
-- Save each take as exactly the name in the **file** column, for example `rowan_1a2b3c4d.ogg`, into **`assets/audio/voice/`**. `.ogg`, `.mp3` and `.wav` all work.
+- Save each take as exactly the name in the **file** column, for example `rowan_1a2b3c4d.ogg`, into that character's folder: **`assets/audio/voice/<character>/`** (the part of the name before the code, e.g. `assets/audio/voice/rowan/rowan_1a2b3c4d.ogg`). `.ogg`, `.mp3` and `.wav` all work.
 - One line per file, with no long silence before or after.
 - Keep levels even across the cast (aim for about −16 LUFS if VoiceStudio offers loudness; otherwise just keep it consistent).
 - Refresh the game: the line plays as its text appears, the music dips underneath, and pressing E skips it.
