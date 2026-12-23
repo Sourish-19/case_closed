@@ -1,0 +1,41 @@
+{
+ "id": "bw01_before",
+ "title": "Blackwater before the flood",
+ "frameWidth": 480,
+ "frameHeight": 270,
+ "pixelScale": 4,
+ "render": "nearest",
+ "layers": [
+  {
+   "name": "background",
+   "file": "background.png",
+   "static": true
+  },
+  {
+   "name": "water_frames",
+   "file": "water_frames.png",
+   "frames": 24,
+   "columns": 8,
+   "fps": 12,
+   "loop": true
+  },
+  {
+   "name": "lights",
+   "file": "lights.png",
+   "frames": 24,
+   "columns": 8,
+   "fps": 12,
+   "loop": true
+  },
+  {
+   "name": "leaves",
+   "file": "leaves.png",
+   "frames": 24,
+   "columns": 8,
+   "fps": 12,
+   "loop": true
+  }
+ ],
+ "loop": true,
+ "notes": "Draw layers in order. buildings/foreground are part of background (single traced plane). Reveal as an independent historical fragment; no spoilers in captions."
+}

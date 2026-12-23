@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" as="image" href="/ui/state_loading.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<title>CASE CLOSED · Archivist's Office (vertical slice)</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* custom cursor (sources in reference/cursor): pixel arrow everywhere, the pointing hand on anything clickable; it dips while pressed and sparkles on release */
+:root{--arrow:url(/ui/cursor/arrow.png) 0 0,default;--hand:url(/ui/cursor/hand_hover.png) 13 7,pointer}
+:root.cur-press{--hand:url(/ui/cursor/hand_press.png) 13 7,pointer}
+:root.cur-release{--hand:url(/ui/cursor/hand_release.png) 13 7,pointer}
+@supports (cursor:image-set(url(/ui/cursor/arrow.png) 1x) 0 0,auto){
+  :root{--arrow:image-set(url(/ui/cursor/arrow.png) 1x,url(/ui/cursor/arrow@2x.png) 2x) 0 0,default;--hand:image-set(url(/ui/cursor/hand_hover.png) 1x,url(/ui/cursor/hand_hover@2x.png) 2x) 13 7,pointer}
+  :root.cur-press{--hand:image-set(url(/ui/cursor/hand_press.png) 1x,url(/ui/cursor/hand_press@2x.png) 2x) 13 7,pointer}
+  :root.cur-release{--hand:image-set(url(/ui/cursor/hand_release.png) 1x,url(/ui/cursor/hand_release@2x.png) 2x) 13 7,pointer}
+}
+html{cursor:var(--arrow)}
+body *{cursor:inherit}
+textarea,input[type=text]{cursor:text}
+a[href]{cursor:var(--hand)}
+:root{--s:2}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#14101a;color:#eaddc1;font-family:"Pixelify Sans",sans-serif;overflow:hidden}
+#wrap{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}   /* the room never widens the page: on phones that made the browser zoom out, which re-scaled the room, again and again */
+html:not(.boot) #wrap{visibility:hidden}   /* nothing until the script has sized the room and put up the loading bar */
+#frame{position:relative;padding:0;border:round(calc(var(--s)*16px),1px) solid;border-image:url(/ui/ui_frame_stone_room.png) 16 / round(calc(var(--s)*16px),1px) stretch;image-rendering:pixelated;background:#100c12}   /* stone room border from the Figma library (matches the six-rooms board) */
+#game{width:calc(var(--s)*var(--rw)*1px);height:calc(var(--s)*var(--rh)*1px)}   /* room size set from room.json */
+#game canvas{image-rendering:pixelated;width:100%!important;height:100%!important}
+#ui{position:absolute;inset:0;pointer-events:none}
+.px{position:absolute;image-rendering:pixelated}
+.hidden{display:none!important}
+/* HUD */
+#hud{right:round(calc(var(--s)*6px),1px);top:round(calc(var(--s)*6px),1px);display:flex;gap:round(calc(var(--s)*4px),1px);pointer-events:auto}
+#hud button{--ic:url(/ui/ui_icon_notebook.png);width:round(calc(var(--s)*24px),1px);height:round(calc(var(--s)*24px),1px);border:0;padding:0;background:var(--ic) center/round(calc(var(--s)*11px),1px) auto no-repeat,url(/ui/ui_btn2_square_default.png) 0 0/100% 100% no-repeat;cursor:var(--hand);image-rendering:pixelated}
+#hud button:hover,#hud button:focus-visible{background:var(--ic) center/round(calc(var(--s)*11px),1px) auto no-repeat,url(/ui/ui_btn2_square_hover.png) 0 0/100% 100% no-repeat}
+#hud button:active{background:var(--ic) center/round(calc(var(--s)*11px),1px) auto no-repeat,url(/ui/ui_btn2_square_pressed.png) 0 0/100% 100% no-repeat}
+#room{left:round(calc(var(--s)*8px),1px);top:round(calc(var(--s)*8px),1px);height:round(calc(var(--s)*24px),1px);padding:0 round(calc(var(--s)*6px),1px);border:solid;border-width:round(calc(var(--s)*8px),1px) round(calc(var(--s)*14px),1px);border-image:url(/ui/ui_btn2_ribbon_default.png) 9 16 fill / round(calc(var(--s)*8px),1px) round(calc(var(--s)*14px),1px) stretch;display:flex;align-items:center;font:round(calc(var(--s)*6px),1px)/1 Silkscreen,monospace;color:#f4ce82;text-shadow:0 round(calc(var(--s)*1px),1px) 0 #000a;white-space:nowrap;image-rendering:pixelated}   /* designed ribbon banner */
+#prompt{display:flex;align-items:center;gap:round(calc(var(--s)*3px),1px);transform:translate(-50%,-100%);font:round(calc(var(--s)*6px),1px)/1 Silkscreen,monospace;color:#f7ecd2;text-shadow:0 2px 0 #000;white-space:nowrap}
+#prompt img{width:round(calc(var(--s)*12px),1px);height:round(calc(var(--s)*12px),1px)}
+#prompt b{display:grid;place-items:center;width:round(calc(var(--s)*12px),1px);height:round(calc(var(--s)*12px),1px);background:url(/ui/ui_key_prompt.png) 0 0/100% 100%;color:#f4ce82;font:round(calc(var(--s)*6px),1px)/1 Silkscreen,monospace;padding-bottom:round(calc(var(--s)*1px),1px)}
+/* dialogue */
+#dlg{inset:auto round(calc(var(--s)*8px),1px) round(calc(var(--s)*6px),1px) round(calc(var(--s)*6px),1px);display:grid;grid-template-columns:round(calc(var(--s)*64px),1px) 1fr;grid-template-rows:auto auto;column-gap:0;align-items:start}
+#dlg .portrait{position:relative;grid-column:1;grid-row:2;width:round(calc(var(--s)*64px),1px);height:round(calc(var(--s)*66px),1px);margin-top:0;background:url(/ui/ui_portrait_frame.png) 0 0/100% 100%}
+#dlg .portrait .win{position:absolute;left:round(calc(var(--s)*8px),1px);top:round(calc(var(--s)*10px),1px);width:round(calc(var(--s)*48px),1px);height:round(calc(var(--s)*47px),1px);overflow:hidden;background:#2e2425}
+#dlg .portrait img{position:absolute;left:-6%;top:-6%;width:112%;height:112%;image-rendering:pixelated}
+#dlg .plate{position:relative;z-index:2;grid-column:2;grid-row:1;justify-self:start;margin:0 0 calc(var(--s)*-3px) 0;min-width:round(calc(var(--s)*86px),1px);height:round(calc(var(--s)*18px),1px);padding:0 round(calc(var(--s)*4px),1px);border:solid;border-width:round(calc(var(--s)*6px),1px) round(calc(var(--s)*12px),1px);border-image:url(/ui/ui_name_plaque.png) 7 14 fill / round(calc(var(--s)*6px),1px) round(calc(var(--s)*12px),1px) stretch;display:flex;align-items:center;justify-content:center;font:round(calc(var(--s)*6px),1px)/1 Silkscreen,monospace;color:#3a2a28}
+#dlg .box{position:relative;grid-column:2;grid-row:2;height:round(calc(var(--s)*66px),1px);border:round(calc(var(--s)*10px),1px) solid;border-image:url(/ui/ui_dialogue_panel.png) 10 fill / round(calc(var(--s)*10px),1px) stretch;padding:round(calc(var(--s)*3px),1px) round(calc(var(--s)*10px),1px) round(calc(var(--s)*3px),1px) round(calc(var(--s)*8px),1px)}
+#dlg p{margin:0;font-size:round(calc(var(--s)*9px),1px);line-height:1.35;color:#2b1f22}
+#choices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:round(calc(var(--s)*3px),1px) round(calc(var(--s)*5px),1px);pointer-events:auto}
+#choices .choice{height:round(calc(var(--s)*18px),1px);padding:0 round(calc(var(--s)*4px),1px);border:solid;border-width:round(calc(var(--s)*6px),1px) round(calc(var(--s)*8px),1px);border-image:url(/ui/ui_btn2_parchment_default.png) 8 9 fill / round(calc(var(--s)*6px),1px) round(calc(var(--s)*8px),1px) stretch;background:none;font:round(calc(var(--s)*6.5px),1px)/1 "Pixelify Sans",sans-serif;color:#2b1f22;display:flex;align-items:center;justify-content:center;text-align:center;cursor:var(--hand);image-rendering:pixelated;outline:none}
+#choices .choice:hover{border-image-source:url(/ui/ui_btn2_parchment_hover.png)}
+#choices .choice:focus{outline:none}
+#choices.nav .choice:focus{border-image-source:url(/ui/ui_btn2_parchment_selected.png)}   /* selected look only once the player steers with the keyboard */
+#choices .choice:active{border-image-source:url(/ui/ui_btn2_parchment_pressed.png)}
+#choices .choice.asked{opacity:.65}
+#dlg .box:has(#choices:not(.hidden)){padding:round(calc(var(--s)*2px),1px) round(calc(var(--s)*4px),1px);display:flex;align-items:center}
+#dlg .box:has(#choices:not(.hidden)) p{display:none}
+#choices{flex:1}
+#ui:has(#dlg:not(.hidden)) #help{display:none}
+#menu{position:fixed;inset:0;z-index:40;display:grid;place-items:center;font-family:Silkscreen,monospace}
+#menu.title{background:#0d0a10}
+#menu .mcover{position:relative;width:round(calc(var(--c)*427px),1px);height:round(calc(var(--c)*240px),1px);box-sizing:content-box;border:round(calc(var(--c)*16px),1px) solid;border-image:url(/ui/ui_frame_stone_room.png) 16 / round(calc(var(--c)*16px),1px) stretch;image-rendering:pixelated}
+#menu .mcover>canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+/* menu in the open space under the logo (left third, lower part of the art) */
+#menu .mcover .mview{position:absolute;left:7%;top:67%;width:36%;gap:round(calc(var(--c)*2px),1px)}
+#menu .mcover .mpanel{background:none;border:0;padding:0;gap:round(calc(var(--c)*2px),1px);color:#f3e2c2}
+#menu .mcover .kbtn{height:round(calc(var(--c)*21px),1px)}
+#menu .mcover .kbtn.primary{height:round(calc(var(--c)*25px),1px)}
+#menu .mcover .mlead,#menu .mcover .mnote{color:#f3e2c2;text-shadow:0 round(calc(var(--c)*1px),1px) 0 #000;font-size:round(calc(var(--c)*5px),1px);max-width:none}
+#menu .mcover .mnote a{color:#f4ce82}
+#menu .mcover.dim{background:url(/ui/ui_backdrop_brick_cover.png) 0 0/100% 100%}
+#menu .mcover.dim>canvas{visibility:hidden}   /* title-screen popups: brick wall instead of the dimmed key art */
+#menu .mcover .mview.mcenter{left:50%;top:50%;width:max-content;transform:translate(-50%,-50%)}
+#menu .mcover .mview.mcenter .mlead{color:#2b1f22;text-shadow:none;font-size:round(calc(var(--k)*6px),1px)}   /* panels over the dimmed cover keep the dark ink */
+#menu .mcover .mview.mcenter .mnote{color:#6b5444;text-shadow:none}
+#menu .mcover .mview.mcenter .mpanel{background:none;border:round(calc(var(--k)*10px),1px) solid;border-image:url(/ui/ui_dialogue_panel.png) 10 / round(calc(var(--k)*10px),1px) stretch;background:#f0caa3 padding-box;padding:round(calc(var(--k)*6px),1px) round(calc(var(--k)*10px),1px);color:#2b1f22}
+#menu .mcover .muser{position:absolute;top:round(calc(var(--c)*6px),1px);right:round(calc(var(--c)*8px),1px);margin:0;padding:round(calc(var(--c)*2px),1px) round(calc(var(--c)*4px),1px);background:#0d0a10b0;border-radius:2px}
+#menu .mcover .mcorner{position:absolute;right:round(calc(var(--c)*6px),1px);bottom:round(calc(var(--c)*6px),1px)}
+#menu.overlay{background:transparent}
+#menu .mback>.kbtn.mclose{position:absolute;right:round(calc(var(--s)*6px),1px);top:round(calc(var(--s)*6px),1px);min-width:round(calc(var(--s)*60px),1px);height:round(calc(var(--s)*22px),1px);padding:0 round(calc(var(--s)*8px),1px);border-width:round(calc(var(--s)*8px),1px) round(calc(var(--s)*9px),1px);font-size:round(calc(var(--s)*6px),1px)}
+#menu.overlay .mbook{width:round(calc(var(--s)*340px),1px);top:round(calc(var(--s)*18px),1px)}   /* in-game books are sized to the room view, same as the notebook */   /* in-game book: CLOSE in the view's top-right corner */
+#menu .mback{position:fixed;background:url(/ui/ui_backdrop_brick.png) 0 0/100% 100%;image-rendering:pixelated}
+#menu.overlay>.mview{z-index:1}
+#menu .mback.dim{background:#0b080dcc}
+#notebook.modal{background:#0b080dcc}   /* the notebook opens over the dimmed room, not the brick wall */
+#menu .mview{position:relative;display:flex;flex-direction:column;align-items:center;gap:round(calc(var(--k)*6px),1px)}
+#menu .mlogo{width:round(calc(var(--k)*128px),1px);image-rendering:pixelated;filter:drop-shadow(0 round(calc(var(--k)*2px),1px) 0 #0008)}
+#menu .mpanel{display:flex;flex-direction:column;align-items:center;gap:round(calc(var(--k)*4px),1px);padding:round(calc(var(--k)*6px),1px) round(calc(var(--k)*10px),1px);border:round(calc(var(--k)*10px),1px) solid;border-image:url(/ui/ui_dialogue_panel.png) 10 / round(calc(var(--k)*10px),1px) stretch;background:#f0caa3 padding-box;image-rendering:pixelated;color:#2b1f22}
+#menu .mpanel.wide{min-width:round(calc(var(--k)*190px),1px);align-items:stretch}
+#menu .mpanel.wide>.kbtn{align-self:center}
+#menu .mtitle{margin:0 0 round(calc(var(--k)*2px),1px);text-align:center;font:round(calc(var(--k)*10px),1px)/1 Silkscreen,monospace;color:#5a2a26}
+#menu .mlead{margin:0;max-width:round(calc(var(--k)*150px),1px);text-align:center;font:round(calc(var(--k)*6px),1px)/1.4 "Pixelify Sans",sans-serif}
+#menu .mnote{margin:round(calc(var(--k)*2px),1px) 0 0;font:round(calc(var(--k)*5px),1px)/1.4 "Pixelify Sans",sans-serif;color:#6b5444;text-align:center}
+#menu .mnote a{color:#7a2a26}
+/* kit buttons (ui_btn2_*: traced from the buttons sheet). 9-slice keeps the octagon corners / fleurs crisp at any width */
+#menu{--u:calc(var(--k)/2)}
+#menu .mcover{--u:calc(var(--c)/2)}
+#menu .kbtn{--s2:var(--k);display:flex;align-items:center;justify-content:center;gap:round(calc(var(--s2)*4px),1px);min-width:round(calc(var(--s2)*118px),1px);height:round(calc(var(--s2)*24px),1px);padding:0 round(calc(var(--s2)*12px),1px);border:solid;border-width:round(calc(var(--s2)*7px),1px) round(calc(var(--s2)*9px),1px);background:none;image-rendering:pixelated;cursor:var(--hand);font:round(calc(var(--s2)*6.5px),1px)/1 Silkscreen,monospace;color:#f7ecd2;text-shadow:0 round(calc(var(--s2)*1px),1px) 0 #0008;outline:none}
+#menu .mcover .kbtn{--s2:var(--c)}
+#menu .kbtn .bi{image-rendering:pixelated;filter:drop-shadow(0 round(calc(var(--s2)*1px),1px) 0 #0007)}
+#menu .kbtn.primary{border-image:url(/ui/ui_btn2_ornate_default.png) 11 13 fill / round(calc(var(--s2)*11px),1px) round(calc(var(--s2)*13px),1px) stretch}
+#menu .kbtn.primary:hover{border-image-source:url(/ui/ui_btn2_ornate_hover.png)}
+#menu .kbtn.primary:focus-visible{border-image-source:url(/ui/ui_btn2_ornate_selected.png)}
+#menu .kbtn.primary:active{border-image-source:url(/ui/ui_btn2_ornate_pressed.png)}
+#menu .kbtn.primary:disabled{border-image-source:url(/ui/ui_btn2_ornate_disabled.png);color:#a8988a;cursor:var(--arrow)}
+#menu .kbtn.wide{border-image:url(/ui/ui_btn2_brown_default.png) 8 9 fill / round(calc(var(--s2)*8px),1px) round(calc(var(--s2)*9px),1px) stretch}
+#menu .kbtn.wide:hover{border-image-source:url(/ui/ui_btn2_brown_hover.png)}
+#menu .kbtn.wide:focus-visible{border-image-source:url(/ui/ui_btn2_brown_selected.png)}
+#menu .kbtn.wide:active{border-image-source:url(/ui/ui_btn2_brown_pressed.png)}
+#menu .kbtn.wide:disabled{border-image-source:url(/ui/ui_btn2_brown_disabled.png);color:#a8988a;cursor:var(--arrow)}
+#menu .kbtn.parchment{border-image:url(/ui/ui_btn2_parchment_default.png) 8 9 fill / round(calc(var(--s2)*8px),1px) round(calc(var(--s2)*9px),1px) stretch}
+#menu .kbtn.parchment:hover{border-image-source:url(/ui/ui_btn2_parchment_hover.png)}
+#menu .kbtn.parchment:focus-visible{border-image-source:url(/ui/ui_btn2_parchment_selected.png)}
+#menu .kbtn.parchment:active{border-image-source:url(/ui/ui_btn2_parchment_pressed.png)}
+#menu .kbtn.parchment:disabled{border-image-source:url(/ui/ui_btn2_parchment_disabled.png);color:#a8988a;cursor:var(--arrow)}
+#menu .kbtn.destructive{border-image:url(/ui/ui_btn2_red_default.png) 8 9 fill / round(calc(var(--s2)*8px),1px) round(calc(var(--s2)*9px),1px) stretch}
+#menu .kbtn.destructive:hover{border-image-source:url(/ui/ui_btn2_red_hover.png)}
+#menu .kbtn.destructive:focus-visible{border-image-source:url(/ui/ui_btn2_red_selected.png)}
+#menu .kbtn.destructive:active{border-image-source:url(/ui/ui_btn2_red_pressed.png)}
+#menu .kbtn.destructive:disabled{border-image-source:url(/ui/ui_btn2_red_disabled.png);color:#a8988a;cursor:var(--arrow)}
+#menu .kbtn.primary{height:round(calc(var(--s2)*28px),1px);min-width:round(calc(var(--s2)*128px),1px);padding:0 round(calc(var(--s2)*16px),1px)}
+#menu .kbtn.parchment{color:#2b1f22;text-shadow:none}
+#menu .kicon{display:grid;place-items:center;width:round(calc(var(--u)*37px),1px);height:round(calc(var(--u)*36px),1px);border:0;padding:0;background:url(/ui/ui_btn2_square_default.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;cursor:var(--hand);outline:none}
+#menu .kicon:hover{background-image:url(/ui/ui_btn2_square_hover.png)}
+#menu .kicon:focus-visible{background-image:url(/ui/ui_btn2_square_selected.png)}
+#menu .kicon:active{background-image:url(/ui/ui_btn2_square_pressed.png)}
+#menu .kicon .bi{image-rendering:pixelated}
+/* hover must read clearly and win over keyboard focus: designed hover art + a small lift and brighten */
+#menu .kbtn:not(:disabled):hover,#menu .kicon:hover,.btn:not(:disabled):hover,#choices .choice:hover{filter:brightness(1.18) drop-shadow(0 calc(var(--k,2)*1px) 0 #000a);transform:translateY(round(calc(var(--k,2)*-1px),1px))}
+#menu .kbtn:not(:disabled):active,#menu .kicon:active,.btn:not(:disabled):active,#choices .choice:active{filter:brightness(.95);transform:translateY(round(calc(var(--k,2)*1px),1px))}
+#menu .kbtn.primary:hover{border-image-source:url(/ui/ui_btn2_ornate_hover.png)}
+#menu .kbtn.wide:hover{border-image-source:url(/ui/ui_btn2_brown_hover.png)}
+#menu .kbtn.parchment:hover{border-image-source:url(/ui/ui_btn2_parchment_hover.png)}
+#menu .kbtn.destructive:hover{border-image-source:url(/ui/ui_btn2_red_hover.png)}
+#menu .kbtn,#menu .kicon,.btn,#choices .choice{transition:transform .08s steps(2),filter .08s}
+
+#menu .mcorner{display:flex;gap:round(calc(var(--c)*3px),1px)}
+#menu .mrow{display:flex;align-items:center;justify-content:space-between;gap:round(calc(var(--k)*10px),1px);font:round(calc(var(--k)*6px),1px)/1 Silkscreen,monospace}
+#menu .mpips{display:flex;gap:round(calc(var(--k)*2px),1px)}
+#menu .mpips .kbtn{min-width:0;width:round(calc(var(--k)*16px),1px);height:round(calc(var(--k)*16px),1px);padding:0;border-width:round(calc(var(--k)*5px),1px);border-image:url(/ui/ui_btn2_square_disabled.png) 10 fill / round(calc(var(--k)*5px),1px) stretch;font-size:round(calc(var(--k)*5px),1px);color:#b8a58c}
+#menu .mpips .kbtn.on{border-image-source:url(/ui/ui_btn2_square_selected.png);color:#fff4dc}
+#menu .mpips .kbtn:hover{border-image-source:url(/ui/ui_btn2_square_hover.png)}
+#toast{position:fixed!important;top:7vh!important;z-index:60}
+#help{display:none}
+#dlg .box,#dlg .next{pointer-events:auto;cursor:var(--hand)}
+#dlg .next{right:round(calc(var(--s)*6px),1px);bottom:round(calc(var(--s)*6px),1px);width:round(calc(var(--s)*10px),1px);animation:bob .7s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(round(calc(var(--s)*2px),1px))}}
+/* modal overlays */
+.modal{inset:0;background:#0b080dcc;display:grid;place-items:center;pointer-events:auto}   /* evidence and notebook open over the dimmed room; the brick wall is only for the pause state */
+.sheet{position:relative;border:round(calc(var(--s)*10px),1px) solid;border-image:url(/ui/ui_dialogue_panel.png) 10 / round(calc(var(--s)*10px),1px) stretch;background:#f0caa3 padding-box;color:#2b1f22;padding:round(calc(var(--s)*4px),1px) round(calc(var(--s)*8px),1px)}
+.sheet h2{margin:0 0 round(calc(var(--s)*4px),1px);font:round(calc(var(--s)*8px),1px)/1.2 Silkscreen,monospace;color:#5a2a26}
+.sheet p{margin:0 0 round(calc(var(--s)*4px),1px);font-size:round(calc(var(--s)*8px),1px);line-height:1.35}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:round(calc(var(--s)*6px),1px)/1 Silkscreen,monospace;color:#f7ecd2;text-shadow:0 round(calc(var(--s)*1px),1px) 0 #0008;height:round(calc(var(--s)*22px),1px);min-width:round(calc(var(--s)*60px),1px);padding:0 round(calc(var(--s)*8px),1px);border:solid;border-width:round(calc(var(--s)*8px),1px) round(calc(var(--s)*9px),1px);border-image:url(/ui/ui_btn2_brown_default.png) 8 9 fill / round(calc(var(--s)*8px),1px) round(calc(var(--s)*9px),1px) stretch;background:none;cursor:var(--hand);image-rendering:pixelated;outline:none}
+.btn:hover{border-image-source:url(/ui/ui_btn2_brown_hover.png)}
+.btn:focus-visible{border-image-source:url(/ui/ui_btn2_brown_selected.png)}
+.btn:active{border-image-source:url(/ui/ui_btn2_brown_pressed.png)}
+.btn:disabled{border-image-source:url(/ui/ui_btn2_brown_disabled.png);color:#b8a58c;cursor:var(--arrow)}
+#hud button:focus-visible{outline:none}
+#hud #bSettings{--ic:url(/ui/ui_icon_settings.png)}
+#inspect .sheet{width:round(calc(var(--s)*420px),1px);display:grid;grid-template-columns:round(calc(var(--s)*130px),1px) 1fr;gap:round(calc(var(--s)*10px),1px);align-items:start}
+#inspect .art{width:100%;aspect-ratio:1;box-sizing:border-box;padding:round(calc(var(--s)*12px),1px);object-fit:contain;image-rendering:pixelated;background:#e9d8b4;border:round(calc(var(--s)*2px),1px) solid #6b4a32}   /* breathing room so the outline never meets the frame */
+#inspect .art.hi{image-rendering:auto;padding:round(calc(var(--s)*6px),1px)}   /* painted evidence art: smooth downscale */
+#inspect .slot{white-space:pre-line;min-height:round(calc(var(--s)*70px),1px);border:round(calc(var(--s)*1px),1px) dashed #8a6a4a;padding:round(calc(var(--s)*4px),1px);font-size:round(calc(var(--s)*7px),1px)}
+#inspect .eid{margin:0 0 round(calc(var(--s)*2px),1px);font:round(calc(var(--s)*6px),1px)/1 Silkscreen,monospace;color:#8a5a3a}
+#inspect .note{margin:round(calc(var(--s)*3px),1px) 0 0;font-size:round(calc(var(--s)*6px),1px)!important;color:#5a4636;font-style:italic}
+#inspect .row{display:flex;gap:round(calc(var(--s)*6px),1px);margin-top:round(calc(var(--s)*6px),1px)}
+/* notebook */
+#notebook .book{container-type:inline-size;position:relative;top:round(calc(var(--s)*18px),1px);width:round(calc(var(--s)*340px),1px);aspect-ratio:447/300}   /* sized and seated so the opening animation fits inside the room view */
+#notebook h3{margin:0 0 1.176cqw;font:2.059cqw/1 Silkscreen,monospace;color:#6b2a26}
+#notebook li{font-size:1.765cqw;margin-bottom:1.176cqw;list-style:none;display:flex;gap:1.176cqw;align-items:flex-start}
+#notebook li.ev{cursor:var(--hand);border-radius:2px}
+#notebook li.ev:hover,#notebook li.ev:focus-visible{background:#e2c79c;outline:none}
+#notebook li img{width:4.118cqw;image-rendering:pixelated}
+#notebook ul{margin:0;padding:0}
+#notebook h3{display:flex;align-items:center;min-height:4.118cqw}
+#notebook .close{position:absolute;right:round(calc(var(--s)*6px),1px);top:round(calc(var(--s)*6px),1px)}   /* top-right corner of the room view, like the title-screen book */
+#toast{left:50%;top:round(calc(var(--s)*36px),1px);transform:translateX(-50%);font:round(calc(var(--s)*6px),1px)/1 Silkscreen,monospace;color:#f4ce82;text-shadow:0 2px 0 #000;transition:opacity .4s}
+#screen{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#0d0a10}
+#screen.overlay{background:#0b080dd9}
+#screen .sbox{position:relative;image-rendering:pixelated}
+#screen .sbox>img{display:block;width:100%;height:100%;image-rendering:pixelated}
+#screen .hot{position:absolute;background:none;border:0;padding:0;cursor:var(--hand);border-radius:4px}
+#screen .hot:focus-visible,#screen .hot:focus,#screen .hot:hover{outline:none;box-shadow:0 0 0 round(calc(var(--k)*2px),1px) #f4ce82,inset 0 0 round(calc(var(--k)*10px),1px) #ffe9b066;background:#fff2d012}
+#screen .slotlbl{position:absolute;display:grid;place-items:center;background:#efd3a6;color:#2b1f22;font:round(calc(var(--k)*7px),1px)/1 Silkscreen,monospace;letter-spacing:.05em}
+#screen .slotlbl.empty{background:#3e2619;color:#8a7a68}
+#screen .offmark{position:absolute;background:#1a1216b0;border-radius:4px}
+#screen .offmark::after{content:'';position:absolute;left:10%;right:10%;top:48%;height:round(calc(var(--k)*2px),1px);background:#c04030;transform:rotate(-35deg)}
+#screen .speed{position:absolute;background:#3e2619;border-radius:99px;box-shadow:inset 0 0 0 round(calc(var(--k)*1px),1px) #050303}
+#screen .speed i{position:absolute;left:0;top:0;bottom:0;background:#f0caa3;border-radius:99px}
+#screen .speed b{position:absolute;top:-30%;bottom:-30%;width:round(calc(var(--k)*8px),1px);margin-left:calc(var(--k)*-4px);background:#d5b47b;border:round(calc(var(--k)*1px),1px) solid #050303;border-radius:2px}
+#toast{position:fixed!important;top:7vh!important;z-index:60}
+#help{left:round(calc(var(--s)*8px),1px);bottom:round(calc(var(--s)*6px),1px);font:round(calc(var(--s)*5px),1px)/1.4 Silkscreen,monospace;color:#cbb89c;text-shadow:0 1px 0 #000}
+
+/* ---- kit-built states (menus.ts) ---- */
+#menu .mcover .mbook{width:round(calc(var(--c)*290px),1px);top:round(calc(var(--c)*15px),1px)}   /* leaves the frame corner free for CLOSE */
+#menu .mcover>.kbtn.mclose{position:absolute;left:auto;right:round(calc(var(--c)*6px),1px);top:round(calc(var(--c)*6px),1px);min-width:round(calc(var(--k)*60px),1px);height:round(calc(var(--k)*22px),1px);padding:0 round(calc(var(--k)*8px),1px);font-size:round(calc(var(--k)*6px),1px)}   /* on the title cover: just inside the frame's top-right corner */
+#menu .mcover .mview.mcenter .kbtn{--s2:max(1, round(down, var(--k), 1))}   /* dialogs over the cover use the same button size as in game */
+#menu .mcover .mview.mcenter .kbtn.primary{height:calc(var(--s2)*33px)}
+#menu .mcover .mview.mcenter .mpanel{gap:round(calc(var(--k)*4px),1px)}
+#toast{display:flex;align-items:center;gap:round(calc(var(--s)*4px),1px)}
+#toast img{height:round(calc(var(--s)*12px),1px);image-rendering:pixelated}
+#saveind{right:round(calc(var(--s)*8px),1px);bottom:round(calc(var(--s)*6px),1px);width:round(calc(var(--s)*14px),1px);opacity:0;transition:opacity .3s}
+#saveind.on{opacity:1}
+@keyframes pulse{50%{opacity:.5}}
+#notebook li.empty{color:#7a6450;font-style:italic;flex-direction:column;align-items:center;text-align:center;gap:1.5cqw;padding-top:6cqw}   /* empty page: a kit picture and one line */
+#notebook li.empty img{width:8cqw;image-rendering:pixelated;opacity:.85}
+#menu .bi.big{filter:drop-shadow(0 round(calc(var(--k)*1px),1px) 0 #0005)}
+#menu .mdlg{max-width:round(calc(var(--k)*230px),1px)}
+#menu .mdhead{display:flex;align-items:center;gap:round(calc(var(--k)*5px),1px)}
+#menu .mdhead .mtitle{margin:0}
+#menu .mdlg .mlead{max-width:round(calc(var(--k)*200px),1px)}
+#menu .mbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:round(calc(var(--k)*4px),1px);margin-top:round(calc(var(--k)*2px),1px)}
+#menu .mbtns .kbtn{min-width:round(calc(var(--k)*80px),1px)}
+#menu .mbtns .kbtn.primary{min-width:round(calc(var(--k)*96px),1px)}
+#menu .mkeys .mrow{gap:round(calc(var(--k)*14px),1px)}
+#menu .kkeys{display:flex;align-items:center;gap:round(calc(var(--k)*2px),1px)}
+#menu .kkeys i{font:round(calc(var(--k)*5px),1px)/1 "Pixelify Sans",sans-serif;color:#6b5444;margin:0 round(calc(var(--k)*3px),1px);font-style:normal}
+#menu .kcap{display:grid;place-items:center;min-width:round(calc(var(--k)*15px),1px);height:round(calc(var(--k)*15px),1px);padding:0 round(calc(var(--k)*1px),1px) round(calc(var(--k)*1px),1px);border:solid;border-width:round(calc(var(--k)*4px),1px);border-image:url(/ui/ui_key_prompt.png) 8 fill / round(calc(var(--k)*4px),1px) stretch;color:#3a2a28;font:round(calc(var(--k)*5px),1px)/1 Silkscreen,monospace;image-rendering:pixelated}
+#menu .kcap.w{padding:0 round(calc(var(--k)*4px),1px) round(calc(var(--k)*1px),1px)}
+/* info pages: the open notebook */
+#menu .mbook{container-type:inline-size;position:relative;top:round(calc(var(--k)*18px),1px);width:round(calc(var(--k)*340px),1px);aspect-ratio:447/300;color:#2b1f22}
+/* every book uses the kit's animations (src/book.ts): .bturn = page turn sheet (frame 0 = resting book), .bopen = opening sheet; both pinned to the spine pivot */
+.bturn{position:absolute;left:0;width:100%;top:-23%;height:124%;background:url(/ui/ui_nb_turn_sheet.png) 0 0/800% 100% no-repeat;image-rendering:pixelated;pointer-events:none}
+.bopen{position:absolute;display:none;left:-1.342%;top:-40%;width:133.557%;height:147.333%;background:url(/ui/ui_nb_open_sheet.png) 0 0/800% 100% no-repeat;image-rendering:pixelated;pointer-events:none}
+.opening>:not(.bturn):not(.bopen){visibility:hidden}
+#menu .mpage{position:absolute;top:9%;bottom:33%;width:30%;overflow:hidden;transition:opacity .12s}   /* paper ends at 21% from the bottom of the art; page controls sit in the gap */
+#menu .mpage.l{left:13%;display:flex;flex-direction:column;gap:0.294cqw}
+#menu .mpage.r{right:13%}
+.turning .mpage.r,.turning .mturn,.turning .mcount{opacity:0}
+#menu .mpage h3{margin:0 0 1.176cqw;font:2.059cqw/1.2 Silkscreen,monospace;color:#6b2a26}   /* book type follows the book's size */
+#menu .mpage h4{margin:1.176cqw 0 0.588cqw;font:1.618cqw/1.2 Silkscreen,monospace;color:#6b2a26}
+#menu .mpage p,#menu .mpage li{margin:0 0 0.882cqw;font:1.765cqw/1.4 "Pixelify Sans",sans-serif}
+#menu .mpage ul{margin:0;padding-left:2.353cqw}
+
+
+
+
+#menu .mbook .kbtn.mclose{position:absolute;left:calc(100% + var(--k)*6px);top:round(calc(var(--k)*12px),1px);min-width:round(calc(var(--k)*60px),1px);height:round(calc(var(--k)*22px),1px);padding:0 round(calc(var(--k)*8px),1px);font-size:round(calc(var(--k)*6px),1px)}   /* same small CLOSE as the in-game notebook, beside the top-right corner */
+#menu .mtext{width:100%;box-sizing:border-box;resize:none;margin:0 0 0.882cqw;padding:0.882cqw;background:#f2e2c0;border:0.294cqw solid #8a6a4a;color:#2b1f22;font:1.765cqw/1.35 "Pixelify Sans",sans-serif;outline:none}
+#menu .mtext:focus{border-color:#7a2a26}
+#menu .mpage .kbtn{min-width:0;width:100%}
+
+/* book navigation: the open section is marked like before (› + burgundy ink), no box behind it */
+#menu .mnav{all:unset;cursor:var(--hand);padding:0.588cqw 0.882cqw;font:1.618cqw/1.2 Silkscreen,monospace;color:#4a3328}
+#menu .mnav:hover,#menu .mnav:focus-visible{color:#7a2a26}
+#menu .mnav.on{color:#7a2a26}
+#menu .mnav.on::before{content:'› '}
+/* page turning */
+#menu .mflow{height:100%;column-gap:3.529cqw;column-fill:auto;overflow:hidden}
+#menu .mflow li{break-inside:avoid-column}
+#menu .mflow h4{break-after:avoid-column}
+#menu .mturn{all:unset;position:absolute;bottom:25%;cursor:var(--hand);font:1.471cqw/1 Silkscreen,monospace;color:#7a2a26;letter-spacing:.04em}   /* written in the book's ink, like the section marker */
+#menu .mturn.next{right:10.5%}   /* in the paper's bottom corners (paper spans 52-91% x, ends 23% from bottom) */
+#menu .mturn.prev{left:54.5%}
+#menu .mturn.next::after{content:'NEXT ›'}
+#menu .mturn.prev::after{content:'‹ PREV'}
+#menu .mturn:hover,#menu .mturn:focus-visible{color:#a8362c}
+#menu .mturn.off{visibility:hidden}
+#menu .mbook.turning .mturn,#menu .mbook.turning .mcount,#menu .mbook.opening .mturn,#menu .mbook.opening .mcount,#menu .mbook.opening .mnav{visibility:hidden}   /* page controls appear only once the page has come to rest */
+#menu .mcount{position:absolute;bottom:25%;left:56%;right:12%;text-align:center;font:1.471cqw/1 Silkscreen,monospace;color:#6b5444;pointer-events:none}
+/* settings: compact two-column toggles, speed row, ink links */
+#menu .msettings{align-items:stretch;gap:round(calc(var(--k)*5px),1px)}
+#menu .msettings>.kbtn{align-self:center;margin-top:round(calc(var(--k)*1px),1px)}
+#menu .msgrid{display:grid;grid-template-columns:auto auto;gap:round(calc(var(--k)*4px),1px) round(calc(var(--k)*18px),1px)}
+#menu .msgrid .mrow{gap:round(calc(var(--k)*8px),1px)}
+#menu .msettings>.msgrid+.mrow{padding-top:round(calc(var(--k)*3px),1px);border-top:round(calc(var(--k)*1px),1px) dashed #b8946a}   /* one divider under the toggles */
+#menu .mlinks{display:flex;justify-content:center;flex-wrap:wrap;gap:round(calc(var(--k)*3px),1px) round(calc(var(--k)*10px),1px)}
+#menu .mlink{all:unset;cursor:var(--hand);font:round(calc(var(--k)*5px),1px)/1.3 "Pixelify Sans",sans-serif;color:#6b4a3a;text-decoration:underline;text-underline-offset:round(calc(var(--k)*1px),1px)}
+#menu .mlink:hover,#menu .mlink:focus-visible{color:#7a2a26}
+#menu .mlink.danger{color:#9a3a2c}
+/* text speed: same square as the music / sound toggles */
+#menu .mpips{gap:round(calc(var(--k)*3px),1px)}
+#menu .kicon.kpip{font:round(calc(var(--k)*6px),1px)/1 Silkscreen,monospace;color:#9c8a74;background-image:url(/ui/ui_btn2_square_disabled.png);padding-bottom:round(calc(var(--k)*1px),1px)}
+#menu .kicon.kpip.on{background-image:url(/ui/ui_btn2_square_default.png);color:#f4ce82;text-shadow:0 round(calc(var(--k)*1px),1px) 0 #0008}
+#menu .kicon.kpip:hover{background-image:url(/ui/ui_btn2_square_hover.png);color:#fff4dc}
+#menu .kicon.kpip:focus-visible{background-image:url(/ui/ui_btn2_square_selected.png);color:#fff4dc}
+
+/* ---- story screens ---- */
+#cover{inset:0;background:#0d0a10 url(/ui/ui_opening_backdrop.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;filter:brightness(.8)}   /* Rowan's call over BW08 present-day Ashford, the last image of the backstory */   /* opening call (S01): rainy Ashford night behind Rowan's call until the detective's office exists */
+#present .sheet{width:round(calc(var(--s)*440px),1px);max-height:round(calc(var(--s)*236px),1px);display:flex;flex-direction:column}
+#present .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:round(calc(var(--s)*3px),1px);overflow-y:auto;padding:round(calc(var(--s)*2px),1px)}
+#present .row{display:flex;justify-content:center;margin-top:round(calc(var(--s)*5px),1px)}
+.pitem{display:flex;align-items:center;gap:round(calc(var(--s)*4px),1px);padding:round(calc(var(--s)*3px),1px);background:#efdcb8;border:round(calc(var(--s)*1px),1px) solid #b8946a;border-radius:round(calc(var(--s)*2px),1px);cursor:var(--hand);text-align:left;font:round(calc(var(--s)*6px),1px)/1.2 "Pixelify Sans",sans-serif;color:#2b1f22;outline:none}
+.pitem img{width:round(calc(var(--s)*14px),1px);height:round(calc(var(--s)*14px),1px);object-fit:contain;image-rendering:pixelated;flex:none}
+.pitem:hover,.pitem:focus-visible{background:#e6cb9c;border-color:#7a2a26}
+.pitem.on{background:#d9b47c;border-color:#7a2a26;box-shadow:inset 0 0 0 round(calc(var(--s)*1px),1px) #7a2a26}
+#menu .mtheory{max-width:round(calc(var(--k)*300px),1px);gap:round(calc(var(--k)*4px),1px)}
+#menu .mtheory .mtitle{font-size:round(calc(var(--k)*8px),1px);line-height:1.3}
+#menu .mtopts{display:flex;flex-direction:column;gap:round(calc(var(--k)*3px),1px);align-items:center}
+#menu .mtopts .kbtn{min-width:round(calc(var(--k)*170px),1px)}
+#menu .mtopts .kbtn.on{border-image-source:url(/ui/ui_btn2_parchment_selected.png)}
+#menu .mtcites{display:grid;grid-template-columns:repeat(2,1fr);gap:round(calc(var(--k)*2px),1px);max-height:round(calc(var(--k)*130px),1px);overflow-y:auto;width:round(calc(var(--k)*280px),1px)}
+#menu .mtcites .pitem{--s:var(--k)}
+#menu .mtsum{display:flex;flex-direction:column;gap:round(calc(var(--k)*2px),1px);max-width:round(calc(var(--k)*280px),1px)}
+#menu .mtsum p{margin:0;font:round(calc(var(--k)*5.5px),1px)/1.35 "Pixelify Sans",sans-serif}
+#menu .mtsum b{font-family:Silkscreen,monospace;font-weight:normal;color:#6b2a26;margin-right:round(calc(var(--k)*3px),1px)}
+#menu .mend{max-width:round(calc(var(--k)*300px),1px)}
+#menu .mend .mlead{max-width:round(calc(var(--k)*270px),1px)}
+/* case select: the kit's case-select buttons, locked art for upcoming cases */
+#menu .mcaserow{display:flex;gap:round(calc(var(--k)*5px),1px)}
+#menu .kcase{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:round(calc(var(--k)*2px),1px);width:round(calc(var(--k)*86px),1px);height:round(calc(var(--k)*60px),1px);border:solid;border-width:round(calc(var(--k)*8px),1px);border-image:url(/ui/ui_btn_case_select_premium_default.png) 10 fill / round(calc(var(--k)*8px),1px) stretch;background:none;cursor:var(--hand);image-rendering:pixelated;color:#f7ecd2;font:round(calc(var(--k)*5px),1px)/1.2 Silkscreen,monospace;outline:none}
+#menu .kcase b{font-weight:normal;font-size:round(calc(var(--k)*6px),1px);color:#f4ce82}
+#menu .kcase span{font-family:"Pixelify Sans",sans-serif;font-size:round(calc(var(--k)*5.5px),1px);text-align:center}
+#menu .kcase i{font-style:normal;font-size:round(calc(var(--k)*4.5px),1px);color:#d8c4a0}
+#menu .kcase:hover,#menu .kcase:focus-visible{border-image-source:url(/ui/ui_btn_case_select_premium_hover.png)}
+#menu .kcase.locked{border-image-source:url(/ui/ui_btn_case_select_premium_locked.png);cursor:var(--arrow);color:#a8988a}
+#menu .kcase.locked b{color:#a8988a}
+#menu .mcaselist .kbtn:not(:last-child){width:round(calc(var(--k)*200px),1px)}   /* the three cases share one width */
+/* Blackwater backstory (BW01-BW08) before the call: the scenes in the stone frame, narration in the game's own dialogue box */
+#prologue{position:fixed;inset:0;z-index:55;background:#0d0a10;display:grid;place-items:center}
+#prologue .pframe{--s:var(--pc);position:relative;width:round(calc(var(--pc)*480px),1px);height:round(calc(var(--pc)*270px),1px);box-sizing:content-box;border:round(calc(var(--pc)*16px),1px) solid;border-image:url(/ui/ui_frame_stone_room.png) 16 / round(calc(var(--pc)*16px),1px) stretch;image-rendering:pixelated}
+#prologue canvas{display:block;width:100%;height:100%;image-rendering:pixelated;transition:opacity .35s}
+#prologue canvas.fade{opacity:0}
+#prologue .pribbon{position:absolute;left:round(calc(var(--s)*8px),1px);top:round(calc(var(--s)*8px),1px);height:round(calc(var(--s)*24px),1px);padding:0 round(calc(var(--s)*6px),1px);border:solid;border-width:round(calc(var(--s)*8px),1px) round(calc(var(--s)*14px),1px);border-image:url(/ui/ui_btn2_ribbon_default.png) 9 16 fill / round(calc(var(--s)*8px),1px) round(calc(var(--s)*14px),1px) stretch;display:flex;align-items:center;font:round(calc(var(--s)*6px),1px)/1 Silkscreen,monospace;color:#f4ce82;text-shadow:0 round(calc(var(--s)*1px),1px) 0 #000a;white-space:nowrap;image-rendering:pixelated}
+#prologue .pskip{position:absolute;right:round(calc(var(--s)*8px),1px);top:round(calc(var(--s)*8px),1px);pointer-events:auto}
+#prologue #dlg{z-index:2}
+
+/* notebook: kit index tabs switch sections; entries flow across both pages and turn with the page-turn animation */
+#notebook .spread{position:absolute;left:13%;right:13%;top:9%;bottom:31%;overflow:hidden;color:#2b1f22}
+#notebook .flow{height:100%;column-fill:auto;overflow:hidden;column-width:30cqw;column-gap:14cqw}   /* each page 30% of the book, the spine gap between: spread 74% = 30 + 14 + 30, so text never crosses the spine */
+#notebook .flow h3{break-after:avoid-column}
+#notebook .flow h4{margin:1.5cqw 0 .8cqw;font:1.62cqw/1.2 Silkscreen,monospace;color:#6b2a26;break-after:avoid-column}
+#notebook .flow h4:first-of-type{margin-top:0}
+#notebook .flow li{break-inside:avoid-column}
+#notebook .flow li .t{display:block}
+#notebook .flow li.ev .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#notebook .flow li.st b{color:#6b2a26;margin-right:.6cqw}
+#notebook .book{isolation:isolate}
+#notebook .nbtabs{position:absolute;left:55%;top:-5.6cqw;display:flex;gap:.8cqw;z-index:-1}   /* behind the pages: only the top of each tab shows above the book's edge */
+#notebook .nbtab{width:11cqw;height:6.05cqw;border:0;padding:0;background:center/100% 100% no-repeat;image-rendering:auto;cursor:var(--hand);transform:translateY(2.2cqw);filter:brightness(.72) saturate(.85);transition:transform .1s steps(2),filter .1s;outline:none}
+#notebook .nbtab.ev{background-image:url(/ui/ui_tab_evidence.png)}   /* user-designed tabs (art/src/tabs) */
+#notebook .nbtab.st{background-image:url(/ui/ui_tab_statements.png)}
+#notebook .nbtab.su{background-image:url(/ui/ui_tab_suspects.png)}
+#notebook .flow li.su{margin-bottom:.9cqw;align-items:center;line-height:1.25}   /* four suspects on one page */
+#notebook .flow li.su img{width:6.2cqw;border:.3cqw solid #6b4a32;background:#3a2a2a;image-rendering:pixelated}
+#notebook .flow li.su b{color:#6b2a26}
+#notebook .nbtab.on{transform:none;filter:none}
+#notebook .nbtab:hover,#notebook .nbtab:focus-visible{filter:brightness(.9);transform:translateY(1.2cqw)}
+#notebook .nbtab.on:hover,#notebook .nbtab.on:focus-visible{transform:none}
+#notebook .nbturn{all:unset;position:absolute;bottom:25%;cursor:var(--hand);font:1.47cqw/1 Silkscreen,monospace;color:#7a2a26;letter-spacing:.04em}
+#notebook .nbturn.next{right:10.5%}
+#notebook .nbturn.prev{left:12.5%}
+#notebook .nbturn.next::after{content:'NEXT ›'}
+#notebook .nbturn.prev::after{content:'‹ PREV'}
+#notebook .nbturn:hover,#notebook .nbturn:focus-visible{color:#a8362c}
+#notebook .nbturn.off{visibility:hidden}
+#notebook .nbcount{position:absolute;bottom:25%;left:54%;right:22%;text-align:center;font:1.47cqw/1 Silkscreen,monospace;color:#6b5444;pointer-events:none}
+#notebook .book.turning .spread,#notebook .book.turning .nbturn,#notebook .book.turning .nbcount{visibility:hidden}
+
+/* loading bar: kit scroll track, groove fills with the handle's gold */
+#loading{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#0d0a10;--lb:round(calc(var(--k,2)*1.5px),1px)}
+#loading .lbox{display:flex;flex-direction:column;align-items:center;gap:calc(var(--lb)*6)}
+#loading .ltxt{font:calc(var(--lb)*6) Silkscreen,monospace;color:#d8c4a0;letter-spacing:.12em}
+#loading .ltrack{position:relative;width:calc(var(--lb)*160);height:calc(var(--lb)*10);border:solid;border-width:0 calc(var(--lb)*7);border-image:url(/ui/ui_scroll_track.png) 0 7 fill / 0 calc(var(--lb)*7) stretch;image-rendering:pixelated}
+#loading .ltrack i{position:absolute;left:0;top:calc(var(--lb)*5);height:var(--lb);width:0;max-width:calc(100% - var(--lb)*1);background:#edac47;box-shadow:0 calc(var(--lb)*-1) 0 #f4ce82 inset;transition:width .15s steps(4)}
+#loading.ingame{background:#0b080dcc}
+/* volume sliders: kit scroll track + gold groove + scroll handle knob */
+#menu .kslider{all:unset;position:relative;box-sizing:border-box;width:round(calc(var(--k)*112px),1px);height:round(calc(var(--k)*10px),1px);border:solid;border-width:0 round(calc(var(--k)*7px),1px);border-image:url(/ui/ui_scroll_track.png) 0 7 fill / 0 round(calc(var(--k)*7px),1px) stretch;image-rendering:pixelated;cursor:var(--hand);touch-action:none}
+#menu .kslider::before{content:'';position:absolute;left:0;right:0;top:round(calc(var(--k)*5px),1px);height:round(var(--k)*1px,1px);background:#2b1a17;pointer-events:none}   /* empty groove reads dark, gold = volume */
+#menu .kslider .kfill{position:absolute;left:0;top:round(calc(var(--k)*5px),1px);height:round(var(--k)*1px,1px);background:#edac47;box-shadow:0 round(calc(var(--k)*-1px),1px) 0 #f4ce82 inset;pointer-events:none}
+#menu .kslider .kknob{position:absolute;top:50%;width:round(calc(var(--k)*8px),1px);height:round(calc(var(--k)*15px),1px);transform:translate(-50%,-50%);background:url(/ui/ui_scroll_handle.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 round(calc(var(--k)*1px),1px) 0 #0008);pointer-events:none;transition:transform .08s steps(2)}
+#menu .kslider:hover .kknob,#menu .kslider:focus-visible .kknob{transform:translate(-50%,-50%) scale(1.12);filter:brightness(1.12) drop-shadow(0 round(calc(var(--k)*1px),1px) 0 #0008)}
+#menu .kslider:focus-visible{outline:round(calc(var(--k)*1px),1px) dashed #7a2a26;outline-offset:round(calc(var(--k)*3px),1px)}
+/* review list */
+#menu .mgallery{max-height:92vh;overflow-y:auto;min-width:round(calc(var(--k)*420px),1px)}
+#menu .msec{margin:round(calc(var(--k)*3px),1px) 0 0;font:round(calc(var(--k)*5.5px),1px)/1 Silkscreen,monospace;color:#7a2a26}
+#menu .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:round(calc(var(--k)*2px),1px)}
+#menu .mgrid .kbtn{min-width:0;height:round(calc(var(--k)*18px),1px);padding:0 round(calc(var(--k)*3px),1px);font-size:round(calc(var(--k)*4.5px),1px)}
+/* loading skeleton */
+#menu .kskel{width:round(calc(var(--c)*118px),1px);height:round(calc(var(--c)*18px),1px);border-radius:round(calc(var(--c)*3px),1px);background:linear-gradient(90deg,#2a1f1c 0%,#4a3a30 50%,#2a1f1c 100%) 0 0/200% 100%;animation:skel 1.2s linear infinite;opacity:.8}
+#menu .kskel.big{height:round(calc(var(--c)*24px),1px)}
+@keyframes skel{to{background-position:-200% 0}}
+/* accessibility */
+html.lt #dlg p{font-size:round(calc(var(--s)*10.5px),1px)}
+html.lt #inspect .slot{font-size:round(calc(var(--s)*8px),1px)}
+html.lt #notebook li{font-size:2.353cqw}
+html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important}
+html.rm #menu .kbtn:hover,html.rm #menu .kicon:hover{transform:none}
+
+/* scroll bars: the kit's scroll track (turned upright) and brass scroll handle, everywhere a list scrolls */
+@supports (-moz-appearance:none){*{scrollbar-color:#c98a3a #3a2a2a}}   /* Firefox fallback; Chrome ignores the kit art if this is set */
+::-webkit-scrollbar{width:round(calc(var(--k,2)*6px),1px);height:round(calc(var(--k,2)*6px),1px);background:transparent}
+::-webkit-scrollbar-track{border:solid transparent;border-width:round(calc(var(--k,2)*5px),1px) 0;border-image:url(/ui/ui_scroll_track_v.png) 7 0 fill / round(calc(var(--k,2)*5px),1px) 0 stretch;image-rendering:pixelated}
+::-webkit-scrollbar-thumb{min-height:round(calc(var(--k,2)*20px),1px);border:solid transparent;border-width:round(calc(var(--k,2)*4px),1px) 0;border-image:url(/ui/ui_scroll_handle.png) 5 0 fill / round(calc(var(--k,2)*4px),1px) 0 stretch;image-rendering:pixelated}
+::-webkit-scrollbar-thumb:hover{filter:brightness(1.12)}
+::-webkit-scrollbar-button,::-webkit-scrollbar-corner{display:none;background:transparent}
+
+/* full-screen states: the user's scene in the stone frame, kit dialogue panel over its lower edge */
+#menu.state{background:#0d0a10}
+#menu .mstate{position:relative;width:calc(var(--s)*744px);height:calc(var(--s)*272px);background:#100c12 center/cover no-repeat;border:round(calc(var(--s)*16px),1px) solid;border-image:url(/ui/ui_frame_stone_room.png) 16 / round(calc(var(--s)*16px),1px) stretch;image-rendering:auto;box-sizing:content-box}   /* exactly the room view: same size and stone frame as gameplay */
+#menu .mstate .scap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:52%;box-sizing:border-box;gap:round(calc(var(--k)*2px),1px);padding:round(calc(var(--k)*3px),1px) round(calc(var(--k)*8px),1px)}   /* compact, low: the scene stays readable above it */
+#menu .mstate .stext{margin:0;font:round(calc(var(--k)*5px),1px)/1.4 "Pixelify Sans",sans-serif;color:#4a3426;text-align:center}
+
+/* rotate / screen too small: the main-screen brick wall, the kit dialogue panel; sized from the viewport so it fits any phone */
+#device{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#0d0a10 url(/ui/ui_backdrop_brick_cover.png) center/cover no-repeat;image-rendering:pixelated;--d:max(1px,min(0.55vmin,4px))}
+#device .dpanel{max-width:min(86vw,calc(var(--d)*240));display:flex;flex-direction:column;align-items:center;gap:calc(var(--d)*4);padding:calc(var(--d)*6) calc(var(--d)*10);border:calc(var(--d)*10) solid;border-image:url(/ui/ui_dialogue_panel.png) 10 / calc(var(--d)*10) stretch;background:#f0caa3 padding-box;image-rendering:pixelated}
+#device .dtitle{margin:0;text-align:center;font:calc(var(--d)*10)/1 Silkscreen,monospace;color:#5a2a26}
+#device .dtext{margin:0;text-align:center;font:calc(var(--d)*6.5)/1.45 "Pixelify Sans",sans-serif;color:#4a3426}
+
+/* loading over a scene: room-sized, in the stone frame; the case file (bar in the dark right side) or the sepia Blackwater card */
+#loading .lscene{display:contents}
+/* loading over a scene: the title-card frame (480x270 + stone border), both scenes are 16:9 and shown whole; bar centred on the kit dialogue panel */
+#loading[data-scene=case] .lscene,#loading[data-scene=blackwater] .lscene{display:block;position:relative;box-sizing:content-box;width:round(calc(var(--pc,2)*480px),1px);height:round(calc(var(--pc,2)*270px),1px);border:round(calc(var(--pc,2)*16px),1px) solid;border-image:url(/ui/ui_frame_stone_room.png) 16 / round(calc(var(--pc,2)*16px),1px) stretch;background:#140d08 center/cover no-repeat;--lb:round(calc(var(--pc,2)*1.5px),1px)}
+#loading[data-scene=case] .lscene{background-image:url(/ui/state_loading.webp);width:calc(var(--s)*744px);height:calc(var(--s)*272px);border-width:round(calc(var(--s)*16px),1px);border-image-width:round(calc(var(--s)*16px),1px);--lb:round(calc(var(--s)*1.5px),1px);background-position:center 20%}   /* the case file: exactly the room view (like the Restricted Archive), trimmed top and bottom */
+#loading[data-scene=blackwater] .lscene{background-image:url(/ui/state_blackwater.webp)}
+#loading[data-scene=case] .lbox,#loading[data-scene=blackwater] .lbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}   /* no box: the track sits on the scene */
+#loading[data-scene=case] .ltxt,#loading[data-scene=blackwater] .ltxt{color:#f4e2c0;text-shadow:var(--lb) 0 0 #1a100b,calc(var(--lb)*-1) 0 0 #1a100b,0 var(--lb) 0 #1a100b,0 calc(var(--lb)*-1) 0 #1a100b,var(--lb) var(--lb) 0 #1a100b}   /* pixel outline: readable over the art */
+#loading[data-scene=case] .ltrack,#loading[data-scene=blackwater] .ltrack{height:calc(var(--lb)*12);border-image:none;border-color:transparent;background:#050303 content-box;filter:drop-shadow(0 var(--lb) 0 #1a100bcc)}
+#loading[data-scene=case] .ltrack::after,#loading[data-scene=blackwater] .ltrack::after{content:'';position:absolute;top:0;bottom:0;left:calc(var(--lb)*-7);right:calc(var(--lb)*-7);border:solid;border-width:0 calc(var(--lb)*7);border-image:url(/ui/ui_scroll_track_loading.png) 0 7 fill / 0 calc(var(--lb)*7) stretch;image-rendering:pixelated;pointer-events:none}   /* the track (3 px groove) drawn over the gold, so the gold sits behind it */
+#loading[data-scene=case] .ltrack i,#loading[data-scene=blackwater] .ltrack i{top:calc(var(--lb)*5);height:calc(var(--lb)*3);max-width:100%;box-shadow:0 calc(var(--lb)*-1) 0 #f4ce82 inset}   /* a thick gold fill that reads at a glance */
+
+/* touch controls (phones / tablets): kit square buttons as a d-pad, the kit round button as E; hidden while dialogue or menus are up */
+#touch{inset:0;pointer-events:none}
+#touch .tpad{position:absolute;left:round(calc(var(--s)*10px),1px);bottom:round(calc(var(--s)*10px),1px);width:max(round(calc(var(--s)*66px),1px),144px);height:max(round(calc(var(--s)*66px),1px),144px);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);pointer-events:auto;touch-action:none}
+#touch .tpad button{--ic:none;border:0;padding:0;background:var(--ic) center/max(round(calc(var(--s)*10px),1px),22px) auto no-repeat,url(/ui/ui_btn2_square_default.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;opacity:.85;touch-action:none}
+#touch .tpad button.on{background:var(--ic) center/max(round(calc(var(--s)*10px),1px),22px) auto no-repeat,url(/ui/ui_btn2_square_pressed.png) 0 0/100% 100% no-repeat;opacity:1}
+#touch .tpad [data-dir=up]{grid-area:1/2}#touch .tpad [data-dir=left]{grid-area:2/1}#touch .tpad [data-dir=right]{grid-area:2/3}#touch .tpad [data-dir=down]{grid-area:3/2}
+#touch .tact{position:absolute;right:round(calc(var(--s)*14px),1px);bottom:round(calc(var(--s)*16px),1px);width:max(round(calc(var(--s)*30px),1px),64px);height:max(round(calc(var(--s)*30px),1px),64px);border:0;padding:0;background:url(/ui/ui_btn_icon_circle_default.png) 0 0/100% 100% no-repeat;font:max(round(calc(var(--s)*10px),1px),20px)/1 Silkscreen,monospace;color:#f4ce82;text-shadow:0 round(calc(var(--s)*1px),1px) 0 #000a;image-rendering:pixelated;pointer-events:auto;touch-action:none;opacity:.9}
+#touch .tact.on{background-image:url(/ui/ui_btn_icon_circle_pressed.png);opacity:1}
+
+/* settings: account section between dashed dividers; small kit buttons on the right */
+#menu .maccount{display:flex;align-items:center;justify-content:space-between;gap:round(calc(var(--k)*8px),1px);padding:round(calc(var(--k)*4px),1px) 0;border-top:round(calc(var(--k)*1px),1px) dashed #b8946a;border-bottom:round(calc(var(--k)*1px),1px) dashed #b8946a}
+#menu .maccount .mwho{display:flex;flex-direction:column;gap:round(calc(var(--k)*1.5px),1px);min-width:0}
+#menu .maccount .mlabel{font:round(calc(var(--k)*6px),1px)/1 Silkscreen,monospace;color:#5a2a26}
+#menu .maccount .mname{font:round(calc(var(--k)*6px),1px)/1.2 "Pixelify Sans",sans-serif;color:#3a2418;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menu .maccount .mname i{font-style:normal;color:#8a6a52}
+#menu .maccount .macts{display:flex;gap:round(calc(var(--k)*3px),1px);flex:none}
+#menu .kbtn.ksmall{--s2:calc(var(--k)*.66);min-width:0;padding:0 round(calc(var(--k)*8px),1px)}   /* hugs its label */
+#menu .msettings .mpips{justify-content:space-between}   /* text speed spreads across the same width as the sliders */
+#menu .msettings .kslider{flex:none}
+
+/* kit buttons, pixel-exact: whole-number scale, and each drawn at its art's true height (brown 25, red / parchment 26, ornate 33 rows),
+   so no row of the art is dropped or doubled (that showed as thin lines across the buttons) */
+#menu .kbtn{--s2:max(1, round(down, var(--k), 1))}
+#menu .kbtn.wide{height:calc(var(--s2)*25px)}
+#menu .kbtn.parchment,#menu .kbtn.destructive{height:calc(var(--s2)*26px)}
+#menu .kbtn.primary{height:calc(var(--s2)*33px)}
+#menu .kbtn.ksmall{--s2:max(1, round(down, var(--k), 1))}
+/* kit buttons drawn from three pieces of the art (left end, 1 px middle strip, right end), each at whole-pixel scale and its true height:
+   no slices meeting at hairline seams (art pieces: assets/ui/btn, cut from ui_btn2_*) */
+#menu .kbtn:not(.mpips > .kbtn):not(.mtitlemenu .kbtn){border-image:none!important;border-color:transparent!important;image-rendering:pixelated;background:var(--bl) left center/calc(var(--s2)*var(--cap)) calc(var(--s2)*var(--bh)) no-repeat,var(--br) right center/calc(var(--s2)*var(--cap)) calc(var(--s2)*var(--bh)) no-repeat,var(--bm) calc(var(--s2)*(var(--cap) - 1px)) center/calc(100% - var(--s2)*(var(--cap)*2 - 2px)) calc(var(--s2)*var(--bh)) no-repeat!important;background-origin:border-box!important;background-clip:border-box!important}
+#menu .kbtn.wide{--cap:9px;--bh:25px;--bl:url(/ui/btn/brown_default_l.png);--bm:url(/ui/btn/brown_default_m.png);--br:url(/ui/btn/brown_default_r.png)}
+#menu .kbtn.wide:hover{--cap:9px;--bh:25px;--bl:url(/ui/btn/brown_hover_l.png);--bm:url(/ui/btn/brown_hover_m.png);--br:url(/ui/btn/brown_hover_r.png)}
+#menu .kbtn.wide:focus-visible{--cap:9px;--bh:27px;--bl:url(/ui/btn/brown_selected_l.png);--bm:url(/ui/btn/brown_selected_m.png);--br:url(/ui/btn/brown_selected_r.png)}
+#menu .kbtn.wide:active{--cap:9px;--bh:24px;--bl:url(/ui/btn/brown_pressed_l.png);--bm:url(/ui/btn/brown_pressed_m.png);--br:url(/ui/btn/brown_pressed_r.png)}
+#menu .kbtn.wide:disabled{--cap:9px;--bh:27px;--bl:url(/ui/btn/brown_disabled_l.png);--bm:url(/ui/btn/brown_disabled_m.png);--br:url(/ui/btn/brown_disabled_r.png)}
+#menu .kbtn.destructive{--cap:9px;--bh:26px;--bl:url(/ui/btn/red_default_l.png);--bm:url(/ui/btn/red_default_m.png);--br:url(/ui/btn/red_default_r.png)}
+#menu .kbtn.destructive:hover{--cap:9px;--bh:25px;--bl:url(/ui/btn/red_hover_l.png);--bm:url(/ui/btn/red_hover_m.png);--br:url(/ui/btn/red_hover_r.png)}
+#menu .kbtn.destructive:focus-visible{--cap:9px;--bh:29px;--bl:url(/ui/btn/red_selected_l.png);--bm:url(/ui/btn/red_selected_m.png);--br:url(/ui/btn/red_selected_r.png)}
+#menu .kbtn.destructive:active{--cap:9px;--bh:26px;--bl:url(/ui/btn/red_pressed_l.png);--bm:url(/ui/btn/red_pressed_m.png);--br:url(/ui/btn/red_pressed_r.png)}
+#menu .kbtn.destructive:disabled{--cap:9px;--bh:28px;--bl:url(/ui/btn/red_disabled_l.png);--bm:url(/ui/btn/red_disabled_m.png);--br:url(/ui/btn/red_disabled_r.png)}
+#menu .kbtn.parchment{--cap:9px;--bh:26px;--bl:url(/ui/btn/parchment_default_l.png);--bm:url(/ui/btn/parchment_default_m.png);--br:url(/ui/btn/parchment_default_r.png)}
+#menu .kbtn.parchment:hover{--cap:9px;--bh:26px;--bl:url(/ui/btn/parchment_hover_l.png);--bm:url(/ui/btn/parchment_hover_m.png);--br:url(/ui/btn/parchment_hover_r.png)}
+#menu .kbtn.parchment:focus-visible{--cap:9px;--bh:26px;--bl:url(/ui/btn/parchment_selected_l.png);--bm:url(/ui/btn/parchment_selected_m.png);--br:url(/ui/btn/parchment_selected_r.png)}
+#menu .kbtn.parchment:active{--cap:9px;--bh:25px;--bl:url(/ui/btn/parchment_pressed_l.png);--bm:url(/ui/btn/parchment_pressed_m.png);--br:url(/ui/btn/parchment_pressed_r.png)}
+#menu .kbtn.parchment:disabled{--cap:9px;--bh:26px;--bl:url(/ui/btn/parchment_disabled_l.png);--bm:url(/ui/btn/parchment_disabled_m.png);--br:url(/ui/btn/parchment_disabled_r.png)}
+#menu .kbtn.primary{--cap:24px;--bh:33px;--bl:url(/ui/btn/ornate_default_l.png);--bm:url(/ui/btn/ornate_default_m.png);--br:url(/ui/btn/ornate_default_r.png)}
+#menu .kbtn.primary:hover{--cap:24px;--bh:33px;--bl:url(/ui/btn/ornate_hover_l.png);--bm:url(/ui/btn/ornate_hover_m.png);--br:url(/ui/btn/ornate_hover_r.png)}
+#menu .kbtn.primary:focus-visible{--cap:24px;--bh:33px;--bl:url(/ui/btn/ornate_selected_l.png);--bm:url(/ui/btn/ornate_selected_m.png);--br:url(/ui/btn/ornate_selected_r.png)}
+#menu .kbtn.primary:active{--cap:24px;--bh:33px;--bl:url(/ui/btn/ornate_pressed_l.png);--bm:url(/ui/btn/ornate_pressed_m.png);--br:url(/ui/btn/ornate_pressed_r.png)}
+#menu .kbtn.primary:disabled{--cap:24px;--bh:33px;--bl:url(/ui/btn/ornate_disabled_l.png);--bm:url(/ui/btn/ornate_disabled_m.png);--br:url(/ui/btn/ornate_disabled_r.png)}
+/* title screen, as originally designed: slim buttons, and keyboard selection carries the ornate frame (the focused button takes the ornate art, the primary falls back to the plain frame).
+   Drawn like every other button: three art pieces at whole-pixel scale and true height, so no slices meet at hairline seams. The ornate uses a 25-row cut of the kit art (assets/ui/btn/ornate_slim_*), the same rows dropped in every piece, so it fits the slim row */
+#menu .mtitlemenu .kbtn{--s2:max(1, round(down, var(--c), 1));border:0!important;border-image:none!important;height:calc(var(--s2)*var(--bh))!important;min-width:calc(var(--s2)*118px)!important;padding:0 calc(var(--s2)*21px)!important;image-rendering:pixelated;background:var(--bl) left center/calc(var(--s2)*var(--cap)) calc(var(--s2)*var(--bh)) no-repeat,var(--br) right center/calc(var(--s2)*var(--cap)) calc(var(--s2)*var(--bh)) no-repeat,var(--bm) calc(var(--s2)*(var(--cap) - 1px)) center/calc(100% - var(--s2)*(var(--cap)*2 - 2px)) calc(var(--s2)*var(--bh)) no-repeat!important}
+#menu .mtitlemenu .kbtn.primary,#menu .mtitlemenu .kbtn:not(.primary):focus-visible{--cap:24px;--bh:25px;--bl:url(/ui/btn/ornate_slim_default_l.png);--bm:url(/ui/btn/ornate_slim_default_m.png);--br:url(/ui/btn/ornate_slim_default_r.png);min-width:calc(var(--s2)*128px)!important;padding:0 calc(var(--s2)*30px)!important}
+#menu .mtitlemenu .kbtn.primary:hover,#menu .mtitlemenu .kbtn:not(.primary):focus-visible:hover{--cap:24px;--bh:25px;--bl:url(/ui/btn/ornate_slim_hover_l.png);--bm:url(/ui/btn/ornate_slim_hover_m.png);--br:url(/ui/btn/ornate_slim_hover_r.png)}
+#menu .mtitlemenu .kbtn.primary:active,#menu .mtitlemenu .kbtn:not(.primary):focus-visible:active{--cap:24px;--bh:25px;--bl:url(/ui/btn/ornate_slim_pressed_l.png);--bm:url(/ui/btn/ornate_slim_pressed_m.png);--br:url(/ui/btn/ornate_slim_pressed_r.png)}
+#menu .mtitlemenu:has(.kbtn:focus-visible) .kbtn.primary:not(:focus-visible){--cap:9px;--bh:25px;--bl:url(/ui/btn/brown_default_l.png);--bm:url(/ui/btn/brown_default_m.png);--br:url(/ui/btn/brown_default_r.png);min-width:calc(var(--s2)*118px)!important;padding:0 calc(var(--s2)*21px)!important}
+#menu .mtitlemenu:has(.kbtn:focus-visible) .kbtn.primary:not(:focus-visible):hover{--cap:9px;--bh:25px;--bl:url(/ui/btn/brown_hover_l.png);--bm:url(/ui/btn/brown_hover_m.png);--br:url(/ui/btn/brown_hover_r.png)}
+#menu .mtitlemenu:has(.kbtn:focus-visible) .kbtn.primary:not(:focus-visible):active{--cap:9px;--bh:24px;--bl:url(/ui/btn/brown_pressed_l.png);--bm:url(/ui/btn/brown_pressed_m.png);--br:url(/ui/btn/brown_pressed_r.png)}
+/* end screen (section 18): the key art; the ending stamped in ink under the logo; the case file (kit parchment panel) on the right, over the castle */
+#menu .mcover .mview.mendv{top:68%;align-items:center}
+#menu .mstamp{--ink:#e0483a;position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:round(calc(var(--c)*2px),1px);padding:round(calc(var(--c)*4px),1px) round(calc(var(--c)*7px),1px) round(calc(var(--c)*5px),1px);border:round(calc(var(--c)*2px),1px) solid var(--ink);box-shadow:inset 0 0 0 round(calc(var(--c)*2px),1px) #0000,inset 0 0 0 round(calc(var(--c)*3px),1px) var(--ink);color:var(--ink);background:#14101aa8;white-space:nowrap;transform:rotate(-5deg);filter:drop-shadow(0 round(calc(var(--c)*1px),1px) 0 #000);animation:mstampin .34s steps(6) .3s both}
+#menu .mstamp small{font:round(calc(var(--c)*4.5px),1px)/1 Silkscreen,monospace;letter-spacing:.3em;opacity:.85}
+#menu .mstamp span{font:calc(var(--c)*var(--fs))/1 Silkscreen,monospace;letter-spacing:.04em}
+#menu .mstamp.eA{--ink:#c9a27a}
+@keyframes mstampin{0%{transform:rotate(-5deg) scale(2.3);opacity:0}65%{transform:rotate(-5deg) scale(.93);opacity:1}100%{transform:rotate(-5deg) scale(1);opacity:1}}
+html.rm #menu .mstamp{animation:none}
+#menu .mcover .mfile{--s3:max(1, round(down, var(--c), 1));position:absolute;right:round(calc(var(--c)*8px),1px);top:round(calc(var(--c)*14px),1px);width:round(calc(var(--c)*116px),1px);box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;gap:round(calc(var(--c)*2.5px),1px);border:calc(var(--s3)*10px) solid;border-image:url(/ui/ui_dialogue_panel.png) 10 / calc(var(--s3)*10px) stretch;background:#f0caa3 padding-box;padding:round(calc(var(--c)*2px),1px) round(calc(var(--c)*3px),1px);image-rendering:pixelated;color:#2b1f22;animation:mfilein .3s steps(4) .55s both}
+@keyframes mfilein{from{opacity:0;translate:round(calc(var(--c)*8px),1px) 0}to{opacity:1;translate:0 0}}
+html.rm #menu .mcover .mfile{animation:none}
+#menu .mfile .ftitle{margin:0 0 round(calc(var(--c)*1px),1px);padding-bottom:round(calc(var(--c)*2px),1px);border-bottom:round(calc(var(--c)*1px),1px) solid #b8946a;text-align:center;font:round(calc(var(--c)*7px),1px)/1 Silkscreen,monospace;color:#5a2a26;letter-spacing:.08em}
+#menu .mfile .frow{display:flex;justify-content:space-between;gap:round(calc(var(--c)*4px),1px);margin:0;font:round(calc(var(--c)*5.5px),1px)/1.25 "Pixelify Sans",sans-serif}
+#menu .mfile .frow b{font-weight:600;color:#5a2a26}
+#menu .mfile .fnote{margin:round(calc(var(--c)*1px),1px) 0 0;text-align:center;font:round(calc(var(--c)*4.5px),1px)/1.35 "Pixelify Sans",sans-serif;color:#6b4a3a}
+#menu .mfile .fhint{color:#7a2a26}
+#menu .mcover .mfile .kbtn{--s2:var(--s3);width:100%;min-width:0;white-space:nowrap;font-size:round(calc(var(--s2)*5px),1px);gap:round(calc(var(--s2)*3px),1px);height:calc(var(--s2)*25px)!important;padding:0 calc(var(--s2)*9px)!important;margin-top:round(calc(var(--c)*1px),1px)}
+#menu .mfile .fcred{margin:round(calc(var(--c)*2px),1px) 0 0;text-align:center;line-height:1}
+#menu .mfile .fcred small{display:block;margin-bottom:round(calc(var(--c)*1.5px),1px);font:round(calc(var(--c)*4px),1px)/1 Silkscreen,monospace;letter-spacing:.25em;color:#8a6a4a}
+#menu .mfile .fcred span{font:600 round(calc(var(--c)*6px),1px)/1 "Pixelify Sans",sans-serif;color:#5a2a26}
+#menu .mcover .mview.mcenter .msolution .mlead{max-width:round(calc(var(--k)*190px),1px)}
+#menu .kbtn .msoon{position:absolute;right:round(calc(var(--k)*-9px),1px);top:50%;width:round(calc(var(--k)*28px),1px);height:auto;transform:translateY(-50%) rotate(-10deg);filter:drop-shadow(0 round(calc(var(--k)*1px),1px) 0 #0006);pointer-events:none}   /* COMING SOON wax seal on locked cases */
+#menu .mcaselist .kbtn{position:relative}
+/* settings is the tallest panel: tighter rows and a slimmer BACK so it stays inside the room view */
+#menu .msettings{gap:round(calc(var(--k)*3px),1px)}
+#menu .msettings .msgrid{gap:round(calc(var(--k)*2.5px),1px) round(calc(var(--k)*18px),1px)}
+#menu .msettings .maccount{padding:round(calc(var(--k)*2.5px),1px) 0}
+#menu .msettings>.kbtn.wide{--s2:max(1, round(down, calc(var(--k)*.8), 1))}
+/* CLOSE (books, settings, cover screens): whole-number scale and the brown art's true height, so its ends are never clipped */
+#menu .kbtn.mclose{--s2:max(1, round(down, var(--k), 1));height:calc(var(--s2)*25px)!important;min-width:calc(var(--s2)*56px)!important;padding:0 calc(var(--s2)*10px)!important;border-width:0!important;font-size:calc(var(--s2)*6px)!important}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="frame">
+  <div id="game"></div>
+  <div id="ui">
+    <div class="px" id="room">ARCHIVIST'S OFFICE</div>
+    <div class="px" id="hud">
+      <button id="bNotebook" title="Notebook (N)" aria-label="Open notebook"></button>
+      <button id="bSettings" title="Settings" aria-label="Open settings"></button>
+    </div>
+    <div class="px hidden" id="touch" aria-hidden="true">
+      <div class="tpad"><button data-dir="up" style="--ic:url(/ui/ui_icon_up.png)"></button><button data-dir="left" style="--ic:url(/ui/ui_icon_back.png)"></button><button data-dir="right" style="--ic:url(/ui/ui_icon_forward.png)"></button><button data-dir="down" style="--ic:url(/ui/ui_icon_down.png)"></button></div>
+      <button class="tact">E</button>
+    </div>
+    <div class="px hidden" id="prompt"><b>E</b><span></span></div>
+    <div class="px" id="help">ARROWS / WASD MOVE · E INTERACT · N NOTEBOOK</div>
+    <div class="px" id="toast" style="opacity:0"></div>
+    <img class="px" id="saveind" src="/ui/ui_icon_save.png" alt="Saving" title="Saving">
+    <div class="px hidden" id="cover"></div>
+    <div class="px hidden" id="dlg">
+      <div class="px portrait"><div class="win"><img alt=""></div></div>
+      <div class="px plate"></div>
+      <div class="px box"><p></p><div id="choices" class="hidden"></div></div>
+      <img class="px next" src="/ui/ui_continue_arrow.png" alt="Continue" title="Continue (E / Space)">
+    </div>
+    <div class="px modal hidden" id="inspect" role="dialog" aria-label="Evidence inspection">
+      <div class="sheet">
+        <img class="art" alt="">
+        <div><h2></h2><p class="sum"></p><div class="slot" aria-label="Evidence text region"></div>
+          <div class="row"><button class="btn" id="bAdd">ADD TO NOTEBOOK</button><button class="btn" id="bClose">CLOSE</button></div></div>
+      </div>
+    </div>
+    </div>
+    <div class="px modal hidden" id="present" role="dialog" aria-label="Present evidence">
+      <div class="sheet"><h2>PRESENT EVIDENCE</h2><div class="grid"></div><div class="row"><button class="btn" id="bPresentCancel">CANCEL</button></div></div>
+    </div>
+    <div class="px modal hidden" id="notebook" role="dialog" aria-label="Notebook">
+      <div class="book">
+        <div class="nbtabs"></div>
+        <div class="spread"><div class="flow"></div></div>
+        <button class="nbturn prev" aria-label="Previous page"></button><span class="nbcount"></span><button class="nbturn next" aria-label="Next page"></button>
+      </div>
+      <button class="btn close" id="bNbClose">CLOSE</button>
+    </div>
+  </div>
+</div></div>
+<div id="prologue" class="hidden"><div class="pframe"><canvas width="480" height="270"></canvas><div class="pribbon"></div><button class="btn pskip">SKIP</button></div></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

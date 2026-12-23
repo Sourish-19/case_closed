@@ -1,0 +1,953 @@
+{
+ "character_scale": 2,
+ "shadow": {
+  "w": 44,
+  "h": 12,
+  "color": "#211C26",
+  "alpha": 0.38
+ },
+ "rooms": {
+  "Library — Main Hall": {
+   "size": [
+    744,
+    280
+   ],
+   "walk": [
+    [
+     90,
+     196
+    ],
+    [
+     650,
+     196
+    ],
+    [
+     744,
+     228
+    ],
+    [
+     744,
+     280
+    ],
+    [
+     0,
+     280
+    ],
+    [
+     0,
+     228
+    ]
+   ],
+   "occluders": [
+    {
+     "rect": [
+      108,
+      184,
+      104,
+      90
+     ],
+     "depth": 274
+    },
+    {
+     "rect": [
+      206,
+      184,
+      104,
+      90
+     ],
+     "depth": 274
+    },
+    {
+     "rect": [
+      441,
+      184,
+      104,
+      90
+     ],
+     "depth": 274
+    },
+    {
+     "rect": [
+      534,
+      184,
+      104,
+      90
+     ],
+     "depth": 274
+    }
+   ],
+   "blockers": [
+    [
+     112,
+     218,
+     96,
+     62
+    ],
+    [
+     210,
+     218,
+     96,
+     62
+    ],
+    [
+     445,
+     218,
+     96,
+     62
+    ],
+    [
+     538,
+     218,
+     96,
+     62
+    ],
+    [
+     352,
+     196,
+     48,
+     20
+    ],
+    [
+     297,
+     196,
+     28,
+     11
+    ],
+    [
+     412,
+     196,
+     28,
+     11
+    ],
+    [
+     5,
+     220,
+     40,
+     60
+    ],
+    [
+     698,
+     220,
+     46,
+     60
+    ]
+   ],
+   "exits": [
+    {
+     "to": "Corridor & Entrance",
+     "rect": [
+      336,
+      270,
+      108,
+      10
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "label": "Examine the founder bust",
+     "rect": [
+      368,
+      108,
+      46,
+      98
+     ]
+    },
+    {
+     "label": "Read the open ledger",
+     "rect": [
+      155,
+      196,
+      55,
+      36
+     ]
+    },
+    {
+     "label": "Balcony (closed at night)",
+     "rect": [
+      8,
+      95,
+      60,
+      110
+     ]
+    }
+   ],
+   "spawns": {
+    "Corridor & Entrance": [
+     390,
+     262,
+     "up"
+    ]
+   },
+   "actors": [
+    [
+     "char_fox_idle_up_00",
+     390,
+     266
+    ],
+    [
+     "char_rowan_idle_down_00",
+     424,
+     242
+    ],
+    [
+     "char_clara_idle_right_00",
+     112,
+     266
+    ],
+    [
+     "npc_librarian_cat_idle_left_00",
+     676,
+     268
+    ]
+   ]
+  },
+  "Security Room": {
+   "size": [
+    688,
+    280
+   ],
+   "walk": [
+    [
+     100,
+     212
+    ],
+    [
+     560,
+     212
+    ],
+    [
+     650,
+     222
+    ],
+    [
+     650,
+     280
+    ],
+    [
+     100,
+     280
+    ]
+   ],
+   "occluders": [],
+   "blockers": [
+    [
+     0,
+     212,
+     80,
+     68
+    ],
+    [
+     188,
+     212,
+     274,
+     22
+    ],
+    [
+     240,
+     212,
+     85,
+     55
+    ],
+    [
+     380,
+     212,
+     85,
+     55
+    ],
+    [
+     465,
+     212,
+     80,
+     20
+    ],
+    [
+     650,
+     212,
+     38,
+     68
+    ]
+   ],
+   "exits": [
+    {
+     "to": "Corridor & Entrance",
+     "rect": [
+      572,
+      176,
+      58,
+      16
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "label": "Review CCTV footage",
+     "rect": [
+      198,
+      25,
+      252,
+      115
+     ]
+    },
+    {
+     "label": "Check the visitor register",
+     "rect": [
+      200,
+      145,
+      30,
+      28
+     ]
+    },
+    {
+     "label": "Read the duty roster",
+     "rect": [
+      478,
+      58,
+      84,
+      58
+     ]
+    }
+   ],
+   "spawns": {
+    "Corridor & Entrance": [
+     600,
+     214,
+     "down"
+    ]
+   },
+   "actors": [
+    [
+     "char_walter_idle_left_00",
+     520,
+     246
+    ],
+    [
+     "char_fox_idle_right_00",
+     150,
+     262
+    ]
+   ]
+  },
+  "Archivist's Office": {
+   "size": [
+    744,
+    272
+   ],
+   "walk": [
+    [
+     90,
+     172
+    ],
+    [
+     690,
+     172
+    ],
+    [
+     744,
+     204
+    ],
+    [
+     744,
+     272
+    ],
+    [
+     0,
+     272
+    ],
+    [
+     0,
+     238
+    ]
+   ],
+   "occluders": [
+    {
+     "rect": [
+      22,
+      228,
+      52,
+      44
+     ],
+     "depth": 272
+    },
+    {
+     "rect": [
+      706,
+      222,
+      38,
+      50
+     ],
+     "depth": 272
+    }
+   ],
+   "blockers": [
+    [
+     306,
+     128,
+     268,
+     110
+    ],
+    [
+     258,
+     136,
+     52,
+     26
+    ],
+    [
+     100,
+     140,
+     40,
+     24
+    ],
+    [
+     0,
+     160,
+     94,
+     88
+    ],
+    [
+     616,
+     140,
+     56,
+     40
+    ],
+    [
+     690,
+     150,
+     54,
+     98
+    ],
+    [
+     18,
+     246,
+     56,
+     26
+    ],
+    [
+     704,
+     246,
+     40,
+     26
+    ],
+    [
+     96,
+     132,
+     98,
+     96
+    ],
+    [
+     0,
+     246,
+     20,
+     26
+    ]
+   ],
+   "exits": [
+    {
+     "to": "Corridor & Entrance",
+     "rect": [
+      690,
+      160,
+      45,
+      20
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "label": "Examine the manuscript (12 pages)",
+     "rect": [
+      410,
+      130,
+      70,
+      30
+     ]
+    },
+    {
+     "label": "Read the notes on the side desk",
+     "rect": [
+      140,
+      120,
+      60,
+      30
+     ]
+    },
+    {
+     "label": "Study the framed map",
+     "rect": [
+      560,
+      10,
+      70,
+      60
+     ]
+    },
+    {
+     "label": "Search Elias's coat",
+     "rect": [
+      630,
+      70,
+      40,
+      90
+     ]
+    }
+   ],
+   "spawns": {
+    "Corridor & Entrance": [
+     700,
+     220,
+     "left"
+    ]
+   },
+   "actors": [
+    [
+     "char_fox_idle_left_00",
+     600,
+     246
+    ],
+    [
+     "char_rowan_idle_right_00",
+     262,
+     244
+    ]
+   ]
+  },
+  "Restricted Archive": {
+   "size": [
+    688,
+    270
+   ],
+   "walk": [
+    [
+     112,
+     175
+    ],
+    [
+     590,
+     175
+    ],
+    [
+     598,
+     262
+    ],
+    [
+     108,
+     262
+    ]
+   ],
+   "occluders": [],
+   "blockers": [
+    [
+     125,
+     175,
+     105,
+     95
+    ],
+    [
+     250,
+     210,
+     32,
+     60
+    ],
+    [
+     452,
+     190,
+     116,
+     80
+    ],
+    [
+     595,
+     220,
+     45,
+     50
+    ]
+   ],
+   "exits": [
+    {
+     "to": "Corridor & Entrance",
+     "rect": [
+      300,
+      262,
+      120,
+      8
+     ]
+    },
+    {
+     "to": "Old Records Annex (locked: annex key)",
+     "rect": [
+      330,
+      172,
+      90,
+      14
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "label": "Inspect the padlocked cage",
+     "rect": [
+      303,
+      44,
+      108,
+      122
+     ]
+    },
+    {
+     "label": "Read the flood records",
+     "rect": [
+      462,
+      192,
+      78,
+      26
+     ]
+    },
+    {
+     "label": "Search the archive cart",
+     "rect": [
+      135,
+      160,
+      85,
+      55
+     ]
+    }
+   ],
+   "spawns": {
+    "Corridor & Entrance": [
+     360,
+     258,
+     "up"
+    ],
+    "Old Records Annex": [
+     375,
+     200,
+     "down"
+    ]
+   },
+   "actors": [
+    [
+     "char_edgar_idle_left_00",
+     330,
+     236
+    ],
+    [
+     "char_fox_idle_up_00",
+     410,
+     262
+    ]
+   ]
+  },
+  "Old Records Annex": {
+   "size": [
+    744,
+    320
+   ],
+   "walk": [
+    [
+     150,
+     170
+    ],
+    [
+     640,
+     170
+    ],
+    [
+     640,
+     320
+    ],
+    [
+     150,
+     320
+    ]
+   ],
+   "occluders": [],
+   "blockers": [
+    [
+     228,
+     170,
+     332,
+     132
+    ],
+    [
+     445,
+     270,
+     45,
+     42
+    ],
+    [
+     165,
+     170,
+     42,
+     40
+    ],
+    [
+     214,
+     170,
+     48,
+     38
+    ],
+    [
+     268,
+     170,
+     34,
+     14
+    ],
+    [
+     528,
+     170,
+     64,
+     16
+    ],
+    [
+     608,
+     170,
+     54,
+     14
+    ]
+   ],
+   "exits": [
+    {
+     "to": "Restricted Archive",
+     "rect": [
+      300,
+      312,
+      150,
+      8
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "label": "Study the evidence board",
+     "rect": [
+      240,
+      22,
+      320,
+      105
+     ]
+    },
+    {
+     "label": "Examine the drainage plans",
+     "rect": [
+      335,
+      190,
+      110,
+      38
+     ]
+    },
+    {
+     "label": "Wind the gramophone",
+     "rect": [
+      655,
+      72,
+      68,
+      90
+     ]
+    }
+   ],
+   "spawns": {
+    "Restricted Archive": [
+     380,
+     306,
+     "up"
+    ]
+   },
+   "actors": [
+    [
+     "char_elias_idle_down_00",
+     200,
+     250
+    ],
+    [
+     "char_fox_idle_left_00",
+     610,
+     300
+    ]
+   ]
+  },
+  "Corridor & Entrance": {
+   "size": [
+    688,
+    320
+   ],
+   "walk": [
+    [
+     110,
+     290
+    ],
+    [
+     330,
+     290
+    ],
+    [
+     330,
+     262
+    ],
+    [
+     420,
+     180
+    ],
+    [
+     560,
+     180
+    ],
+    [
+     640,
+     240
+    ],
+    [
+     688,
+     290
+    ],
+    [
+     688,
+     320
+    ],
+    [
+     110,
+     320
+    ]
+   ],
+   "occluders": [],
+   "blockers": [
+    [
+     0,
+     210,
+     90,
+     110
+    ],
+    [
+     122,
+     210,
+     130,
+     92
+    ],
+    [
+     265,
+     228,
+     50,
+     42
+    ],
+    [
+     322,
+     180,
+     50,
+     65
+    ],
+    [
+     545,
+     195,
+     35,
+     42
+    ],
+    [
+     600,
+     232,
+     40,
+     42
+    ],
+    [
+     630,
+     280,
+     58,
+     40
+    ]
+   ],
+   "exits": [
+    {
+     "to": "Restricted Archive",
+     "rect": [
+      495,
+      170,
+      50,
+      20
+     ]
+    },
+    {
+     "to": "Library",
+     "rect": [
+      380,
+      312,
+      140,
+      8
+     ]
+    },
+    {
+     "to": "Security Room",
+     "rect": [
+      90,
+      230,
+      40,
+      70
+     ]
+    },
+    {
+     "to": "Archivist's Office",
+     "rect": [
+      640,
+      290,
+      48,
+      30
+     ]
+    }
+   ],
+   "hotspots": [
+    {
+     "label": "Read the noticeboard",
+     "rect": [
+      160,
+      115,
+      88,
+      82
+     ]
+    },
+    {
+     "label": "Ashford Heritage banner",
+     "rect": [
+      125,
+      70,
+      55,
+      135
+     ]
+    }
+   ],
+   "spawns": {
+    "Library": [
+     450,
+     306,
+     "up"
+    ],
+    "Security Room": [
+     120,
+     280,
+     "right"
+    ],
+    "Archivist's Office": [
+     650,
+     306,
+     "left"
+    ],
+    "Restricted Archive": [
+     520,
+     196,
+     "down"
+    ]
+   },
+   "actors": [
+    [
+     "char_edgar_idle_right_00",
+     250,
+     304
+    ],
+    [
+     "char_fox_idle_up_00",
+     460,
+     290
+    ]
+   ],
+   "depthScale": [
+    180,
+    0.55,
+    320,
+    1.0
+   ]
+  }
+ }
+}

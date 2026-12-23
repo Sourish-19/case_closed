@@ -1,0 +1,13 @@
+{
+ "scene": "title_anim",
+ "title": "Onboarding cover - falling leaves",
+ "fps": 12,
+ "frameWidth": 427,
+ "frameHeight": 240,
+ "frames": 72,
+ "columns": 8,
+ "rows": 9,
+ "loop": true,
+ "scale": 4,
+ "usage": "Draw base.png once, then play fx_sheet.png frames over it at fps (or play full_sheet.png alone)."
+}

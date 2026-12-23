@@ -1,0 +1,26 @@
+{
+ "id": "bw07_history",
+ "title": "The official history",
+ "frameWidth": 480,
+ "frameHeight": 270,
+ "pixelScale": 4,
+ "render": "nearest",
+ "layers": [
+  {
+   "name": "background",
+   "file": "background.png",
+   "static": true
+  },
+  {
+   "name": "overlay_frames",
+   "file": "overlay_frames.png",
+   "frames": 100,
+   "columns": 8,
+   "fps": 12,
+   "loop": false,
+   "note": "papers / dissolve / title, plays once"
+  }
+ ],
+ "loop": false,
+ "notes": "Draw layers in order. buildings/foreground are part of background (single traced plane). Reveal as an independent historical fragment; no spoilers in captions."
+}

@@ -1,0 +1,21 @@
+# text files: normalise line endings in the repository
+* text=auto
+# binary: never touch line endings (a PDF or image converted as text gets corrupted)
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.ogg binary
+*.mp3 binary
+*.wav binary
+*.mp4 binary
+*.webm binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.psd binary
+*.aseprite binary

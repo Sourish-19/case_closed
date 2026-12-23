@@ -1,0 +1,161 @@
+{
+ "id": "security_room",
+ "background": "background.png",
+ "size": [
+  688,
+  280
+ ],
+ "walkable": [
+  [
+   100,
+   212
+  ],
+  [
+   560,
+   212
+  ],
+  [
+   650,
+   222
+  ],
+  [
+   650,
+   280
+  ],
+  [
+   100,
+   280
+  ]
+ ],
+ "collision": [
+  [
+   0,
+   212,
+   80,
+   68
+  ],
+  [
+   188,
+   212,
+   274,
+   22
+  ],
+  [
+   240,
+   212,
+   85,
+   55
+  ],
+  [
+   380,
+   212,
+   85,
+   55
+  ],
+  [
+   465,
+   212,
+   80,
+   20
+  ],
+  [
+   650,
+   212,
+   38,
+   68
+  ]
+ ],
+ "occluders": [],
+ "spawns": {
+  "Corridor & Entrance": [
+   600,
+   214,
+   "down"
+  ]
+ },
+ "doors": [
+  {
+   "to": "Corridor & Entrance",
+   "rect": [
+    572,
+    176,
+    58,
+    16
+   ]
+  }
+ ],
+ "interactions": [
+  {
+   "label": "Review CCTV footage",
+   "rect": [
+    198,
+    25,
+    252,
+    115
+   ]
+  },
+  {
+   "label": "Check the visitor register",
+   "rect": [
+    200,
+    145,
+    30,
+    28
+   ]
+  },
+  {
+   "label": "Read the duty roster",
+   "rect": [
+    478,
+    58,
+    84,
+    58
+   ]
+  }
+ ],
+ "depthScale": null,
+ "notes": "walkable = floor polygon; collision rects [x,y,w,h] are not baked into art; occluder = slice of background drawn above actors whose feet y < depth",
+ "todo": null,
+ "furniture": [
+  [
+   0,
+   160,
+   80,
+   120
+  ],
+  [
+   188,
+   145,
+   274,
+   92
+  ],
+  [
+   240,
+   180,
+   85,
+   75
+  ],
+  [
+   380,
+   180,
+   85,
+   75
+  ],
+  [
+   465,
+   140,
+   80,
+   80
+  ],
+  [
+   634,
+   150,
+   54,
+   130
+  ]
+ ],
+ "spriteClear": {
+  "hw": 18,
+  "hh": 80
+ }
+}

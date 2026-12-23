@@ -1,0 +1,13 @@
+{
+ "scene": "BW08_ambient",
+ "title": "Present-day Ashford (ambient loop)",
+ "fps": 12,
+ "frameWidth": 480,
+ "frameHeight": 270,
+ "frames": 24,
+ "columns": 8,
+ "rows": 3,
+ "loop": true,
+ "scale": 4,
+ "usage": "Draw base.png once, then play fx_sheet.png frames over it at fps (or play full_sheet.png alone)."
+}

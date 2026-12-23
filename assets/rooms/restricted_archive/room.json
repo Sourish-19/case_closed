@@ -1,0 +1,179 @@
+{
+ "id": "restricted_archive",
+ "background": "background.png",
+ "size": [
+  688,
+  270
+ ],
+ "walkable": [
+  [
+   112,
+   175
+  ],
+  [
+   590,
+   175
+  ],
+  [
+   598,
+   262
+  ],
+  [
+   108,
+   262
+  ]
+ ],
+ "collision": [
+  [
+   125,
+   175,
+   105,
+   95
+  ],
+  [
+   250,
+   210,
+   32,
+   60
+  ],
+  [
+   452,
+   190,
+   116,
+   80
+  ],
+  [
+   595,
+   220,
+   45,
+   50
+  ]
+ ],
+ "occluders": [],
+ "spawns": {
+  "Corridor & Entrance": [
+   360,
+   258,
+   "up"
+  ],
+  "Old Records Annex": [
+   375,
+   200,
+   "down"
+  ]
+ },
+ "doors": [
+  {
+   "to": "Corridor & Entrance",
+   "rect": [
+    300,
+    262,
+    120,
+    8
+   ]
+  },
+  {
+   "to": "Old Records Annex (locked: annex key)",
+   "rect": [
+    330,
+    172,
+    90,
+    14
+   ]
+  }
+ ],
+ "interactions": [
+  {
+   "label": "Inspect the padlocked cage",
+   "rect": [
+    303,
+    44,
+    108,
+    122
+   ]
+  },
+  {
+   "label": "Read the flood records",
+   "rect": [
+    462,
+    192,
+    78,
+    26
+   ]
+  },
+  {
+   "label": "Search the archive cart",
+   "rect": [
+    135,
+    160,
+    85,
+    55
+   ]
+  }
+ ],
+ "depthScale": null,
+ "notes": "walkable = floor polygon; collision rects [x,y,w,h] are not baked into art; occluder = slice of background drawn above actors whose feet y < depth",
+ "todo": null,
+ "furniture": [
+  [
+   595,
+   220,
+   45,
+   50
+  ],
+  [
+   450,
+   192,
+   120,
+   78,
+   2
+  ],
+  [
+   250,
+   214,
+   32,
+   56,
+   2
+  ],
+  [
+   126,
+   160,
+   102,
+   100,
+   2
+  ]
+ ],
+ "spriteClear": {
+  "hw": 18,
+  "hh": 80
+ },
+ "props": [
+  {
+   "name": "desk",
+   "file": "props/desk.png",
+   "x": 450,
+   "y": 192,
+   "w": 120,
+   "h": 78,
+   "depth": 270
+  },
+  {
+   "name": "file_stand",
+   "file": "props/file_stand.png",
+   "x": 250,
+   "y": 214,
+   "w": 32,
+   "h": 56,
+   "depth": 270
+  },
+  {
+   "name": "cart",
+   "file": "props/cart.png",
+   "x": 126,
+   "y": 160,
+   "w": 102,
+   "h": 100,
+   "depth": 260
+  }
+ ]
+}

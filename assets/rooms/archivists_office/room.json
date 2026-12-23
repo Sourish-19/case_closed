@@ -1,0 +1,175 @@
+{
+ "id": "archivists_office",
+ "background": "background.png",
+ "size": [
+  744,
+  272
+ ],
+ "walkable": [
+  [
+   90,
+   172
+  ],
+  [
+   690,
+   172
+  ],
+  [
+   744,
+   204
+  ],
+  [
+   744,
+   272
+  ],
+  [
+   0,
+   272
+  ],
+  [
+   0,
+   238
+  ]
+ ],
+ "collision": [
+  [
+   306,
+   128,
+   268,
+   110
+  ],
+  [
+   258,
+   136,
+   52,
+   26
+  ],
+  [
+   100,
+   140,
+   40,
+   24
+  ],
+  [
+   0,
+   160,
+   94,
+   88
+  ],
+  [
+   616,
+   140,
+   56,
+   40
+  ],
+  [
+   690,
+   150,
+   54,
+   98
+  ],
+  [
+   18,
+   246,
+   56,
+   26
+  ],
+  [
+   704,
+   246,
+   40,
+   26
+  ],
+  [
+   96,
+   132,
+   98,
+   96
+  ],
+  [
+   0,
+   246,
+   20,
+   26
+  ]
+ ],
+ "occluders": [
+  {
+   "rect": [
+    22,
+    228,
+    52,
+    44
+   ],
+   "depth": 272
+  },
+  {
+   "rect": [
+    706,
+    222,
+    38,
+    50
+   ],
+   "depth": 272
+  }
+ ],
+ "spawns": {
+  "Corridor & Entrance": [
+   700,
+   220,
+   "left"
+  ]
+ },
+ "doors": [
+  {
+   "to": "Corridor & Entrance",
+   "rect": [
+    690,
+    160,
+    45,
+    20
+   ]
+  }
+ ],
+ "interactions": [
+  {
+   "label": "Examine the manuscript (12 pages)",
+   "rect": [
+    410,
+    130,
+    70,
+    30
+   ]
+  },
+  {
+   "label": "Read the notes on the side desk",
+   "rect": [
+    140,
+    120,
+    60,
+    30
+   ]
+  },
+  {
+   "label": "Study the framed map",
+   "rect": [
+    560,
+    10,
+    70,
+    60
+   ]
+  },
+  {
+   "label": "Search Elias's coat",
+   "rect": [
+    630,
+    70,
+    40,
+    90
+   ]
+  }
+ ],
+ "depthScale": null,
+ "notes": "walkable = floor polygon; collision rects [x,y,w,h] are not baked into art; occluder = slice of background drawn above actors whose feet y < depth",
+ "todo": null
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Blackwater fragments</title>
+<meta name="claude:search" content="A playable pixel-art cutscene from the cozy-noir detective game CASE CLOSED: eight animated historical fragments of the Blackwater flood shown in a framed game screen with typed dialogue, a fox detective portrait and chapter buttons. Click or press Space to advance; auto-play, pause, skip and restart controls sit on the screen. Looks like a retro RPG story sequence with rain, lightning, flood water and newspapers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14101a;--ink:#eaddc1;--muted:#a8948a;--s:2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#2a1f2c 0,#14101a 70%);color:var(--ink);font:16px/1.5 "Pixelify Sans",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:22px 16px 10px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.05;font-weight:600;color:#f4ce82}
+header p{margin:0;color:var(--muted);font-size:15px}
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;justify-items:center;gap:18px}
+.housing{position:relative;padding:calc(var(--s)*2px);border-style:solid;border-width:calc(var(--s)*10px);border-image:url(ui/ui_dialogue_panel.png) 10 / calc(var(--s)*10px) stretch;image-rendering:pixelated;background:#100c12}
+.stage{position:relative;width:calc(var(--s)*480px);height:calc(var(--s)*270px);overflow:hidden;cursor:pointer;outline:none}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.ui{position:absolute;inset:0;pointer-events:none}
+.px{image-rendering:pixelated;position:absolute}
+.ribbon{left:calc(var(--s)*8px);top:calc(var(--s)*8px);height:calc(var(--s)*24px);padding:0 calc(var(--s)*14px);border-style:solid;border-width:calc(var(--s)*6px) calc(var(--s)*12px);border-image:url(ui/btn_ribbon_default.png) 6 12 fill / calc(var(--s)*6px) calc(var(--s)*12px) stretch;display:flex;align-items:center;font:calc(var(--s)*7px)/1 Silkscreen,monospace;color:#f4ce82;white-space:nowrap;opacity:0;transition:opacity .5s}
+.ribbon.on{opacity:1}
+.tools{right:calc(var(--s)*6px);top:calc(var(--s)*6px);display:flex;gap:calc(var(--s)*3px);pointer-events:auto}
+.tools button{width:calc(var(--s)*33px);height:calc(var(--s)*33px);padding:0;border:0;background:none center/100% 100% no-repeat;image-rendering:pixelated;cursor:pointer;filter:drop-shadow(0 calc(var(--s)*1px) 0 #000a)}
+.tools button:hover,.tools button:focus-visible{filter:brightness(1.18) drop-shadow(0 calc(var(--s)*1px) 0 #000a)}
+.tools button:active{transform:translateY(calc(var(--s)*1px))}
+.tools button[aria-pressed=true]{filter:sepia(.4) brightness(1.25)}
+.tools button:focus-visible{outline:2px solid #f4ce82;outline-offset:2px}
+.dlg{left:calc(var(--s)*62px);right:calc(var(--s)*8px);bottom:calc(var(--s)*6px);height:calc(var(--s)*60px);border-style:solid;border-width:calc(var(--s)*10px);border-image:url(ui/ui_dialogue_panel.png) 10 fill / calc(var(--s)*10px) stretch;padding:calc(var(--s)*1px) calc(var(--s)*10px) 0 calc(var(--s)*8px);transition:opacity .35s,transform .35s}
+.dlg p{margin:0;font:calc(var(--s)*9px)/1.38 "Pixelify Sans",sans-serif;color:#2b1f22}
+.plate{left:calc(var(--s)*62px);bottom:calc(var(--s)*62px);width:calc(var(--s)*92px);height:calc(var(--s)*20px);border-style:solid;border-width:calc(var(--s)*6px) calc(var(--s)*12px);border-image:url(ui/ui_name_plaque.png) 7 14 fill / calc(var(--s)*6px) calc(var(--s)*12px) stretch;display:flex;align-items:center;justify-content:center;font:calc(var(--s)*6px)/1 Silkscreen,monospace;color:#3a2a28;transition:opacity .35s}
+.frame{left:calc(var(--s)*4px);bottom:calc(var(--s)*4px);width:calc(var(--s)*64px);height:calc(var(--s)*66px);background:url(ui/ui_portrait_frame.png) 0 0/100% 100%;transition:opacity .35s}
+.frame img{position:absolute;left:calc(var(--s)*8px);top:calc(var(--s)*9px);width:calc(var(--s)*48px);height:calc(var(--s)*48px);image-rendering:pixelated}
+.next{right:calc(var(--s)*14px);bottom:calc(var(--s)*12px);width:calc(var(--s)*12px);height:calc(var(--s)*12px);animation:bob .7s steps(2) infinite;opacity:0}
+.next.on{opacity:1}
+@keyframes bob{50%{transform:translateY(calc(var(--s)*2px))}}
+.hidden{opacity:0!important}
+.load{inset:0;display:grid;place-items:center;font:calc(var(--s)*8px) Silkscreen,monospace;color:#f4ce82;background:#14101a}
+.chapters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:calc(var(--s)*500px)}
+.chapters button{font:14px/1 Silkscreen,monospace;color:#f7f1e3;min-height:44px;padding:0 16px;border-style:solid;border-width:8px 14px;border-image:url(ui/btn_primary_default.png) 7 12 fill / 8px 14px stretch;background:none;image-rendering:pixelated;cursor:pointer}
+.chapters button:hover{border-image-source:url(ui/btn_primary_hover.png)}
+.chapters button[aria-current=true]{border-image-source:url(ui/btn_primary_selected.png);color:#f4ce82}
+.chapters button:focus-visible{outline:2px solid #f4ce82;outline-offset:3px}
+.hint{color:var(--muted);font-size:14px;margin:0}
+body.render header,body.render .chapters,body.render .hint{display:none}
+body.render main{min-height:100vh;align-content:center;padding:0}
+body.render *{transition:none!important}
+@media (prefers-reduced-motion:reduce){.next{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Blackwater fragments</h1>
+  <p>CASE CLOSED · Original 001 — historical sequence, 12 fps</p>
+</header>
+<main>
+  <div class="housing">
+    <div class="stage" id="stage" tabindex="0" aria-label="Cutscene. Click or press Space to continue.">
+      <canvas id="cv" width="480" height="270"></canvas>
+      <div class="ui">
+        <div class="px ribbon" id="ribbon"></div>
+        <div class="px tools">
+          <button id="bPlay" title="Auto-play" aria-pressed="false" style="background-image:url(ui/ui_icbtn_play.png)"></button>
+          <button id="bPause" title="Pause" aria-pressed="false" style="background-image:url(ui/ui_icbtn_pause.png)"></button>
+          <button id="bSkip" title="Next fragment" style="background-image:url(ui/ui_icbtn_forward.png)"></button>
+          <button id="bRestart" title="Restart" style="background-image:url(ui/ui_icbtn_restart.png)"></button>
+        </div>
+        <div class="px frame" id="frame"><img id="portrait" alt=""></div>
+        <div class="px plate" id="plate">THE DETECTIVE</div>
+        <div class="px dlg" id="dlg"><p id="line"></p></div>
+        <img class="px next" id="next" src="ui/ui_continue_arrow.png" alt="">
+        <div class="px load" id="load">Loading fragments…</div>
+      </div>
+    </div>
+  </div>
+  <nav class="chapters" id="chapters" aria-label="Fragments"></nav>
+  <p class="hint">Click the screen or press Space to continue. Each fragment can also be unlocked on its own in the game.</p>
+</main>
+<script>
+{
+const R=new URLSearchParams(location.search).has('render');let endAt=-1,fc=0;
+const S=[
+ {id:'BW01',t:'I · Before the flood',lines:[['neutral','Thirty-seven years ago, Blackwater was the warmest corner of Ashford.'],['think','Market stalls by the river, lamps on the bridge, families who knew each other by name.']]},
+ {id:'BW02',t:'II · The warnings',lines:[['think','That autumn, the municipal office kept its lamps burning late.'],['doubtful','Drainage plans. Engineering reports. Papers stamped, filed and set aside as the rain began.']]},
+ {id:'BW03',t:'III · The storm',lines:[['concerned','On the night of the fourteenth of October, the storm did not let up.'],['concerned','By midnight the river had climbed past the embankment.']]},
+ {id:'BW04',t:'IV · The flood',lines:[['sad','By dawn, Blackwater was underwater.'],['sad','Streets became channels. Homes went dark one window at a time.']]},
+ {id:'BW05',t:"V · Thomas's rescue",lines:[['surprised','Through the worst of it, one man kept going back into the water.'],['determined','Thomas — a neighbour, a father — rowed family after family to the bridge steps.']]},
+ {id:'BW06',t:'VI · The aftermath',lines:[['sad','When the water finally drew back, Blackwater counted what was left.'],['neutral','And beside Thomas, through all of it, stood his young son, Walter.']]},
+ {id:'BW07',t:'VII · The official history',lines:[['think','The papers called it a record storm. The inquiry agreed.'],['doubtful','Five years later, a university rose where the old district had stood.']]},
+ {id:'BW08',t:'VIII · Present day',amb:'BW08_ambient',lines:[['resolute','Ashford University. Thirty-seven years later.'],['determined','Somewhere in this archive, the rest of that story is still waiting to be read.']]}
+];
+const W=480,H=270,cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+const $=id=>document.getElementById(id);
+const res={};let loaded=0,total=0;
+const img=src=>new Promise(ok=>{const i=new Image();i.onload=()=>{loaded++;$('load').textContent='Loading fragments… '+Math.round(loaded/total*100)+'%';ok(i)};i.onerror=()=>ok(null);i.src=src});
+async function load(){
+  const ids=S.flatMap(s=>s.amb?[s.id,s.amb]:[s.id]);total=ids.length*2;
+  await Promise.all(ids.map(async id=>{
+    const a=await fetch('scenes/'+id+'/anim.json').then(r=>r.json());
+    const [b,f]=await Promise.all([img('scenes/'+id+'/base.png'),img('scenes/'+id+'/fx_sheet.png')]);
+    res[id]={a,b,f};
+  }));
+}
+function fit(){
+  const w=Math.min(innerWidth-32,1240),h=innerHeight*0.78;
+  let s=R?3:Math.max(1,Math.floor(Math.min((w-40)/500,(h)/290)));
+  document.documentElement.style.setProperty('--s',s);
+}
+addEventListener('resize',fit);fit();
+// ---------- playback
+let si=0,li=0,frame=0,acc=0,last=0,cur='BW01',paused=false,auto=false,typing=0,full='',shown=0,autoT=0,trans=null;
+const draw=(id,f,c=ctx)=>{const r=res[id];if(!r)return;c.drawImage(r.b,0,0);const a=r.a,n=a.frames;let k=a.loop?f%n:Math.min(f,n-1);c.drawImage(r.f,(k%a.columns)*W,Math.floor(k/a.columns)*H,W,H,0,0,W,H)};
+const off=[document.createElement('canvas'),document.createElement('canvas')];off.forEach(o=>{o.width=W;o.height=H});
+const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function tick(t){
+  const dt=Math.min(250,t-last);last=t;
+  if(!paused){acc+=dt;while(acc>=1000/12){acc-=1000/12;step()}}
+  requestAnimationFrame(tick);
+}
+function step(){
+  frame++;
+  const s=S[si];
+  if(s.amb&&cur===s.id&&frame>=res[s.id].a.frames){cur=s.amb;frame=0}
+  if(trans){
+    trans.k++;
+    draw(trans.from,trans.f0+trans.k,off[0].getContext('2d'));draw(cur,frame,off[1].getContext('2d'));
+    const A=off[0].getContext('2d').getImageData(0,0,W,H),Bd=off[1].getContext('2d').getImageData(0,0,W,H),thr=trans.k/12*16;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(B[(y&3)*4+(x&3)]<thr){const i=(y*W+x)*4;A.data[i]=Bd.data[i];A.data[i+1]=Bd.data[i+1];A.data[i+2]=Bd.data[i+2]}}
+    ctx.putImageData(A,0,0);if(trans.k>=12)trans=null;
+  }else draw(cur,frame);
+  if(typing&&shown<full.length){shown=Math.min(full.length,shown+3);$('line').textContent=full.slice(0,shown);if(shown>=full.length){typing=0;$('next').classList.add('on');autoT=0}}
+  else if(auto&&!typing&&!trans){autoT++;if(autoT>(R?34:22))advance()}
+}
+function say(){
+  const [mood,text]=S[si].lines[li];
+  $('portrait').src='ui/portrait_fox_'+mood+'.png';
+  full=text;shown=0;typing=1;$('line').textContent='';$('next').classList.remove('on');
+  ['dlg','plate','frame'].forEach(i=>$(i).classList.remove('hidden'));
+}
+function go(n){
+  const from=cur,f0=frame;si=(n+S.length)%S.length;li=0;cur=S[si].id;frame=0;
+  trans={from,f0,k:0};
+  $('ribbon').textContent=S[si].t;$('ribbon').classList.add('on');
+  [...$('chapters').children].forEach((b,i)=>b.setAttribute('aria-current',i===si));
+  say();
+}
+function advance(){
+  if(trans)return;
+  if(typing){shown=full.length;$('line').textContent=full;typing=0;$('next').classList.add('on');autoT=0;return}
+  if(li<S[si].lines.length-1){li++;say();return}
+  if(si<S.length-1)go(si+1);else{endAt=fc;['dlg','plate','frame'].forEach(i=>$(i).classList.add('hidden'));$('next').classList.remove('on')}
+}
+$('chapters').innerHTML=S.map((s,i)=>`<button data-i="${i}">${s.t.split(' · ')[0]} · ${s.id}</button>`).join('');
+$('chapters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(+b.dataset.i);$('stage').focus()}});
+$('stage').addEventListener('click',e=>{if(!e.target.closest('.tools'))advance()});
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'){if(document.activeElement.tagName==='BUTTON'&&document.activeElement.closest('.chapters'))return;e.preventDefault();advance()}if(e.code==='ArrowRight')go(si+1);if(e.code==='ArrowLeft')go(si-1)});
+$('bPlay').onclick=e=>{auto=!auto;e.currentTarget.setAttribute('aria-pressed',auto);autoT=0};
+$('bPause').onclick=e=>{paused=!paused;e.currentTarget.setAttribute('aria-pressed',paused)};
+$('bSkip').onclick=()=>{go(si+1);$('stage').focus()};
+$('bRestart').onclick=()=>{go(0)};
+load().then(()=>{$('load').remove();cur='BW01';draw(cur,0);$('ribbon').textContent=S[0].t;$('ribbon').classList.add('on');$('chapters').children[0].setAttribute('aria-current','true');say();if(R){document.body.classList.add('render');auto=true;$('bPlay').setAttribute('aria-pressed','true');window.__step=()=>{step();fc++;return {fc,endAt}};return}requestAnimationFrame(t=>{last=t;requestAnimationFrame(tick)})});
+}
+</script>
+</body>
+</html>

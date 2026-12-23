@@ -1,0 +1,229 @@
+{
+ "id": "old_records_annex",
+ "background": "background.png",
+ "size": [
+  744,
+  320
+ ],
+ "walkable": [
+  [
+   150,
+   170
+  ],
+  [
+   640,
+   170
+  ],
+  [
+   640,
+   210
+  ],
+  [
+   662,
+   210
+  ],
+  [
+   662,
+   320
+  ],
+  [
+   150,
+   320
+  ]
+ ],
+ "collision": [
+  [
+   228,
+   170,
+   332,
+   132
+  ],
+  [
+   445,
+   270,
+   45,
+   42
+  ],
+  [
+   165,
+   170,
+   42,
+   40
+  ],
+  [
+   214,
+   170,
+   48,
+   38
+  ],
+  [
+   268,
+   170,
+   34,
+   14
+  ],
+  [
+   528,
+   170,
+   64,
+   16
+  ],
+  [
+   608,
+   170,
+   54,
+   14
+  ]
+ ],
+ "occluders": [
+  {
+   "rect": [
+    430,
+    168,
+    52,
+    46
+   ],
+   "depth": 214
+  },
+  {
+   "rect": [
+    484,
+    134,
+    44,
+    80
+   ],
+   "depth": 214
+  }
+ ],
+ "spawns": {
+  "Restricted Archive": [
+   380,
+   306,
+   "up"
+  ]
+ },
+ "doors": [
+  {
+   "to": "Restricted Archive",
+   "rect": [
+    300,
+    312,
+    150,
+    8
+   ]
+  }
+ ],
+ "interactions": [
+  {
+   "label": "Study the evidence board",
+   "rect": [
+    240,
+    22,
+    320,
+    105
+   ]
+  },
+  {
+   "label": "Examine the drainage plans",
+   "rect": [
+    335,
+    190,
+    110,
+    38
+   ]
+  },
+  {
+   "label": "Wind the gramophone",
+   "rect": [
+    655,
+    72,
+    68,
+    90
+   ]
+  }
+ ],
+ "depthScale": null,
+ "notes": "walkable = floor polygon; collision rects [x,y,w,h] are not baked into art; occluder = slice of background drawn above actors whose feet y < depth",
+ "todo": null,
+ "furniture": [
+  [
+   228,
+   182,
+   332,
+   108
+  ],
+  [
+   445,
+   270,
+   45,
+   30
+  ],
+  [
+   165,
+   152,
+   46,
+   58
+  ],
+  [
+   214,
+   88,
+   48,
+   108
+  ],
+  [
+   268,
+   108,
+   34,
+   64
+  ],
+  [
+   528,
+   94,
+   64,
+   64
+  ],
+  [
+   608,
+   138,
+   54,
+   34
+  ],
+  [
+   638,
+   240,
+   78,
+   80,
+   2
+  ],
+  [
+   372,
+   150,
+   44,
+   34
+  ]
+ ],
+ "spriteClear": {
+  "hw": 18,
+  "hh": 80
+ },
+ "props": [
+  {
+   "name": "table",
+   "file": "props/table.png",
+   "x": 228,
+   "y": 140,
+   "w": 334,
+   "h": 164,
+   "depth": 304
+  },
+  {
+   "name": "boxes",
+   "file": "props/boxes.png",
+   "x": 638,
+   "y": 240,
+   "w": 78,
+   "h": 80,
+   "depth": 320
+  }
+ ]
+}

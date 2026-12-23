@@ -1,0 +1,405 @@
+[
+  {
+    "index": 0,
+    "file": "batch_000.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 35621
+  },
+  {
+    "index": 1,
+    "file": "batch_001.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 36137
+  },
+  {
+    "index": 2,
+    "file": "batch_002.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 36669
+  },
+  {
+    "index": 3,
+    "file": "batch_003.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 37502
+  },
+  {
+    "index": 4,
+    "file": "batch_004.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 38145
+  },
+  {
+    "index": 5,
+    "file": "batch_005.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 37895
+  },
+  {
+    "index": 6,
+    "file": "batch_006.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 37035
+  },
+  {
+    "index": 7,
+    "file": "batch_007.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 37097
+  },
+  {
+    "index": 8,
+    "file": "batch_008.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 37602
+  },
+  {
+    "index": 9,
+    "file": "batch_009.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 37082
+  },
+  {
+    "index": 10,
+    "file": "batch_010.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 36638
+  },
+  {
+    "index": 11,
+    "file": "batch_011.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance"
+    ],
+    "bytes": 36433
+  },
+  {
+    "index": 12,
+    "file": "batch_012.js",
+    "rectangles": 6000,
+    "assets": [
+      "entrance",
+      "btn_primary_default",
+      "btn_primary_hover",
+      "btn_primary_pressed"
+    ],
+    "bytes": 39667
+  },
+  {
+    "index": 13,
+    "file": "batch_013.js",
+    "rectangles": 6000,
+    "assets": [
+      "btn_primary_pressed",
+      "btn_primary_selected",
+      "btn_primary_disabled",
+      "btn_primary_locked",
+      "btn_secondary_parchment_default",
+      "btn_secondary_parchment_hover",
+      "btn_secondary_parchment_pressed",
+      "btn_secondary_parchment_selected",
+      "btn_secondary_parchment_disabled",
+      "btn_secondary_parchment_locked",
+      "btn_destructive_default",
+      "btn_destructive_hover",
+      "btn_destructive_pressed"
+    ],
+    "bytes": 41973
+  },
+  {
+    "index": 14,
+    "file": "batch_014.js",
+    "rectangles": 6000,
+    "assets": [
+      "btn_destructive_pressed",
+      "btn_destructive_selected",
+      "btn_destructive_disabled",
+      "btn_destructive_locked",
+      "btn_confirm_default",
+      "btn_confirm_hover",
+      "btn_confirm_pressed",
+      "btn_confirm_selected",
+      "btn_confirm_disabled",
+      "btn_confirm_locked",
+      "btn_secondary_midnight_default",
+      "btn_secondary_midnight_hover",
+      "btn_secondary_midnight_pressed",
+      "btn_secondary_midnight_selected",
+      "btn_secondary_midnight_disabled"
+    ],
+    "bytes": 41992
+  },
+  {
+    "index": 15,
+    "file": "batch_015.js",
+    "rectangles": 6000,
+    "assets": [
+      "btn_secondary_midnight_disabled",
+      "btn_secondary_midnight_locked",
+      "btn_icon_square_default",
+      "btn_icon_square_hover",
+      "btn_icon_square_pressed",
+      "btn_icon_square_selected",
+      "btn_icon_square_disabled",
+      "btn_icon_square_locked",
+      "btn_icon_circle_default",
+      "btn_icon_circle_hover",
+      "btn_icon_circle_pressed",
+      "btn_icon_circle_selected",
+      "btn_icon_circle_disabled",
+      "btn_icon_circle_locked"
+    ],
+    "bytes": 41811
+  },
+  {
+    "index": 16,
+    "file": "batch_016.js",
+    "rectangles": 6000,
+    "assets": [
+      "btn_icon_circle_locked",
+      "btn_menu_wide_default",
+      "btn_menu_wide_hover",
+      "btn_menu_wide_pressed",
+      "btn_menu_wide_selected",
+      "btn_menu_wide_disabled",
+      "btn_menu_wide_locked",
+      "btn_dialogue_choice_default",
+      "btn_dialogue_choice_hover",
+      "btn_dialogue_choice_pressed",
+      "btn_dialogue_choice_selected",
+      "btn_dialogue_choice_disabled",
+      "btn_dialogue_choice_locked"
+    ],
+    "bytes": 42118
+  },
+  {
+    "index": 17,
+    "file": "batch_017.js",
+    "rectangles": 6000,
+    "assets": [
+      "btn_dialogue_choice_locked",
+      "btn_case_select_premium_default",
+      "btn_case_select_premium_hover",
+      "btn_case_select_premium_pressed",
+      "btn_case_select_premium_selected",
+      "btn_case_select_premium_disabled",
+      "btn_case_select_premium_locked",
+      "btn_ghost_brass_default",
+      "btn_ghost_brass_hover"
+    ],
+    "bytes": 41658
+  },
+  {
+    "index": 18,
+    "file": "batch_018.js",
+    "rectangles": 6000,
+    "assets": [
+      "btn_ghost_brass_hover",
+      "btn_ghost_brass_pressed",
+      "btn_ghost_brass_selected",
+      "btn_ghost_brass_disabled",
+      "btn_ghost_brass_locked",
+      "btn_context_small_default",
+      "btn_context_small_hover",
+      "btn_context_small_pressed",
+      "btn_context_small_selected",
+      "btn_context_small_disabled",
+      "btn_context_small_locked",
+      "btn_tab_default",
+      "btn_tab_hover",
+      "btn_tab_pressed",
+      "btn_tab_selected",
+      "btn_tab_disabled"
+    ],
+    "bytes": 43401
+  },
+  {
+    "index": 19,
+    "file": "batch_019.js",
+    "rectangles": 6000,
+    "assets": [
+      "btn_tab_disabled",
+      "btn_tab_locked",
+      "btn_ribbon_default",
+      "btn_ribbon_hover",
+      "btn_ribbon_pressed",
+      "btn_ribbon_selected",
+      "btn_ribbon_disabled",
+      "btn_ribbon_locked",
+      "btn_locked_padlock_default",
+      "btn_locked_padlock_hover",
+      "btn_locked_padlock_pressed",
+      "btn_locked_padlock_selected"
+    ],
+    "bytes": 41278
+  },
+  {
+    "index": 20,
+    "file": "batch_020.js",
+    "rectangles": 6000,
+    "assets": [
+      "btn_locked_padlock_selected",
+      "btn_locked_padlock_disabled",
+      "btn_locked_padlock_locked",
+      "nb_open_anim_00",
+      "nb_open_anim_01"
+    ],
+    "bytes": 40336
+  },
+  {
+    "index": 21,
+    "file": "batch_021.js",
+    "rectangles": 6000,
+    "assets": [
+      "nb_open_anim_01",
+      "nb_open_anim_02"
+    ],
+    "bytes": 38944
+  },
+  {
+    "index": 22,
+    "file": "batch_022.js",
+    "rectangles": 6000,
+    "assets": [
+      "nb_open_anim_02",
+      "nb_open_anim_03"
+    ],
+    "bytes": 39042
+  },
+  {
+    "index": 23,
+    "file": "batch_023.js",
+    "rectangles": 6000,
+    "assets": [
+      "nb_open_anim_03",
+      "nb_open_anim_04",
+      "nb_open_anim_05"
+    ],
+    "bytes": 39514
+  },
+  {
+    "index": 24,
+    "file": "batch_024.js",
+    "rectangles": 6000,
+    "assets": [
+      "nb_open_anim_05",
+      "nb_open_anim_06",
+      "nb_open_anim_07"
+    ],
+    "bytes": 39492
+  },
+  {
+    "index": 25,
+    "file": "batch_025.js",
+    "rectangles": 6000,
+    "assets": [
+      "nb_open_anim_07",
+      "nb_page_turn_00"
+    ],
+    "bytes": 39201
+  },
+  {
+    "index": 26,
+    "file": "batch_026.js",
+    "rectangles": 6000,
+    "assets": [
+      "nb_page_turn_00",
+      "nb_page_turn_01"
+    ],
+    "bytes": 39308
+  },
+  {
+    "index": 27,
+    "file": "batch_027.js",
+    "rectangles": 6000,
+    "assets": [
+      "nb_page_turn_01",
+      "nb_page_turn_02"
+    ],
+    "bytes": 39079
+  },
+  {
+    "index": 28,
+    "file": "batch_028.js",
+    "rectangles": 6000,
+    "assets": [
+      "nb_page_turn_02",
+      "nb_page_turn_03",
+      "nb_page_turn_04"
+    ],
+    "bytes": 39489
+  },
+  {
+    "index": 29,
+    "file": "batch_029.js",
+    "rectangles": 6000,
+    "assets": [
+      "nb_page_turn_04",
+      "nb_page_turn_05"
+    ],
+    "bytes": 39189
+  },
+  {
+    "index": 30,
+    "file": "batch_030.js",
+    "rectangles": 6000,
+    "assets": [
+      "nb_page_turn_05",
+      "nb_page_turn_06"
+    ],
+    "bytes": 39276
+  },
+  {
+    "index": 31,
+    "file": "batch_031.js",
+    "rectangles": 6000,
+    "assets": [
+      "nb_page_turn_06",
+      "nb_page_turn_07"
+    ],
+    "bytes": 39211
+  },
+  {
+    "index": 32,
+    "file": "batch_032.js",
+    "rectangles": 499,
+    "assets": [
+      "nb_page_turn_07"
+    ],
+    "bytes": 5715
+  }
+]

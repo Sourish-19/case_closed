@@ -1,0 +1,15 @@
+rules_version = '2';
+// CASE CLOSED: players may only *send* bug reports and feedback. Nobody can read, change or delete them from the game;
+// you read them in the Firebase console (Firestore > reports).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /reports/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['kind', 'text', 'uid', 'room', 'phase', 'version', 'browser', 'screen', 'createdAt'])
+        && request.resource.data.kind in ['bug', 'feedback']
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

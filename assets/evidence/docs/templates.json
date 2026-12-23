@@ -1,0 +1,248 @@
+{
+ "poster": {
+  "file": "evidence/docs/poster.png",
+  "w": 122,
+  "h": 162,
+  "regions": {
+   "body": [
+    14,
+    60,
+    92,
+    86
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "display"
+ },
+ "bound_report": {
+  "file": "evidence/docs/bound_report.png",
+  "w": 122,
+  "h": 162,
+  "regions": {
+   "body": [
+    24,
+    32,
+    80,
+    92
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "serif"
+ },
+ "form": {
+  "file": "evidence/docs/form.png",
+  "w": 142,
+  "h": 172,
+  "regions": {
+   "body": [
+    28,
+    30,
+    100,
+    114
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "serif"
+ },
+ "stamped_report": {
+  "file": "evidence/docs/stamped_report.png",
+  "w": 142,
+  "h": 172,
+  "regions": {
+   "body": [
+    28,
+    30,
+    100,
+    90
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "serif"
+ },
+ "clipping": {
+  "file": "evidence/docs/clipping.png",
+  "w": 132,
+  "h": 114,
+  "regions": {
+   "body": [
+    8,
+    26,
+    114,
+    76
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "serif"
+ },
+ "manuscript_page": {
+  "file": "evidence/docs/manuscript_page.png",
+  "w": 132,
+  "h": 172,
+  "regions": {
+   "body": [
+    20,
+    14,
+    96,
+    140
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "serif"
+ },
+ "page_leaf": {
+  "file": "evidence/docs/page_leaf.png",
+  "w": 132,
+  "h": 172,
+  "regions": {
+   "body": [
+    20,
+    14,
+    96,
+    140
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "serif"
+ },
+ "agreement": {
+  "file": "evidence/docs/agreement.png",
+  "w": 132,
+  "h": 172,
+  "regions": {
+   "body": [
+    14,
+    14,
+    102,
+    118
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "serif"
+ },
+ "notebook_page": {
+  "file": "evidence/docs/notebook_page.png",
+  "w": 132,
+  "h": 162,
+  "regions": {
+   "body": [
+    22,
+    15,
+    98,
+    132
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "hand"
+ },
+ "note": {
+  "file": "evidence/docs/note.png",
+  "w": 106,
+  "h": 86,
+  "regions": {
+   "body": [
+    8,
+    14,
+    88,
+    62
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "hand"
+ },
+ "recorder": {
+  "file": "evidence/docs/recorder.png",
+  "w": 142,
+  "h": 152,
+  "regions": {
+   "lcd": [
+    20,
+    10,
+    58,
+    14
+   ],
+   "body": [
+    8,
+    70,
+    124,
+    72
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "mono"
+ },
+ "letter": {
+  "file": "evidence/docs/letter.png",
+  "w": 132,
+  "h": 172,
+  "regions": {
+   "body": [
+    12,
+    12,
+    106,
+    146
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "hand"
+ },
+ "official_letter": {
+  "file": "evidence/docs/official_letter.png",
+  "w": 132,
+  "h": 172,
+  "regions": {
+   "body": [
+    12,
+    12,
+    106,
+    146
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "hand"
+ },
+ "plan": {
+  "file": "evidence/docs/plan.png",
+  "w": 172,
+  "h": 126,
+  "regions": {
+   "body": [
+    10,
+    79,
+    150,
+    34
+   ]
+  },
+  "ink": "#f5f1e4",
+  "font": "mono"
+ },
+ "ledger": {
+  "file": "evidence/docs/ledger.png",
+  "w": 172,
+  "h": 126,
+  "regions": {
+   "body": [
+    7,
+    16,
+    71,
+    98
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "mono"
+ },
+ "case_file": {
+  "file": "evidence/docs/case_file.png",
+  "w": 142,
+  "h": 172,
+  "regions": {
+   "body": [
+    16,
+    36,
+    108,
+    120
+   ]
+  },
+  "ink": "#2e2425",
+  "font": "mono"
+ }
+}

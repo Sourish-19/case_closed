@@ -1,0 +1,273 @@
+{
+ "sequence": "Blackwater historical fragments",
+ "fps": 12,
+ "native": [
+  480,
+  270
+ ],
+ "display_scale": 4,
+ "spoiler_rule": "No scene reveals Alden's responsibility or Thomas's false safety report.",
+ "scenes": [
+  {
+   "scene": "BW01",
+   "title": "Blackwater before the flood",
+   "fps": 12,
+   "frameWidth": 480,
+   "frameHeight": 270,
+   "frames": 24,
+   "columns": 8,
+   "rows": 3,
+   "loop": true,
+   "scale": 4,
+   "usage": "Draw base.png once, then play fx_sheet.png frames over it at fps (or play full_sheet.png alone).",
+   "folder": "BW01",
+   "seconds": 2.0,
+   "files": {
+    "base.png": "BW01/base.png",
+    "fx_sheet.png": "BW01/fx_sheet.png",
+    "full_sheet.png": "BW01/full_sheet.png",
+    "preview.gif": "BW01/preview.gif",
+    "preview.webp": "BW01/preview.webp"
+   },
+   "sizes_kb": {
+    "base.png": 112,
+    "fx_sheet.png": 69,
+    "full_sheet.png": 560,
+    "preview.gif": 2516,
+    "preview.webp": 670
+   }
+  },
+  {
+   "scene": "BW02",
+   "title": "The historical warnings",
+   "fps": 12,
+   "frameWidth": 480,
+   "frameHeight": 270,
+   "frames": 48,
+   "columns": 8,
+   "rows": 6,
+   "loop": true,
+   "scale": 4,
+   "usage": "Draw base.png once, then play fx_sheet.png frames over it at fps (or play full_sheet.png alone).",
+   "folder": "BW02",
+   "seconds": 4.0,
+   "files": {
+    "base.png": "BW02/base.png",
+    "fx_sheet.png": "BW02/fx_sheet.png",
+    "full_sheet.png": "BW02/full_sheet.png",
+    "preview.gif": "BW02/preview.gif",
+    "preview.webp": "BW02/preview.webp"
+   },
+   "sizes_kb": {
+    "base.png": 74,
+    "fx_sheet.png": 81,
+    "full_sheet.png": 752,
+    "preview.gif": 340,
+    "preview.webp": 225
+   }
+  },
+  {
+   "scene": "BW03",
+   "title": "The storm",
+   "fps": 12,
+   "frameWidth": 480,
+   "frameHeight": 270,
+   "frames": 48,
+   "columns": 8,
+   "rows": 6,
+   "loop": true,
+   "scale": 4,
+   "usage": "Draw base.png once, then play fx_sheet.png frames over it at fps (or play full_sheet.png alone).",
+   "folder": "BW03",
+   "seconds": 4.0,
+   "files": {
+    "base.png": "BW03/base.png",
+    "fx_sheet.png": "BW03/fx_sheet.png",
+    "full_sheet.png": "BW03/full_sheet.png",
+    "preview.gif": "BW03/preview.gif",
+    "preview.webp": "BW03/preview.webp"
+   },
+   "sizes_kb": {
+    "base.png": 89,
+    "fx_sheet.png": 353,
+    "full_sheet.png": 1409,
+    "preview.gif": 5325,
+    "preview.webp": 601
+   }
+  },
+  {
+   "scene": "BW04",
+   "title": "The flood",
+   "fps": 12,
+   "frameWidth": 480,
+   "frameHeight": 270,
+   "frames": 48,
+   "columns": 8,
+   "rows": 6,
+   "loop": true,
+   "scale": 4,
+   "usage": "Draw base.png once, then play fx_sheet.png frames over it at fps (or play full_sheet.png alone).",
+   "folder": "BW04",
+   "seconds": 4.0,
+   "files": {
+    "base.png": "BW04/base.png",
+    "fx_sheet.png": "BW04/fx_sheet.png",
+    "full_sheet.png": "BW04/full_sheet.png",
+    "preview.gif": "BW04/preview.gif",
+    "preview.webp": "BW04/preview.webp"
+   },
+   "sizes_kb": {
+    "base.png": 88,
+    "fx_sheet.png": 465,
+    "full_sheet.png": 1557,
+    "preview.gif": 5525,
+    "preview.webp": 677
+   }
+  },
+  {
+   "scene": "BW05",
+   "title": "Thomas's rescue",
+   "fps": 12,
+   "frameWidth": 480,
+   "frameHeight": 270,
+   "frames": 24,
+   "columns": 8,
+   "rows": 3,
+   "loop": true,
+   "scale": 4,
+   "usage": "Draw base.png once, then play fx_sheet.png frames over it at fps (or play full_sheet.png alone).",
+   "folder": "BW05",
+   "seconds": 2.0,
+   "files": {
+    "base.png": "BW05/base.png",
+    "fx_sheet.png": "BW05/fx_sheet.png",
+    "full_sheet.png": "BW05/full_sheet.png",
+    "preview.gif": "BW05/preview.gif",
+    "preview.webp": "BW05/preview.webp"
+   },
+   "sizes_kb": {
+    "base.png": 76,
+    "fx_sheet.png": 98,
+    "full_sheet.png": 465,
+    "preview.gif": 1987,
+    "preview.webp": 171
+   }
+  },
+  {
+   "scene": "BW06",
+   "title": "The aftermath",
+   "fps": 12,
+   "frameWidth": 480,
+   "frameHeight": 270,
+   "frames": 24,
+   "columns": 8,
+   "rows": 3,
+   "loop": true,
+   "scale": 4,
+   "usage": "Draw base.png once, then play fx_sheet.png frames over it at fps (or play full_sheet.png alone).",
+   "folder": "BW06",
+   "seconds": 2.0,
+   "files": {
+    "base.png": "BW06/base.png",
+    "fx_sheet.png": "BW06/fx_sheet.png",
+    "full_sheet.png": "BW06/full_sheet.png",
+    "preview.gif": "BW06/preview.gif",
+    "preview.webp": "BW06/preview.webp"
+   },
+   "sizes_kb": {
+    "base.png": 111,
+    "fx_sheet.png": 88,
+    "full_sheet.png": 582,
+    "preview.gif": 3007,
+    "preview.webp": 351
+   }
+  },
+  {
+   "scene": "BW07",
+   "title": "The official history",
+   "fps": 12,
+   "frameWidth": 480,
+   "frameHeight": 270,
+   "frames": 100,
+   "columns": 8,
+   "rows": 13,
+   "loop": false,
+   "scale": 4,
+   "usage": "Draw base.png once, then play fx_sheet.png frames over it at fps (or play full_sheet.png alone).",
+   "folder": "BW07",
+   "seconds": 8.33,
+   "files": {
+    "base.png": "BW07/base.png",
+    "fx_sheet.png": "BW07/fx_sheet.png",
+    "full_sheet.png": "BW07/full_sheet.png",
+    "preview.gif": "BW07/preview.gif",
+    "preview.webp": "BW07/preview.webp"
+   },
+   "sizes_kb": {
+    "base.png": 8,
+    "fx_sheet.png": 526,
+    "full_sheet.png": 725,
+    "preview.gif": 222,
+    "preview.webp": 111
+   }
+  },
+  {
+   "scene": "BW08",
+   "title": "Present-day Ashford",
+   "fps": 12,
+   "frameWidth": 480,
+   "frameHeight": 270,
+   "frames": 72,
+   "columns": 8,
+   "rows": 9,
+   "loop": false,
+   "scale": 4,
+   "usage": "Draw base.png once, then play fx_sheet.png frames over it at fps (or play full_sheet.png alone).",
+   "folder": "BW08",
+   "seconds": 6.0,
+   "files": {
+    "base.png": "BW08/base.png",
+    "fx_sheet.png": "BW08/fx_sheet.png",
+    "full_sheet.png": "BW08/full_sheet.png",
+    "preview.gif": "BW08/preview.gif",
+    "preview.webp": "BW08/preview.webp"
+   },
+   "sizes_kb": {
+    "base.png": 107,
+    "fx_sheet.png": 507,
+    "full_sheet.png": 2148,
+    "preview.gif": 7337,
+    "preview.webp": 1259
+   }
+  },
+  {
+   "scene": "BW08_ambient",
+   "title": "Present-day Ashford (ambient loop)",
+   "fps": 12,
+   "frameWidth": 480,
+   "frameHeight": 270,
+   "frames": 24,
+   "columns": 8,
+   "rows": 3,
+   "loop": true,
+   "scale": 4,
+   "usage": "Draw base.png once, then play fx_sheet.png frames over it at fps (or play full_sheet.png alone).",
+   "folder": "BW08_ambient",
+   "seconds": 2.0,
+   "files": {
+    "base.png": "BW08_ambient/base.png",
+    "fx_sheet.png": "BW08_ambient/fx_sheet.png",
+    "full_sheet.png": "BW08_ambient/full_sheet.png",
+    "preview.gif": "BW08_ambient/preview.gif",
+    "preview.webp": "BW08_ambient/preview.webp"
+   },
+   "sizes_kb": {
+    "base.png": 107,
+    "fx_sheet.png": 108,
+    "full_sheet.png": 621,
+    "preview.gif": 2800,
+    "preview.webp": 583
+   }
+  }
+ ]
+}

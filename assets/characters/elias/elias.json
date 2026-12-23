@@ -1,0 +1,208 @@
+{
+ "id": "elias",
+ "scaleInRooms": 2,
+ "walkSpeed1x": {
+  "side": 24,
+  "vertical": 18,
+  "unit": "px/s at 1x; double at scaleInRooms 2"
+ },
+ "animations": {
+  "idle_down": {
+   "file": "idle_down.png",
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "frames": 2,
+   "order": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "loop": true,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  "idle_left": {
+   "file": "idle_left.png",
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "frames": 2,
+   "order": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "loop": true,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  "idle_right": {
+   "file": "idle_right.png",
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "frames": 2,
+   "order": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "loop": true,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  "idle_up": {
+   "file": "idle_up.png",
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "frames": 2,
+   "order": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "loop": true,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  "sit_down": {
+   "file": "sit_down.png",
+   "frameWidth": 31,
+   "frameHeight": 39,
+   "frames": 1,
+   "order": [
+    0
+   ],
+   "fps": 1,
+   "loop": true,
+   "footAnchor": [
+    17,
+    38
+   ]
+  },
+  "sit_left": {
+   "file": "sit_left.png",
+   "frameWidth": 31,
+   "frameHeight": 39,
+   "frames": 1,
+   "order": [
+    0
+   ],
+   "fps": 1,
+   "loop": true,
+   "footAnchor": [
+    17,
+    38
+   ]
+  },
+  "sit_right": {
+   "file": "sit_right.png",
+   "frameWidth": 31,
+   "frameHeight": 39,
+   "frames": 1,
+   "order": [
+    0
+   ],
+   "fps": 1,
+   "loop": true,
+   "footAnchor": [
+    17,
+    38
+   ]
+  },
+  "sit_up": {
+   "file": "sit_up.png",
+   "frameWidth": 31,
+   "frameHeight": 35,
+   "frames": 1,
+   "order": [
+    0
+   ],
+   "fps": 1,
+   "loop": true,
+   "footAnchor": [
+    17,
+    34
+   ]
+  },
+  "walk_down": {
+   "file": "walk_down.png",
+   "frameWidth": 31,
+   "frameHeight": 42,
+   "frames": 4,
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fps": 12,
+   "loop": true,
+   "footAnchor": [
+    17,
+    41
+   ]
+  },
+  "walk_left": {
+   "file": "walk_left.png",
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "frames": 4,
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fps": 12,
+   "loop": true,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  "walk_right": {
+   "file": "walk_right.png",
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "frames": 4,
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fps": 12,
+   "loop": true,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  "walk_up": {
+   "file": "walk_up.png",
+   "frameWidth": 31,
+   "frameHeight": 42,
+   "frames": 4,
+   "order": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fps": 12,
+   "loop": true,
+   "footAnchor": [
+    17,
+    41
+   ]
+  }
+ },
+ "notes": "footAnchor = pixel inside each frame that sits on the floor point; walk speed ~1 px per game-frame at 2x keeps feet planted at 8 fps"
+}

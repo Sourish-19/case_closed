@@ -1,0 +1,14 @@
+{
+ "id": "university_entrance",
+ "background": "background.png",
+ "size": null,
+ "walkable": null,
+ "collision": null,
+ "occluders": null,
+ "spawns": null,
+ "doors": null,
+ "interactions": null,
+ "depthScale": null,
+ "notes": "walkable = floor polygon; collision rects [x,y,w,h] are not baked into art; occluder = slice of background drawn above actors whose feet y < depth",
+ "todo": "walkable/collision/doors to be authored"
+}

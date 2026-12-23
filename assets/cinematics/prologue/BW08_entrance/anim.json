@@ -1,0 +1,13 @@
+{
+ "scene": "BW08_entrance",
+ "title": "Present-day Ashford University (Figma \"Scene \u2014 University Entrance\", art/src/ref_entrance.png)",
+ "fps": 12,
+ "frameWidth": 480,
+ "frameHeight": 270,
+ "frames": 72,
+ "columns": 8,
+ "rows": 9,
+ "loop": false,
+ "scale": 4,
+ "usage": "base.png once, fx_sheet frames over it; title fades in (21-28), holds (29-60), fades out (61-67)"
+}

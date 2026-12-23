@@ -1,0 +1,7316 @@
+{
+ "project": "CASE CLOSED: Original 001",
+ "pixelRender": "nearest",
+ "assets": [
+  {
+   "id": "characters.alden.idle_down",
+   "path": "characters/alden/idle_down.png",
+   "w": 64,
+   "h": 42,
+   "category": "character",
+   "usage": "alden idle down",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 42,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    41
+   ]
+  },
+  {
+   "id": "characters.alden.idle_left",
+   "path": "characters/alden/idle_left.png",
+   "w": 66,
+   "h": 42,
+   "category": "character",
+   "usage": "alden idle left",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 42,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    41
+   ]
+  },
+  {
+   "id": "characters.alden.idle_right",
+   "path": "characters/alden/idle_right.png",
+   "w": 64,
+   "h": 42,
+   "category": "character",
+   "usage": "alden idle right",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 42,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    41
+   ]
+  },
+  {
+   "id": "characters.alden.idle_up",
+   "path": "characters/alden/idle_up.png",
+   "w": 64,
+   "h": 42,
+   "category": "character",
+   "usage": "alden idle up",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 42,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    41
+   ]
+  },
+  {
+   "id": "characters.alden.sit_down",
+   "path": "characters/alden/sit_down.png",
+   "w": 32,
+   "h": 40,
+   "category": "character",
+   "usage": "alden sit down",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 40,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    39
+   ]
+  },
+  {
+   "id": "characters.alden.sit_left",
+   "path": "characters/alden/sit_left.png",
+   "w": 33,
+   "h": 40,
+   "category": "character",
+   "usage": "alden sit left",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 40,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    39
+   ]
+  },
+  {
+   "id": "characters.alden.sit_right",
+   "path": "characters/alden/sit_right.png",
+   "w": 32,
+   "h": 40,
+   "category": "character",
+   "usage": "alden sit right",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 40,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    39
+   ]
+  },
+  {
+   "id": "characters.alden.sit_up",
+   "path": "characters/alden/sit_up.png",
+   "w": 32,
+   "h": 36,
+   "category": "character",
+   "usage": "alden sit up",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 36,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    35
+   ]
+  },
+  {
+   "id": "characters.alden.walk_down",
+   "path": "characters/alden/walk_down.png",
+   "w": 128,
+   "h": 43,
+   "category": "character",
+   "usage": "alden walk down",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    42
+   ]
+  },
+  {
+   "id": "characters.alden.walk_left",
+   "path": "characters/alden/walk_left.png",
+   "w": 132,
+   "h": 42,
+   "category": "character",
+   "usage": "alden walk left",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 42,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    41
+   ]
+  },
+  {
+   "id": "characters.alden.walk_right",
+   "path": "characters/alden/walk_right.png",
+   "w": 128,
+   "h": 42,
+   "category": "character",
+   "usage": "alden walk right",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 42,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    41
+   ]
+  },
+  {
+   "id": "characters.alden.walk_up",
+   "path": "characters/alden/walk_up.png",
+   "w": 128,
+   "h": 43,
+   "category": "character",
+   "usage": "alden walk up",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    42
+   ]
+  },
+  {
+   "id": "characters.clara.idle_down",
+   "path": "characters/clara/idle_down.png",
+   "w": 58,
+   "h": 49,
+   "category": "character",
+   "usage": "clara idle down",
+   "frames": 2,
+   "frameWidth": 29,
+   "frameHeight": 49,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    48
+   ]
+  },
+  {
+   "id": "characters.clara.idle_left",
+   "path": "characters/clara/idle_left.png",
+   "w": 58,
+   "h": 49,
+   "category": "character",
+   "usage": "clara idle left",
+   "frames": 2,
+   "frameWidth": 29,
+   "frameHeight": 49,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    48
+   ]
+  },
+  {
+   "id": "characters.clara.idle_right",
+   "path": "characters/clara/idle_right.png",
+   "w": 58,
+   "h": 49,
+   "category": "character",
+   "usage": "clara idle right",
+   "frames": 2,
+   "frameWidth": 29,
+   "frameHeight": 49,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    48
+   ]
+  },
+  {
+   "id": "characters.clara.idle_up",
+   "path": "characters/clara/idle_up.png",
+   "w": 58,
+   "h": 49,
+   "category": "character",
+   "usage": "clara idle up",
+   "frames": 2,
+   "frameWidth": 29,
+   "frameHeight": 49,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    48
+   ]
+  },
+  {
+   "id": "characters.clara.sit_down",
+   "path": "characters/clara/sit_down.png",
+   "w": 29,
+   "h": 47,
+   "category": "character",
+   "usage": "clara sit down",
+   "frames": 1,
+   "frameWidth": 29,
+   "frameHeight": 47,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.clara.sit_left",
+   "path": "characters/clara/sit_left.png",
+   "w": 29,
+   "h": 47,
+   "category": "character",
+   "usage": "clara sit left",
+   "frames": 1,
+   "frameWidth": 29,
+   "frameHeight": 47,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.clara.sit_right",
+   "path": "characters/clara/sit_right.png",
+   "w": 29,
+   "h": 47,
+   "category": "character",
+   "usage": "clara sit right",
+   "frames": 1,
+   "frameWidth": 29,
+   "frameHeight": 47,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.clara.sit_up",
+   "path": "characters/clara/sit_up.png",
+   "w": 29,
+   "h": 43,
+   "category": "character",
+   "usage": "clara sit up",
+   "frames": 1,
+   "frameWidth": 29,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.clara.walk_down",
+   "path": "characters/clara/walk_down.png",
+   "w": 116,
+   "h": 50,
+   "category": "character",
+   "usage": "clara walk down",
+   "frames": 4,
+   "frameWidth": 29,
+   "frameHeight": 50,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    49
+   ]
+  },
+  {
+   "id": "characters.clara.walk_left",
+   "path": "characters/clara/walk_left.png",
+   "w": 116,
+   "h": 49,
+   "category": "character",
+   "usage": "clara walk left",
+   "frames": 4,
+   "frameWidth": 29,
+   "frameHeight": 49,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    48
+   ]
+  },
+  {
+   "id": "characters.clara.walk_right",
+   "path": "characters/clara/walk_right.png",
+   "w": 116,
+   "h": 49,
+   "category": "character",
+   "usage": "clara walk right",
+   "frames": 4,
+   "frameWidth": 29,
+   "frameHeight": 49,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    48
+   ]
+  },
+  {
+   "id": "characters.clara.walk_up",
+   "path": "characters/clara/walk_up.png",
+   "w": 116,
+   "h": 50,
+   "category": "character",
+   "usage": "clara walk up",
+   "frames": 4,
+   "frameWidth": 29,
+   "frameHeight": 50,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    49
+   ]
+  },
+  {
+   "id": "characters.detective.idle_down",
+   "path": "characters/detective/idle_down.png",
+   "w": 62,
+   "h": 45,
+   "category": "character",
+   "usage": "detective idle down",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 45,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    44
+   ]
+  },
+  {
+   "id": "characters.detective.idle_left",
+   "path": "characters/detective/idle_left.png",
+   "w": 64,
+   "h": 45,
+   "category": "character",
+   "usage": "detective idle left",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 45,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    44
+   ]
+  },
+  {
+   "id": "characters.detective.idle_right",
+   "path": "characters/detective/idle_right.png",
+   "w": 62,
+   "h": 45,
+   "category": "character",
+   "usage": "detective idle right",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 45,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    44
+   ]
+  },
+  {
+   "id": "characters.detective.idle_up",
+   "path": "characters/detective/idle_up.png",
+   "w": 62,
+   "h": 45,
+   "category": "character",
+   "usage": "detective idle up",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 45,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    44
+   ]
+  },
+  {
+   "id": "characters.detective.sit_down",
+   "path": "characters/detective/sit_down.png",
+   "w": 31,
+   "h": 43,
+   "category": "character",
+   "usage": "detective sit down",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.detective.sit_left",
+   "path": "characters/detective/sit_left.png",
+   "w": 30,
+   "h": 43,
+   "category": "character",
+   "usage": "detective sit left",
+   "frames": 1,
+   "frameWidth": 30,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    42
+   ]
+  },
+  {
+   "id": "characters.detective.sit_right",
+   "path": "characters/detective/sit_right.png",
+   "w": 31,
+   "h": 43,
+   "category": "character",
+   "usage": "detective sit right",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.detective.sit_up",
+   "path": "characters/detective/sit_up.png",
+   "w": 31,
+   "h": 39,
+   "category": "character",
+   "usage": "detective sit up",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 39,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    38
+   ]
+  },
+  {
+   "id": "characters.detective.walk_down",
+   "path": "characters/detective/walk_down.png",
+   "w": 124,
+   "h": 46,
+   "category": "character",
+   "usage": "detective walk down",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    45
+   ]
+  },
+  {
+   "id": "characters.detective.walk_left",
+   "path": "characters/detective/walk_left.png",
+   "w": 128,
+   "h": 45,
+   "category": "character",
+   "usage": "detective walk left",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 45,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    44
+   ]
+  },
+  {
+   "id": "characters.detective.walk_right",
+   "path": "characters/detective/walk_right.png",
+   "w": 124,
+   "h": 45,
+   "category": "character",
+   "usage": "detective walk right",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 45,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    44
+   ]
+  },
+  {
+   "id": "characters.detective.walk_up",
+   "path": "characters/detective/walk_up.png",
+   "w": 124,
+   "h": 46,
+   "category": "character",
+   "usage": "detective walk up",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    45
+   ]
+  },
+  {
+   "id": "characters.edgar.idle_down",
+   "path": "characters/edgar/idle_down.png",
+   "w": 64,
+   "h": 43,
+   "category": "character",
+   "usage": "edgar idle down",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.edgar.idle_left",
+   "path": "characters/edgar/idle_left.png",
+   "w": 64,
+   "h": 43,
+   "category": "character",
+   "usage": "edgar idle left",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.edgar.idle_right",
+   "path": "characters/edgar/idle_right.png",
+   "w": 64,
+   "h": 43,
+   "category": "character",
+   "usage": "edgar idle right",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.edgar.idle_up",
+   "path": "characters/edgar/idle_up.png",
+   "w": 64,
+   "h": 43,
+   "category": "character",
+   "usage": "edgar idle up",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.edgar.sit_down",
+   "path": "characters/edgar/sit_down.png",
+   "w": 32,
+   "h": 40,
+   "category": "character",
+   "usage": "edgar sit down",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 40,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    39
+   ]
+  },
+  {
+   "id": "characters.edgar.sit_left",
+   "path": "characters/edgar/sit_left.png",
+   "w": 32,
+   "h": 40,
+   "category": "character",
+   "usage": "edgar sit left",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 40,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    39
+   ]
+  },
+  {
+   "id": "characters.edgar.sit_right",
+   "path": "characters/edgar/sit_right.png",
+   "w": 32,
+   "h": 40,
+   "category": "character",
+   "usage": "edgar sit right",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 40,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    39
+   ]
+  },
+  {
+   "id": "characters.edgar.sit_up",
+   "path": "characters/edgar/sit_up.png",
+   "w": 32,
+   "h": 37,
+   "category": "character",
+   "usage": "edgar sit up",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 37,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    36
+   ]
+  },
+  {
+   "id": "characters.edgar.walk_down",
+   "path": "characters/edgar/walk_down.png",
+   "w": 128,
+   "h": 43,
+   "category": "character",
+   "usage": "edgar walk down",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.edgar.walk_left",
+   "path": "characters/edgar/walk_left.png",
+   "w": 128,
+   "h": 43,
+   "category": "character",
+   "usage": "edgar walk left",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.edgar.walk_right",
+   "path": "characters/edgar/walk_right.png",
+   "w": 128,
+   "h": 43,
+   "category": "character",
+   "usage": "edgar walk right",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.edgar.walk_up",
+   "path": "characters/edgar/walk_up.png",
+   "w": 128,
+   "h": 43,
+   "category": "character",
+   "usage": "edgar walk up",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.elias.idle_down",
+   "path": "characters/elias/idle_down.png",
+   "w": 62,
+   "h": 41,
+   "category": "character",
+   "usage": "elias idle down",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  {
+   "id": "characters.elias.idle_left",
+   "path": "characters/elias/idle_left.png",
+   "w": 62,
+   "h": 41,
+   "category": "character",
+   "usage": "elias idle left",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  {
+   "id": "characters.elias.idle_right",
+   "path": "characters/elias/idle_right.png",
+   "w": 62,
+   "h": 41,
+   "category": "character",
+   "usage": "elias idle right",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  {
+   "id": "characters.elias.idle_up",
+   "path": "characters/elias/idle_up.png",
+   "w": 62,
+   "h": 41,
+   "category": "character",
+   "usage": "elias idle up",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  {
+   "id": "characters.elias.sit_down",
+   "path": "characters/elias/sit_down.png",
+   "w": 31,
+   "h": 39,
+   "category": "character",
+   "usage": "elias sit down",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 39,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    38
+   ]
+  },
+  {
+   "id": "characters.elias.sit_left",
+   "path": "characters/elias/sit_left.png",
+   "w": 31,
+   "h": 39,
+   "category": "character",
+   "usage": "elias sit left",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 39,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    38
+   ]
+  },
+  {
+   "id": "characters.elias.sit_right",
+   "path": "characters/elias/sit_right.png",
+   "w": 31,
+   "h": 39,
+   "category": "character",
+   "usage": "elias sit right",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 39,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    38
+   ]
+  },
+  {
+   "id": "characters.elias.sit_up",
+   "path": "characters/elias/sit_up.png",
+   "w": 31,
+   "h": 35,
+   "category": "character",
+   "usage": "elias sit up",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 35,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    34
+   ]
+  },
+  {
+   "id": "characters.elias.walk_down",
+   "path": "characters/elias/walk_down.png",
+   "w": 124,
+   "h": 42,
+   "category": "character",
+   "usage": "elias walk down",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 42,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    41
+   ]
+  },
+  {
+   "id": "characters.elias.walk_left",
+   "path": "characters/elias/walk_left.png",
+   "w": 124,
+   "h": 41,
+   "category": "character",
+   "usage": "elias walk left",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  {
+   "id": "characters.elias.walk_right",
+   "path": "characters/elias/walk_right.png",
+   "w": 124,
+   "h": 41,
+   "category": "character",
+   "usage": "elias walk right",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  {
+   "id": "characters.elias.walk_up",
+   "path": "characters/elias/walk_up.png",
+   "w": 124,
+   "h": 42,
+   "category": "character",
+   "usage": "elias walk up",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 42,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    41
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.idle_down",
+   "path": "characters/npc_clerk_beaver/idle_down.png",
+   "w": 64,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_clerk_beaver idle down",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.idle_left",
+   "path": "characters/npc_clerk_beaver/idle_left.png",
+   "w": 64,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_clerk_beaver idle left",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.idle_right",
+   "path": "characters/npc_clerk_beaver/idle_right.png",
+   "w": 64,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_clerk_beaver idle right",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.idle_up",
+   "path": "characters/npc_clerk_beaver/idle_up.png",
+   "w": 64,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_clerk_beaver idle up",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.sit_down",
+   "path": "characters/npc_clerk_beaver/sit_down.png",
+   "w": 32,
+   "h": 43,
+   "category": "character",
+   "usage": "npc_clerk_beaver sit down",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.sit_left",
+   "path": "characters/npc_clerk_beaver/sit_left.png",
+   "w": 32,
+   "h": 43,
+   "category": "character",
+   "usage": "npc_clerk_beaver sit left",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.sit_right",
+   "path": "characters/npc_clerk_beaver/sit_right.png",
+   "w": 32,
+   "h": 43,
+   "category": "character",
+   "usage": "npc_clerk_beaver sit right",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.sit_up",
+   "path": "characters/npc_clerk_beaver/sit_up.png",
+   "w": 32,
+   "h": 40,
+   "category": "character",
+   "usage": "npc_clerk_beaver sit up",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 40,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    39
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.walk_down",
+   "path": "characters/npc_clerk_beaver/walk_down.png",
+   "w": 128,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_clerk_beaver walk down",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.walk_left",
+   "path": "characters/npc_clerk_beaver/walk_left.png",
+   "w": 128,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_clerk_beaver walk left",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.walk_right",
+   "path": "characters/npc_clerk_beaver/walk_right.png",
+   "w": 128,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_clerk_beaver walk right",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_clerk_beaver.walk_up",
+   "path": "characters/npc_clerk_beaver/walk_up.png",
+   "w": 128,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_clerk_beaver walk up",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.idle_down",
+   "path": "characters/npc_gardener_hedgehog/idle_down.png",
+   "w": 66,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog idle down",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.idle_left",
+   "path": "characters/npc_gardener_hedgehog/idle_left.png",
+   "w": 68,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog idle left",
+   "frames": 2,
+   "frameWidth": 34,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.idle_right",
+   "path": "characters/npc_gardener_hedgehog/idle_right.png",
+   "w": 66,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog idle right",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.idle_up",
+   "path": "characters/npc_gardener_hedgehog/idle_up.png",
+   "w": 66,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog idle up",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.sit_down",
+   "path": "characters/npc_gardener_hedgehog/sit_down.png",
+   "w": 33,
+   "h": 43,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog sit down",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    42
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.sit_left",
+   "path": "characters/npc_gardener_hedgehog/sit_left.png",
+   "w": 34,
+   "h": 43,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog sit left",
+   "frames": 1,
+   "frameWidth": 34,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.sit_right",
+   "path": "characters/npc_gardener_hedgehog/sit_right.png",
+   "w": 33,
+   "h": 43,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog sit right",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    42
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.sit_up",
+   "path": "characters/npc_gardener_hedgehog/sit_up.png",
+   "w": 33,
+   "h": 40,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog sit up",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 40,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    39
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.walk_down",
+   "path": "characters/npc_gardener_hedgehog/walk_down.png",
+   "w": 132,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog walk down",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.walk_left",
+   "path": "characters/npc_gardener_hedgehog/walk_left.png",
+   "w": 136,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog walk left",
+   "frames": 4,
+   "frameWidth": 34,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.walk_right",
+   "path": "characters/npc_gardener_hedgehog/walk_right.png",
+   "w": 132,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog walk right",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_gardener_hedgehog.walk_up",
+   "path": "characters/npc_gardener_hedgehog/walk_up.png",
+   "w": 132,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_gardener_hedgehog walk up",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.idle_down",
+   "path": "characters/npc_janitor_raccoon/idle_down.png",
+   "w": 66,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_janitor_raccoon idle down",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.idle_left",
+   "path": "characters/npc_janitor_raccoon/idle_left.png",
+   "w": 68,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_janitor_raccoon idle left",
+   "frames": 2,
+   "frameWidth": 34,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.idle_right",
+   "path": "characters/npc_janitor_raccoon/idle_right.png",
+   "w": 66,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_janitor_raccoon idle right",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.idle_up",
+   "path": "characters/npc_janitor_raccoon/idle_up.png",
+   "w": 66,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_janitor_raccoon idle up",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.sit_down",
+   "path": "characters/npc_janitor_raccoon/sit_down.png",
+   "w": 33,
+   "h": 44,
+   "category": "character",
+   "usage": "npc_janitor_raccoon sit down",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 44,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    43
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.sit_left",
+   "path": "characters/npc_janitor_raccoon/sit_left.png",
+   "w": 34,
+   "h": 44,
+   "category": "character",
+   "usage": "npc_janitor_raccoon sit left",
+   "frames": 1,
+   "frameWidth": 34,
+   "frameHeight": 44,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    43
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.sit_right",
+   "path": "characters/npc_janitor_raccoon/sit_right.png",
+   "w": 33,
+   "h": 44,
+   "category": "character",
+   "usage": "npc_janitor_raccoon sit right",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 44,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    43
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.sit_up",
+   "path": "characters/npc_janitor_raccoon/sit_up.png",
+   "w": 33,
+   "h": 41,
+   "category": "character",
+   "usage": "npc_janitor_raccoon sit up",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 41,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    40
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.walk_down",
+   "path": "characters/npc_janitor_raccoon/walk_down.png",
+   "w": 132,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_janitor_raccoon walk down",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.walk_left",
+   "path": "characters/npc_janitor_raccoon/walk_left.png",
+   "w": 136,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_janitor_raccoon walk left",
+   "frames": 4,
+   "frameWidth": 34,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.walk_right",
+   "path": "characters/npc_janitor_raccoon/walk_right.png",
+   "w": 132,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_janitor_raccoon walk right",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_janitor_raccoon.walk_up",
+   "path": "characters/npc_janitor_raccoon/walk_up.png",
+   "w": 132,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_janitor_raccoon walk up",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.idle_down",
+   "path": "characters/npc_librarian_cat/idle_down.png",
+   "w": 62,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_librarian_cat idle down",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.idle_left",
+   "path": "characters/npc_librarian_cat/idle_left.png",
+   "w": 62,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_librarian_cat idle left",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.idle_right",
+   "path": "characters/npc_librarian_cat/idle_right.png",
+   "w": 62,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_librarian_cat idle right",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.idle_up",
+   "path": "characters/npc_librarian_cat/idle_up.png",
+   "w": 62,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_librarian_cat idle up",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 46,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.sit_down",
+   "path": "characters/npc_librarian_cat/sit_down.png",
+   "w": 31,
+   "h": 43,
+   "category": "character",
+   "usage": "npc_librarian_cat sit down",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.sit_left",
+   "path": "characters/npc_librarian_cat/sit_left.png",
+   "w": 31,
+   "h": 43,
+   "category": "character",
+   "usage": "npc_librarian_cat sit left",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.sit_right",
+   "path": "characters/npc_librarian_cat/sit_right.png",
+   "w": 31,
+   "h": 43,
+   "category": "character",
+   "usage": "npc_librarian_cat sit right",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 43,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    42
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.sit_up",
+   "path": "characters/npc_librarian_cat/sit_up.png",
+   "w": 31,
+   "h": 40,
+   "category": "character",
+   "usage": "npc_librarian_cat sit up",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 40,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    39
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.walk_down",
+   "path": "characters/npc_librarian_cat/walk_down.png",
+   "w": 124,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_librarian_cat walk down",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.walk_left",
+   "path": "characters/npc_librarian_cat/walk_left.png",
+   "w": 124,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_librarian_cat walk left",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.walk_right",
+   "path": "characters/npc_librarian_cat/walk_right.png",
+   "w": 124,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_librarian_cat walk right",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_librarian_cat.walk_up",
+   "path": "characters/npc_librarian_cat/walk_up.png",
+   "w": 124,
+   "h": 46,
+   "category": "character",
+   "usage": "npc_librarian_cat walk up",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 46,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.idle_down",
+   "path": "characters/npc_professor_fox/idle_down.png",
+   "w": 66,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_professor_fox idle down",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.idle_left",
+   "path": "characters/npc_professor_fox/idle_left.png",
+   "w": 66,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_professor_fox idle left",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.idle_right",
+   "path": "characters/npc_professor_fox/idle_right.png",
+   "w": 66,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_professor_fox idle right",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.idle_up",
+   "path": "characters/npc_professor_fox/idle_up.png",
+   "w": 66,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_professor_fox idle up",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.sit_down",
+   "path": "characters/npc_professor_fox/sit_down.png",
+   "w": 33,
+   "h": 44,
+   "category": "character",
+   "usage": "npc_professor_fox sit down",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 44,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    43
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.sit_left",
+   "path": "characters/npc_professor_fox/sit_left.png",
+   "w": 33,
+   "h": 44,
+   "category": "character",
+   "usage": "npc_professor_fox sit left",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 44,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    43
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.sit_right",
+   "path": "characters/npc_professor_fox/sit_right.png",
+   "w": 33,
+   "h": 44,
+   "category": "character",
+   "usage": "npc_professor_fox sit right",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 44,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    43
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.sit_up",
+   "path": "characters/npc_professor_fox/sit_up.png",
+   "w": 33,
+   "h": 41,
+   "category": "character",
+   "usage": "npc_professor_fox sit up",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 41,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.walk_down",
+   "path": "characters/npc_professor_fox/walk_down.png",
+   "w": 132,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_professor_fox walk down",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.walk_left",
+   "path": "characters/npc_professor_fox/walk_left.png",
+   "w": 132,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_professor_fox walk left",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.walk_right",
+   "path": "characters/npc_professor_fox/walk_right.png",
+   "w": 132,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_professor_fox walk right",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_professor_fox.walk_up",
+   "path": "characters/npc_professor_fox/walk_up.png",
+   "w": 132,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_professor_fox walk up",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.idle_down",
+   "path": "characters/npc_student_deer/idle_down.png",
+   "w": 60,
+   "h": 50,
+   "category": "character",
+   "usage": "npc_student_deer idle down",
+   "frames": 2,
+   "frameWidth": 30,
+   "frameHeight": 50,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    49
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.idle_left",
+   "path": "characters/npc_student_deer/idle_left.png",
+   "w": 60,
+   "h": 50,
+   "category": "character",
+   "usage": "npc_student_deer idle left",
+   "frames": 2,
+   "frameWidth": 30,
+   "frameHeight": 50,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    49
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.idle_right",
+   "path": "characters/npc_student_deer/idle_right.png",
+   "w": 60,
+   "h": 50,
+   "category": "character",
+   "usage": "npc_student_deer idle right",
+   "frames": 2,
+   "frameWidth": 30,
+   "frameHeight": 50,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    49
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.idle_up",
+   "path": "characters/npc_student_deer/idle_up.png",
+   "w": 60,
+   "h": 50,
+   "category": "character",
+   "usage": "npc_student_deer idle up",
+   "frames": 2,
+   "frameWidth": 30,
+   "frameHeight": 50,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    49
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.sit_down",
+   "path": "characters/npc_student_deer/sit_down.png",
+   "w": 30,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_student_deer sit down",
+   "frames": 1,
+   "frameWidth": 30,
+   "frameHeight": 47,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.sit_left",
+   "path": "characters/npc_student_deer/sit_left.png",
+   "w": 30,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_student_deer sit left",
+   "frames": 1,
+   "frameWidth": 30,
+   "frameHeight": 47,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.sit_right",
+   "path": "characters/npc_student_deer/sit_right.png",
+   "w": 30,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_student_deer sit right",
+   "frames": 1,
+   "frameWidth": 30,
+   "frameHeight": 47,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.sit_up",
+   "path": "characters/npc_student_deer/sit_up.png",
+   "w": 30,
+   "h": 44,
+   "category": "character",
+   "usage": "npc_student_deer sit up",
+   "frames": 1,
+   "frameWidth": 30,
+   "frameHeight": 44,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    43
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.walk_down",
+   "path": "characters/npc_student_deer/walk_down.png",
+   "w": 120,
+   "h": 50,
+   "category": "character",
+   "usage": "npc_student_deer walk down",
+   "frames": 4,
+   "frameWidth": 30,
+   "frameHeight": 50,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    49
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.walk_left",
+   "path": "characters/npc_student_deer/walk_left.png",
+   "w": 120,
+   "h": 50,
+   "category": "character",
+   "usage": "npc_student_deer walk left",
+   "frames": 4,
+   "frameWidth": 30,
+   "frameHeight": 50,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    49
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.walk_right",
+   "path": "characters/npc_student_deer/walk_right.png",
+   "w": 120,
+   "h": 50,
+   "category": "character",
+   "usage": "npc_student_deer walk right",
+   "frames": 4,
+   "frameWidth": 30,
+   "frameHeight": 50,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    49
+   ]
+  },
+  {
+   "id": "characters.npc_student_deer.walk_up",
+   "path": "characters/npc_student_deer/walk_up.png",
+   "w": 120,
+   "h": 50,
+   "category": "character",
+   "usage": "npc_student_deer walk up",
+   "frames": 4,
+   "frameWidth": 30,
+   "frameHeight": 50,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    49
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.idle_down",
+   "path": "characters/npc_student_squirrel/idle_down.png",
+   "w": 64,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_student_squirrel idle down",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.idle_left",
+   "path": "characters/npc_student_squirrel/idle_left.png",
+   "w": 66,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_student_squirrel idle left",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.idle_right",
+   "path": "characters/npc_student_squirrel/idle_right.png",
+   "w": 64,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_student_squirrel idle right",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.idle_up",
+   "path": "characters/npc_student_squirrel/idle_up.png",
+   "w": 64,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_student_squirrel idle up",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.sit_down",
+   "path": "characters/npc_student_squirrel/sit_down.png",
+   "w": 32,
+   "h": 44,
+   "category": "character",
+   "usage": "npc_student_squirrel sit down",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 44,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    43
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.sit_left",
+   "path": "characters/npc_student_squirrel/sit_left.png",
+   "w": 33,
+   "h": 44,
+   "category": "character",
+   "usage": "npc_student_squirrel sit left",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 44,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    43
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.sit_right",
+   "path": "characters/npc_student_squirrel/sit_right.png",
+   "w": 32,
+   "h": 44,
+   "category": "character",
+   "usage": "npc_student_squirrel sit right",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 44,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    43
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.sit_up",
+   "path": "characters/npc_student_squirrel/sit_up.png",
+   "w": 32,
+   "h": 41,
+   "category": "character",
+   "usage": "npc_student_squirrel sit up",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 41,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    40
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.walk_down",
+   "path": "characters/npc_student_squirrel/walk_down.png",
+   "w": 128,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_student_squirrel walk down",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.walk_left",
+   "path": "characters/npc_student_squirrel/walk_left.png",
+   "w": 132,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_student_squirrel walk left",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.walk_right",
+   "path": "characters/npc_student_squirrel/walk_right.png",
+   "w": 128,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_student_squirrel walk right",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_student_squirrel.walk_up",
+   "path": "characters/npc_student_squirrel/walk_up.png",
+   "w": 128,
+   "h": 47,
+   "category": "character",
+   "usage": "npc_student_squirrel walk up",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    46
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.idle_down",
+   "path": "characters/npc_warden_wolf/idle_down.png",
+   "w": 64,
+   "h": 48,
+   "category": "character",
+   "usage": "npc_warden_wolf idle down",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    47
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.idle_left",
+   "path": "characters/npc_warden_wolf/idle_left.png",
+   "w": 66,
+   "h": 48,
+   "category": "character",
+   "usage": "npc_warden_wolf idle left",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 48,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    47
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.idle_right",
+   "path": "characters/npc_warden_wolf/idle_right.png",
+   "w": 64,
+   "h": 48,
+   "category": "character",
+   "usage": "npc_warden_wolf idle right",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    47
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.idle_up",
+   "path": "characters/npc_warden_wolf/idle_up.png",
+   "w": 64,
+   "h": 48,
+   "category": "character",
+   "usage": "npc_warden_wolf idle up",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    47
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.sit_down",
+   "path": "characters/npc_warden_wolf/sit_down.png",
+   "w": 32,
+   "h": 45,
+   "category": "character",
+   "usage": "npc_warden_wolf sit down",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 45,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    44
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.sit_left",
+   "path": "characters/npc_warden_wolf/sit_left.png",
+   "w": 33,
+   "h": 45,
+   "category": "character",
+   "usage": "npc_warden_wolf sit left",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 45,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    44
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.sit_right",
+   "path": "characters/npc_warden_wolf/sit_right.png",
+   "w": 32,
+   "h": 45,
+   "category": "character",
+   "usage": "npc_warden_wolf sit right",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 45,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    44
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.sit_up",
+   "path": "characters/npc_warden_wolf/sit_up.png",
+   "w": 32,
+   "h": 42,
+   "category": "character",
+   "usage": "npc_warden_wolf sit up",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 42,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    41
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.walk_down",
+   "path": "characters/npc_warden_wolf/walk_down.png",
+   "w": 128,
+   "h": 48,
+   "category": "character",
+   "usage": "npc_warden_wolf walk down",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    47
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.walk_left",
+   "path": "characters/npc_warden_wolf/walk_left.png",
+   "w": 132,
+   "h": 48,
+   "category": "character",
+   "usage": "npc_warden_wolf walk left",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 48,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    47
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.walk_right",
+   "path": "characters/npc_warden_wolf/walk_right.png",
+   "w": 128,
+   "h": 48,
+   "category": "character",
+   "usage": "npc_warden_wolf walk right",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    47
+   ]
+  },
+  {
+   "id": "characters.npc_warden_wolf.walk_up",
+   "path": "characters/npc_warden_wolf/walk_up.png",
+   "w": 128,
+   "h": 48,
+   "category": "character",
+   "usage": "npc_warden_wolf walk up",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    47
+   ]
+  },
+  {
+   "id": "characters.rowan.idle_down",
+   "path": "characters/rowan/idle_down.png",
+   "w": 62,
+   "h": 47,
+   "category": "character",
+   "usage": "rowan idle down",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.rowan.idle_left",
+   "path": "characters/rowan/idle_left.png",
+   "w": 62,
+   "h": 47,
+   "category": "character",
+   "usage": "rowan idle left",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.rowan.idle_right",
+   "path": "characters/rowan/idle_right.png",
+   "w": 62,
+   "h": 47,
+   "category": "character",
+   "usage": "rowan idle right",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.rowan.idle_up",
+   "path": "characters/rowan/idle_up.png",
+   "w": 62,
+   "h": 47,
+   "category": "character",
+   "usage": "rowan idle up",
+   "frames": 2,
+   "frameWidth": 31,
+   "frameHeight": 47,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.rowan.sit_down",
+   "path": "characters/rowan/sit_down.png",
+   "w": 31,
+   "h": 45,
+   "category": "character",
+   "usage": "rowan sit down",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 45,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    44
+   ]
+  },
+  {
+   "id": "characters.rowan.sit_left",
+   "path": "characters/rowan/sit_left.png",
+   "w": 31,
+   "h": 45,
+   "category": "character",
+   "usage": "rowan sit left",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 45,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    44
+   ]
+  },
+  {
+   "id": "characters.rowan.sit_right",
+   "path": "characters/rowan/sit_right.png",
+   "w": 31,
+   "h": 45,
+   "category": "character",
+   "usage": "rowan sit right",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 45,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    44
+   ]
+  },
+  {
+   "id": "characters.rowan.sit_up",
+   "path": "characters/rowan/sit_up.png",
+   "w": 31,
+   "h": 41,
+   "category": "character",
+   "usage": "rowan sit up",
+   "frames": 1,
+   "frameWidth": 31,
+   "frameHeight": 41,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    40
+   ]
+  },
+  {
+   "id": "characters.rowan.walk_down",
+   "path": "characters/rowan/walk_down.png",
+   "w": 124,
+   "h": 48,
+   "category": "character",
+   "usage": "rowan walk down",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 48,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    47
+   ]
+  },
+  {
+   "id": "characters.rowan.walk_left",
+   "path": "characters/rowan/walk_left.png",
+   "w": 124,
+   "h": 47,
+   "category": "character",
+   "usage": "rowan walk left",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.rowan.walk_right",
+   "path": "characters/rowan/walk_right.png",
+   "w": 124,
+   "h": 47,
+   "category": "character",
+   "usage": "rowan walk right",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 47,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    46
+   ]
+  },
+  {
+   "id": "characters.rowan.walk_up",
+   "path": "characters/rowan/walk_up.png",
+   "w": 124,
+   "h": 48,
+   "category": "character",
+   "usage": "rowan walk up",
+   "frames": 4,
+   "frameWidth": 31,
+   "frameHeight": 48,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    47
+   ]
+  },
+  {
+   "id": "characters.walter.idle_down",
+   "path": "characters/walter/idle_down.png",
+   "w": 64,
+   "h": 48,
+   "category": "character",
+   "usage": "walter idle down",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    47
+   ]
+  },
+  {
+   "id": "characters.walter.idle_left",
+   "path": "characters/walter/idle_left.png",
+   "w": 66,
+   "h": 48,
+   "category": "character",
+   "usage": "walter idle left",
+   "frames": 2,
+   "frameWidth": 33,
+   "frameHeight": 48,
+   "fps": 2,
+   "footAnchor": [
+    17,
+    47
+   ]
+  },
+  {
+   "id": "characters.walter.idle_right",
+   "path": "characters/walter/idle_right.png",
+   "w": 64,
+   "h": 48,
+   "category": "character",
+   "usage": "walter idle right",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    47
+   ]
+  },
+  {
+   "id": "characters.walter.idle_up",
+   "path": "characters/walter/idle_up.png",
+   "w": 64,
+   "h": 48,
+   "category": "character",
+   "usage": "walter idle up",
+   "frames": 2,
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "fps": 2,
+   "footAnchor": [
+    16,
+    47
+   ]
+  },
+  {
+   "id": "characters.walter.sit_down",
+   "path": "characters/walter/sit_down.png",
+   "w": 32,
+   "h": 46,
+   "category": "character",
+   "usage": "walter sit down",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 46,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    45
+   ]
+  },
+  {
+   "id": "characters.walter.sit_left",
+   "path": "characters/walter/sit_left.png",
+   "w": 33,
+   "h": 46,
+   "category": "character",
+   "usage": "walter sit left",
+   "frames": 1,
+   "frameWidth": 33,
+   "frameHeight": 46,
+   "fps": 1,
+   "footAnchor": [
+    17,
+    45
+   ]
+  },
+  {
+   "id": "characters.walter.sit_right",
+   "path": "characters/walter/sit_right.png",
+   "w": 32,
+   "h": 46,
+   "category": "character",
+   "usage": "walter sit right",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 46,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    45
+   ]
+  },
+  {
+   "id": "characters.walter.sit_up",
+   "path": "characters/walter/sit_up.png",
+   "w": 32,
+   "h": 42,
+   "category": "character",
+   "usage": "walter sit up",
+   "frames": 1,
+   "frameWidth": 32,
+   "frameHeight": 42,
+   "fps": 1,
+   "footAnchor": [
+    16,
+    41
+   ]
+  },
+  {
+   "id": "characters.walter.walk_down",
+   "path": "characters/walter/walk_down.png",
+   "w": 128,
+   "h": 49,
+   "category": "character",
+   "usage": "walter walk down",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 49,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    48
+   ]
+  },
+  {
+   "id": "characters.walter.walk_left",
+   "path": "characters/walter/walk_left.png",
+   "w": 132,
+   "h": 48,
+   "category": "character",
+   "usage": "walter walk left",
+   "frames": 4,
+   "frameWidth": 33,
+   "frameHeight": 48,
+   "fps": 12,
+   "footAnchor": [
+    17,
+    47
+   ]
+  },
+  {
+   "id": "characters.walter.walk_right",
+   "path": "characters/walter/walk_right.png",
+   "w": 128,
+   "h": 48,
+   "category": "character",
+   "usage": "walter walk right",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 48,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    47
+   ]
+  },
+  {
+   "id": "characters.walter.walk_up",
+   "path": "characters/walter/walk_up.png",
+   "w": 128,
+   "h": 49,
+   "category": "character",
+   "usage": "walter walk up",
+   "frames": 4,
+   "frameWidth": 32,
+   "frameHeight": 49,
+   "fps": 12,
+   "footAnchor": [
+    16,
+    48
+   ]
+  },
+  {
+   "id": "characters.detective.poses.examine",
+   "path": "characters/detective/poses/examine.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: examine"
+  },
+  {
+   "id": "characters.detective.poses.idle",
+   "path": "characters/detective/poses/idle.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: idle"
+  },
+  {
+   "id": "characters.detective.poses.interact",
+   "path": "characters/detective/poses/interact.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: interact"
+  },
+  {
+   "id": "characters.detective.poses.investigate",
+   "path": "characters/detective/poses/investigate.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: investigate"
+  },
+  {
+   "id": "characters.detective.poses.present",
+   "path": "characters/detective/poses/present.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: present"
+  },
+  {
+   "id": "characters.detective.poses.reading",
+   "path": "characters/detective/poses/reading.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: reading"
+  },
+  {
+   "id": "characters.detective.poses.sit",
+   "path": "characters/detective/poses/sit.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: sit"
+  },
+  {
+   "id": "characters.detective.poses.surprised",
+   "path": "characters/detective/poses/surprised.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: surprised"
+  },
+  {
+   "id": "characters.detective.poses.talk",
+   "path": "characters/detective/poses/talk.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: talk"
+  },
+  {
+   "id": "characters.detective.poses.think",
+   "path": "characters/detective/poses/think.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: think"
+  },
+  {
+   "id": "characters.detective.poses.walk",
+   "path": "characters/detective/poses/walk.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: walk"
+  },
+  {
+   "id": "characters.detective.poses.writing",
+   "path": "characters/detective/poses/writing.png",
+   "w": 48,
+   "h": 48,
+   "category": "character",
+   "usage": "detective single pose: writing"
+  },
+  {
+   "id": "portraits.avatar_alden",
+   "path": "portraits/avatar_alden.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_clara",
+   "path": "portraits/avatar_clara.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_edgar",
+   "path": "portraits/avatar_edgar.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_elias",
+   "path": "portraits/avatar_elias.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_fox",
+   "path": "portraits/avatar_fox.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_npc_clerk_beaver",
+   "path": "portraits/avatar_npc_clerk_beaver.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_npc_gardener_hedgehog",
+   "path": "portraits/avatar_npc_gardener_hedgehog.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_npc_janitor_raccoon",
+   "path": "portraits/avatar_npc_janitor_raccoon.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_npc_librarian_cat",
+   "path": "portraits/avatar_npc_librarian_cat.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_npc_professor_fox",
+   "path": "portraits/avatar_npc_professor_fox.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_npc_student_deer",
+   "path": "portraits/avatar_npc_student_deer.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_npc_student_squirrel",
+   "path": "portraits/avatar_npc_student_squirrel.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_npc_warden_wolf",
+   "path": "portraits/avatar_npc_warden_wolf.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_rowan",
+   "path": "portraits/avatar_rowan.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.avatar_walter",
+   "path": "portraits/avatar_walter.png",
+   "w": 32,
+   "h": 32,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "furniture.door_arch_stone",
+   "path": "furniture/door_arch_stone.png",
+   "w": 39,
+   "h": 40,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.door_double_glass",
+   "path": "furniture/door_double_glass.png",
+   "w": 40,
+   "h": 39,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.door_wood",
+   "path": "furniture/door_wood.png",
+   "w": 35,
+   "h": 40,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "evidence.ev_archive_tag",
+   "path": "evidence/ev_archive_tag.png",
+   "w": 33,
+   "h": 35,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_book_open",
+   "path": "evidence/ev_book_open.png",
+   "w": 40,
+   "h": 24,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_correspondence_burnt",
+   "path": "evidence/ev_correspondence_burnt.png",
+   "w": 37,
+   "h": 38,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_envelope_airmail",
+   "path": "evidence/ev_envelope_airmail.png",
+   "w": 28,
+   "h": 21,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_folder",
+   "path": "evidence/ev_folder.png",
+   "w": 37,
+   "h": 23,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_ink_bottle",
+   "path": "evidence/ev_ink_bottle.png",
+   "w": 31,
+   "h": 33,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_journal",
+   "path": "evidence/ev_journal.png",
+   "w": 27,
+   "h": 27,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_keyring",
+   "path": "evidence/ev_keyring.png",
+   "w": 27,
+   "h": 29,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_keys_brass",
+   "path": "evidence/ev_keys_brass.png",
+   "w": 41,
+   "h": 40,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_letter_sealed",
+   "path": "evidence/ev_letter_sealed.png",
+   "w": 32,
+   "h": 24,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_letter_wax_seal",
+   "path": "evidence/ev_letter_wax_seal.png",
+   "w": 41,
+   "h": 32,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_manuscript_bound",
+   "path": "evidence/ev_manuscript_bound.png",
+   "w": 31,
+   "h": 38,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_note_stamped",
+   "path": "evidence/ev_note_stamped.png",
+   "w": 30,
+   "h": 32,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_page",
+   "path": "evidence/ev_page.png",
+   "w": 28,
+   "h": 25,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_page_xiii",
+   "path": "evidence/ev_page_xiii.png",
+   "w": 36,
+   "h": 37,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_photo_ashford_1987",
+   "path": "evidence/ev_photo_ashford_1987.png",
+   "w": 48,
+   "h": 41,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_photograph",
+   "path": "evidence/ev_photograph.png",
+   "w": 37,
+   "h": 25,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_photographs",
+   "path": "evidence/ev_photographs.png",
+   "w": 35,
+   "h": 25,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_quill",
+   "path": "evidence/ev_quill.png",
+   "w": 31,
+   "h": 38,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_records_ledger",
+   "path": "evidence/ev_records_ledger.png",
+   "w": 34,
+   "h": 40,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_restricted_request",
+   "path": "evidence/ev_restricted_request.png",
+   "w": 34,
+   "h": 39,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_safety_report",
+   "path": "evidence/ev_safety_report.png",
+   "w": 36,
+   "h": 38,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_scroll_records",
+   "path": "evidence/ev_scroll_records.png",
+   "w": 36,
+   "h": 26,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "evidence.ev_visitor_register",
+   "path": "evidence/ev_visitor_register.png",
+   "w": 49,
+   "h": 29,
+   "category": "evidence",
+   "usage": "evidence icon"
+  },
+  {
+   "id": "ui.keyart_cover_case_closed",
+   "path": "ui/keyart_cover_case_closed.png",
+   "w": 427,
+   "h": 240,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.keyart_title_cover",
+   "path": "ui/keyart_title_cover.png",
+   "w": 200,
+   "h": 303,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "portraits.portrait_alden_angry",
+   "path": "portraits/portrait_alden_angry.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_alden_concerned",
+   "path": "portraits/portrait_alden_concerned.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_alden_determined",
+   "path": "portraits/portrait_alden_determined.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_alden_neutral",
+   "path": "portraits/portrait_alden_neutral.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_alden_sad",
+   "path": "portraits/portrait_alden_sad.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_alden_surprised",
+   "path": "portraits/portrait_alden_surprised.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_alden_think",
+   "path": "portraits/portrait_alden_think.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_clara_angry",
+   "path": "portraits/portrait_clara_angry.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_clara_concerned",
+   "path": "portraits/portrait_clara_concerned.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_clara_determined",
+   "path": "portraits/portrait_clara_determined.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_clara_neutral",
+   "path": "portraits/portrait_clara_neutral.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_clara_sad",
+   "path": "portraits/portrait_clara_sad.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_clara_surprised",
+   "path": "portraits/portrait_clara_surprised.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_clara_think",
+   "path": "portraits/portrait_clara_think.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_edgar_angry",
+   "path": "portraits/portrait_edgar_angry.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_edgar_concerned",
+   "path": "portraits/portrait_edgar_concerned.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_edgar_determined",
+   "path": "portraits/portrait_edgar_determined.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_edgar_neutral",
+   "path": "portraits/portrait_edgar_neutral.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_edgar_sad",
+   "path": "portraits/portrait_edgar_sad.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_edgar_surprised",
+   "path": "portraits/portrait_edgar_surprised.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_edgar_think",
+   "path": "portraits/portrait_edgar_think.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_elias_angry",
+   "path": "portraits/portrait_elias_angry.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_elias_concerned",
+   "path": "portraits/portrait_elias_concerned.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_elias_determined",
+   "path": "portraits/portrait_elias_determined.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_elias_neutral",
+   "path": "portraits/portrait_elias_neutral.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_elias_sad",
+   "path": "portraits/portrait_elias_sad.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_elias_surprised",
+   "path": "portraits/portrait_elias_surprised.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_elias_think",
+   "path": "portraits/portrait_elias_think.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_fox_angry",
+   "path": "portraits/portrait_fox_angry.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_fox_concerned",
+   "path": "portraits/portrait_fox_concerned.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_fox_determined",
+   "path": "portraits/portrait_fox_determined.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_fox_doubtful",
+   "path": "portraits/portrait_fox_doubtful.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_fox_neutral",
+   "path": "portraits/portrait_fox_neutral.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_fox_resolute",
+   "path": "portraits/portrait_fox_resolute.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_fox_sad",
+   "path": "portraits/portrait_fox_sad.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_fox_smirk",
+   "path": "portraits/portrait_fox_smirk.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_fox_surprised",
+   "path": "portraits/portrait_fox_surprised.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_fox_think",
+   "path": "portraits/portrait_fox_think.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_npc_clerk_beaver",
+   "path": "portraits/portrait_npc_clerk_beaver.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_npc_gardener_hedgehog",
+   "path": "portraits/portrait_npc_gardener_hedgehog.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_npc_janitor_raccoon",
+   "path": "portraits/portrait_npc_janitor_raccoon.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_npc_librarian_cat",
+   "path": "portraits/portrait_npc_librarian_cat.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_npc_professor_fox",
+   "path": "portraits/portrait_npc_professor_fox.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_npc_student_deer",
+   "path": "portraits/portrait_npc_student_deer.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_npc_student_squirrel",
+   "path": "portraits/portrait_npc_student_squirrel.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_npc_warden_wolf",
+   "path": "portraits/portrait_npc_warden_wolf.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_rowan_angry",
+   "path": "portraits/portrait_rowan_angry.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_rowan_concerned",
+   "path": "portraits/portrait_rowan_concerned.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_rowan_determined",
+   "path": "portraits/portrait_rowan_determined.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_rowan_neutral",
+   "path": "portraits/portrait_rowan_neutral.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_rowan_sad",
+   "path": "portraits/portrait_rowan_sad.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_rowan_surprised",
+   "path": "portraits/portrait_rowan_surprised.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_rowan_think",
+   "path": "portraits/portrait_rowan_think.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_walter_angry",
+   "path": "portraits/portrait_walter_angry.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_walter_concerned",
+   "path": "portraits/portrait_walter_concerned.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_walter_determined",
+   "path": "portraits/portrait_walter_determined.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_walter_neutral",
+   "path": "portraits/portrait_walter_neutral.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_walter_sad",
+   "path": "portraits/portrait_walter_sad.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_walter_surprised",
+   "path": "portraits/portrait_walter_surprised.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "portraits.portrait_walter_think",
+   "path": "portraits/portrait_walter_think.png",
+   "w": 96,
+   "h": 96,
+   "category": "portrait",
+   "usage": "dialogue portrait / avatar"
+  },
+  {
+   "id": "furniture.prop_archive_shelf",
+   "path": "furniture/prop_archive_shelf.png",
+   "w": 43,
+   "h": 44,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_armchair_green",
+   "path": "furniture/prop_armchair_green.png",
+   "w": 30,
+   "h": 37,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_banker_lamp",
+   "path": "furniture/prop_banker_lamp.png",
+   "w": 25,
+   "h": 31,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_book_cart",
+   "path": "furniture/prop_book_cart.png",
+   "w": 32,
+   "h": 37,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_bookcase_carved",
+   "path": "furniture/prop_bookcase_carved.png",
+   "w": 46,
+   "h": 48,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_bookshelf",
+   "path": "furniture/prop_bookshelf.png",
+   "w": 51,
+   "h": 47,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_cabinet_glass",
+   "path": "furniture/prop_cabinet_glass.png",
+   "w": 35,
+   "h": 44,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_card_catalogue",
+   "path": "furniture/prop_card_catalogue.png",
+   "w": 41,
+   "h": 42,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_chair_office",
+   "path": "furniture/prop_chair_office.png",
+   "w": 25,
+   "h": 40,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_chair_wood",
+   "path": "furniture/prop_chair_wood.png",
+   "w": 21,
+   "h": 39,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_desk_lamp_brass",
+   "path": "furniture/prop_desk_lamp_brass.png",
+   "w": 27,
+   "h": 34,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_desk_small",
+   "path": "furniture/prop_desk_small.png",
+   "w": 52,
+   "h": 40,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_desk_with_lamp",
+   "path": "furniture/prop_desk_with_lamp.png",
+   "w": 60,
+   "h": 43,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_filing_cabinet",
+   "path": "furniture/prop_filing_cabinet.png",
+   "w": 24,
+   "h": 44,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_floor_lamp",
+   "path": "furniture/prop_floor_lamp.png",
+   "w": 22,
+   "h": 43,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_framed_document",
+   "path": "furniture/prop_framed_document.png",
+   "w": 29,
+   "h": 34,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_globe",
+   "path": "furniture/prop_globe.png",
+   "w": 22,
+   "h": 32,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_grandfather_clock",
+   "path": "furniture/prop_grandfather_clock.png",
+   "w": 28,
+   "h": 49,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_monitor_bank",
+   "path": "furniture/prop_monitor_bank.png",
+   "w": 53,
+   "h": 45,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_noticeboard",
+   "path": "furniture/prop_noticeboard.png",
+   "w": 43,
+   "h": 34,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_plant",
+   "path": "furniture/prop_plant.png",
+   "w": 31,
+   "h": 40,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_stool_red",
+   "path": "furniture/prop_stool_red.png",
+   "w": 21,
+   "h": 24,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_table_round",
+   "path": "furniture/prop_table_round.png",
+   "w": 36,
+   "h": 33,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_wall_lantern",
+   "path": "furniture/prop_wall_lantern.png",
+   "w": 18,
+   "h": 26,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.prop_wardrobe",
+   "path": "furniture/prop_wardrobe.png",
+   "w": 34,
+   "h": 45,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "cinematics.story.story_1",
+   "path": "cinematics/story/story_1.png",
+   "w": 102,
+   "h": 66,
+   "category": "cinematic",
+   "usage": "storyboard frame"
+  },
+  {
+   "id": "cinematics.story.story_2",
+   "path": "cinematics/story/story_2.png",
+   "w": 102,
+   "h": 66,
+   "category": "cinematic",
+   "usage": "storyboard frame"
+  },
+  {
+   "id": "cinematics.story.story_3",
+   "path": "cinematics/story/story_3.png",
+   "w": 98,
+   "h": 66,
+   "category": "cinematic",
+   "usage": "storyboard frame"
+  },
+  {
+   "id": "cinematics.story.story_4",
+   "path": "cinematics/story/story_4.png",
+   "w": 102,
+   "h": 78,
+   "category": "cinematic",
+   "usage": "storyboard frame"
+  },
+  {
+   "id": "cinematics.story.story_5",
+   "path": "cinematics/story/story_5.png",
+   "w": 102,
+   "h": 78,
+   "category": "cinematic",
+   "usage": "storyboard frame"
+  },
+  {
+   "id": "cinematics.story.story_6",
+   "path": "cinematics/story/story_6.png",
+   "w": 98,
+   "h": 78,
+   "category": "cinematic",
+   "usage": "storyboard frame"
+  },
+  {
+   "id": "furniture.tile_carpet_red",
+   "path": "furniture/tile_carpet_red.png",
+   "w": 32,
+   "h": 32,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.tile_floor_checker",
+   "path": "furniture/tile_floor_checker.png",
+   "w": 32,
+   "h": 32,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.tile_floor_parquet",
+   "path": "furniture/tile_floor_parquet.png",
+   "w": 32,
+   "h": 32,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.tile_wall_brick",
+   "path": "furniture/tile_wall_brick.png",
+   "w": 32,
+   "h": 32,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.tile_wall_plaster_wainscot",
+   "path": "furniture/tile_wall_plaster_wainscot.png",
+   "w": 32,
+   "h": 32,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.tile_wallpaper_green",
+   "path": "furniture/tile_wallpaper_green.png",
+   "w": 32,
+   "h": 32,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "ui.ui_acc_annotation_box",
+   "path": "ui/ui_acc_annotation_box.png",
+   "w": 44,
+   "h": 24,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_arrow",
+   "path": "ui/ui_acc_arrow.png",
+   "w": 24,
+   "h": 12,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_bookmark_burgundy",
+   "path": "ui/ui_acc_bookmark_burgundy.png",
+   "w": 7,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_bookmark_green",
+   "path": "ui/ui_acc_bookmark_green.png",
+   "w": 7,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_bookmark_navy",
+   "path": "ui/ui_acc_bookmark_navy.png",
+   "w": 7,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_brass_pin",
+   "path": "ui/ui_acc_brass_pin.png",
+   "w": 9,
+   "h": 10,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_folded_corner",
+   "path": "ui/ui_acc_folded_corner.png",
+   "w": 26,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_fountain_pen",
+   "path": "ui/ui_acc_fountain_pen.png",
+   "w": 40,
+   "h": 7,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_index_tab_blank",
+   "path": "ui/ui_acc_index_tab_blank.png",
+   "w": 28,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_index_tab_selected",
+   "path": "ui/ui_acc_index_tab_selected.png",
+   "w": 28,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_index_tab_unselected",
+   "path": "ui/ui_acc_index_tab_unselected.png",
+   "w": 28,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_ink_bottle",
+   "path": "ui/ui_acc_ink_bottle.png",
+   "w": 14,
+   "h": 16,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_leather_divider",
+   "path": "ui/ui_acc_leather_divider.png",
+   "w": 66,
+   "h": 10,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_magnifier",
+   "path": "ui/ui_acc_magnifier.png",
+   "w": 18,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_paper_divider",
+   "path": "ui/ui_acc_paper_divider.png",
+   "w": 66,
+   "h": 10,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_paperclip",
+   "path": "ui/ui_acc_paperclip.png",
+   "w": 8,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_pencil",
+   "path": "ui/ui_acc_pencil.png",
+   "w": 40,
+   "h": 7,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_pinned_photo",
+   "path": "ui/ui_acc_pinned_photo.png",
+   "w": 30,
+   "h": 30,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_quill",
+   "path": "ui/ui_acc_quill.png",
+   "w": 18,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_red_circle",
+   "path": "ui/ui_acc_red_circle.png",
+   "w": 30,
+   "h": 24,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_red_string",
+   "path": "ui/ui_acc_red_string.png",
+   "w": 60,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_tab_evidence",
+   "path": "ui/ui_acc_tab_evidence.png",
+   "w": 28,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_tab_locations",
+   "path": "ui/ui_acc_tab_locations.png",
+   "w": 28,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_tab_notes",
+   "path": "ui/ui_acc_tab_notes.png",
+   "w": 28,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_tab_suspects",
+   "path": "ui/ui_acc_tab_suspects.png",
+   "w": 28,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_tab_timeline",
+   "path": "ui/ui_acc_tab_timeline.png",
+   "w": 28,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_torn_corner",
+   "path": "ui/ui_acc_torn_corner.png",
+   "w": 22,
+   "h": 22,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_acc_underline",
+   "path": "ui/ui_acc_underline.png",
+   "w": 52,
+   "h": 6,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_blue_default",
+   "path": "ui/ui_btn2_blue_default.png",
+   "w": 75,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_blue_disabled",
+   "path": "ui/ui_btn2_blue_disabled.png",
+   "w": 76,
+   "h": 28,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_blue_hover",
+   "path": "ui/ui_btn2_blue_hover.png",
+   "w": 75,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_blue_locked",
+   "path": "ui/ui_btn2_blue_locked.png",
+   "w": 77,
+   "h": 28,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_blue_pressed",
+   "path": "ui/ui_btn2_blue_pressed.png",
+   "w": 75,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_blue_selected",
+   "path": "ui/ui_btn2_blue_selected.png",
+   "w": 81,
+   "h": 28,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_brown_default",
+   "path": "ui/ui_btn2_brown_default.png",
+   "w": 76,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_brown_disabled",
+   "path": "ui/ui_btn2_brown_disabled.png",
+   "w": 76,
+   "h": 27,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_brown_hover",
+   "path": "ui/ui_btn2_brown_hover.png",
+   "w": 74,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_brown_locked",
+   "path": "ui/ui_btn2_brown_locked.png",
+   "w": 77,
+   "h": 29,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_brown_pressed",
+   "path": "ui/ui_btn2_brown_pressed.png",
+   "w": 73,
+   "h": 24,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_brown_selected",
+   "path": "ui/ui_btn2_brown_selected.png",
+   "w": 80,
+   "h": 27,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_green_default",
+   "path": "ui/ui_btn2_green_default.png",
+   "w": 77,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_green_disabled",
+   "path": "ui/ui_btn2_green_disabled.png",
+   "w": 76,
+   "h": 28,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_green_hover",
+   "path": "ui/ui_btn2_green_hover.png",
+   "w": 74,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_green_locked",
+   "path": "ui/ui_btn2_green_locked.png",
+   "w": 77,
+   "h": 29,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_green_pressed",
+   "path": "ui/ui_btn2_green_pressed.png",
+   "w": 72,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_green_selected",
+   "path": "ui/ui_btn2_green_selected.png",
+   "w": 81,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ornate_default",
+   "path": "ui/ui_btn2_ornate_default.png",
+   "w": 78,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ornate_disabled",
+   "path": "ui/ui_btn2_ornate_disabled.png",
+   "w": 76,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ornate_hover",
+   "path": "ui/ui_btn2_ornate_hover.png",
+   "w": 78,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ornate_locked",
+   "path": "ui/ui_btn2_ornate_locked.png",
+   "w": 77,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ornate_pressed",
+   "path": "ui/ui_btn2_ornate_pressed.png",
+   "w": 75,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ornate_selected",
+   "path": "ui/ui_btn2_ornate_selected.png",
+   "w": 79,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_parchment_default",
+   "path": "ui/ui_btn2_parchment_default.png",
+   "w": 76,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_parchment_disabled",
+   "path": "ui/ui_btn2_parchment_disabled.png",
+   "w": 76,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_parchment_hover",
+   "path": "ui/ui_btn2_parchment_hover.png",
+   "w": 74,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_parchment_locked",
+   "path": "ui/ui_btn2_parchment_locked.png",
+   "w": 77,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_parchment_pressed",
+   "path": "ui/ui_btn2_parchment_pressed.png",
+   "w": 75,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_parchment_selected",
+   "path": "ui/ui_btn2_parchment_selected.png",
+   "w": 79,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_red_default",
+   "path": "ui/ui_btn2_red_default.png",
+   "w": 76,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_red_disabled",
+   "path": "ui/ui_btn2_red_disabled.png",
+   "w": 76,
+   "h": 28,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_red_hover",
+   "path": "ui/ui_btn2_red_hover.png",
+   "w": 75,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_red_locked",
+   "path": "ui/ui_btn2_red_locked.png",
+   "w": 77,
+   "h": 29,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_red_pressed",
+   "path": "ui/ui_btn2_red_pressed.png",
+   "w": 73,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_red_selected",
+   "path": "ui/ui_btn2_red_selected.png",
+   "w": 80,
+   "h": 29,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ribbon_default",
+   "path": "ui/ui_btn2_ribbon_default.png",
+   "w": 72,
+   "h": 30,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ribbon_disabled",
+   "path": "ui/ui_btn2_ribbon_disabled.png",
+   "w": 72,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ribbon_hover",
+   "path": "ui/ui_btn2_ribbon_hover.png",
+   "w": 69,
+   "h": 30,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ribbon_locked",
+   "path": "ui/ui_btn2_ribbon_locked.png",
+   "w": 73,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ribbon_pressed",
+   "path": "ui/ui_btn2_ribbon_pressed.png",
+   "w": 66,
+   "h": 29,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_ribbon_selected",
+   "path": "ui/ui_btn2_ribbon_selected.png",
+   "w": 71,
+   "h": 30,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_square_default",
+   "path": "ui/ui_btn2_square_default.png",
+   "w": 36,
+   "h": 36,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_square_disabled",
+   "path": "ui/ui_btn2_square_disabled.png",
+   "w": 37,
+   "h": 36,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_square_hover",
+   "path": "ui/ui_btn2_square_hover.png",
+   "w": 35,
+   "h": 35,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_square_pressed",
+   "path": "ui/ui_btn2_square_pressed.png",
+   "w": 35,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn2_square_selected",
+   "path": "ui/ui_btn2_square_selected.png",
+   "w": 36,
+   "h": 36,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_case_select_premium_default",
+   "path": "ui/ui_btn_case_select_premium_default.png",
+   "w": 104,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_case_select_premium_disabled",
+   "path": "ui/ui_btn_case_select_premium_disabled.png",
+   "w": 104,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_case_select_premium_hover",
+   "path": "ui/ui_btn_case_select_premium_hover.png",
+   "w": 104,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_case_select_premium_locked",
+   "path": "ui/ui_btn_case_select_premium_locked.png",
+   "w": 104,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_case_select_premium_pressed",
+   "path": "ui/ui_btn_case_select_premium_pressed.png",
+   "w": 104,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_case_select_premium_selected",
+   "path": "ui/ui_btn_case_select_premium_selected.png",
+   "w": 104,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_confirm_default",
+   "path": "ui/ui_btn_confirm_default.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_confirm_disabled",
+   "path": "ui/ui_btn_confirm_disabled.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_confirm_hover",
+   "path": "ui/ui_btn_confirm_hover.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_confirm_locked",
+   "path": "ui/ui_btn_confirm_locked.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_confirm_pressed",
+   "path": "ui/ui_btn_confirm_pressed.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_confirm_selected",
+   "path": "ui/ui_btn_confirm_selected.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_context_small_default",
+   "path": "ui/ui_btn_context_small_default.png",
+   "w": 44,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_context_small_disabled",
+   "path": "ui/ui_btn_context_small_disabled.png",
+   "w": 44,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_context_small_hover",
+   "path": "ui/ui_btn_context_small_hover.png",
+   "w": 44,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_context_small_locked",
+   "path": "ui/ui_btn_context_small_locked.png",
+   "w": 44,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_context_small_pressed",
+   "path": "ui/ui_btn_context_small_pressed.png",
+   "w": 44,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_context_small_selected",
+   "path": "ui/ui_btn_context_small_selected.png",
+   "w": 44,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_destructive_default",
+   "path": "ui/ui_btn_destructive_default.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_destructive_disabled",
+   "path": "ui/ui_btn_destructive_disabled.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_destructive_hover",
+   "path": "ui/ui_btn_destructive_hover.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_destructive_locked",
+   "path": "ui/ui_btn_destructive_locked.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_destructive_pressed",
+   "path": "ui/ui_btn_destructive_pressed.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_destructive_selected",
+   "path": "ui/ui_btn_destructive_selected.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_dialogue_choice_default",
+   "path": "ui/ui_btn_dialogue_choice_default.png",
+   "w": 92,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_dialogue_choice_disabled",
+   "path": "ui/ui_btn_dialogue_choice_disabled.png",
+   "w": 92,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_dialogue_choice_hover",
+   "path": "ui/ui_btn_dialogue_choice_hover.png",
+   "w": 92,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_dialogue_choice_locked",
+   "path": "ui/ui_btn_dialogue_choice_locked.png",
+   "w": 92,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_dialogue_choice_pressed",
+   "path": "ui/ui_btn_dialogue_choice_pressed.png",
+   "w": 92,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_dialogue_choice_selected",
+   "path": "ui/ui_btn_dialogue_choice_selected.png",
+   "w": 92,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ghost_brass_default",
+   "path": "ui/ui_btn_ghost_brass_default.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ghost_brass_disabled",
+   "path": "ui/ui_btn_ghost_brass_disabled.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ghost_brass_hover",
+   "path": "ui/ui_btn_ghost_brass_hover.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ghost_brass_locked",
+   "path": "ui/ui_btn_ghost_brass_locked.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ghost_brass_pressed",
+   "path": "ui/ui_btn_ghost_brass_pressed.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ghost_brass_selected",
+   "path": "ui/ui_btn_ghost_brass_selected.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_circle_default",
+   "path": "ui/ui_btn_icon_circle_default.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_circle_disabled",
+   "path": "ui/ui_btn_icon_circle_disabled.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_circle_hover",
+   "path": "ui/ui_btn_icon_circle_hover.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_circle_locked",
+   "path": "ui/ui_btn_icon_circle_locked.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_circle_pressed",
+   "path": "ui/ui_btn_icon_circle_pressed.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_circle_selected",
+   "path": "ui/ui_btn_icon_circle_selected.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_square_default",
+   "path": "ui/ui_btn_icon_square_default.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_square_disabled",
+   "path": "ui/ui_btn_icon_square_disabled.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_square_hover",
+   "path": "ui/ui_btn_icon_square_hover.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_square_locked",
+   "path": "ui/ui_btn_icon_square_locked.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_square_pressed",
+   "path": "ui/ui_btn_icon_square_pressed.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_icon_square_selected",
+   "path": "ui/ui_btn_icon_square_selected.png",
+   "w": 24,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_locked_padlock_default",
+   "path": "ui/ui_btn_locked_padlock_default.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_locked_padlock_disabled",
+   "path": "ui/ui_btn_locked_padlock_disabled.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_locked_padlock_hover",
+   "path": "ui/ui_btn_locked_padlock_hover.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_locked_padlock_locked",
+   "path": "ui/ui_btn_locked_padlock_locked.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_locked_padlock_pressed",
+   "path": "ui/ui_btn_locked_padlock_pressed.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_locked_padlock_selected",
+   "path": "ui/ui_btn_locked_padlock_selected.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_menu_wide_default",
+   "path": "ui/ui_btn_menu_wide_default.png",
+   "w": 100,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_menu_wide_disabled",
+   "path": "ui/ui_btn_menu_wide_disabled.png",
+   "w": 100,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_menu_wide_hover",
+   "path": "ui/ui_btn_menu_wide_hover.png",
+   "w": 100,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_menu_wide_locked",
+   "path": "ui/ui_btn_menu_wide_locked.png",
+   "w": 100,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_menu_wide_pressed",
+   "path": "ui/ui_btn_menu_wide_pressed.png",
+   "w": 100,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_menu_wide_selected",
+   "path": "ui/ui_btn_menu_wide_selected.png",
+   "w": 100,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_primary_default",
+   "path": "ui/ui_btn_primary_default.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_primary_disabled",
+   "path": "ui/ui_btn_primary_disabled.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_primary_hover",
+   "path": "ui/ui_btn_primary_hover.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_primary_locked",
+   "path": "ui/ui_btn_primary_locked.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_primary_pressed",
+   "path": "ui/ui_btn_primary_pressed.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_primary_selected",
+   "path": "ui/ui_btn_primary_selected.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ribbon_default",
+   "path": "ui/ui_btn_ribbon_default.png",
+   "w": 72,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ribbon_disabled",
+   "path": "ui/ui_btn_ribbon_disabled.png",
+   "w": 72,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ribbon_hover",
+   "path": "ui/ui_btn_ribbon_hover.png",
+   "w": 72,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ribbon_locked",
+   "path": "ui/ui_btn_ribbon_locked.png",
+   "w": 72,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ribbon_pressed",
+   "path": "ui/ui_btn_ribbon_pressed.png",
+   "w": 72,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_ribbon_selected",
+   "path": "ui/ui_btn_ribbon_selected.png",
+   "w": 72,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_midnight_default",
+   "path": "ui/ui_btn_secondary_midnight_default.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_midnight_disabled",
+   "path": "ui/ui_btn_secondary_midnight_disabled.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_midnight_hover",
+   "path": "ui/ui_btn_secondary_midnight_hover.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_midnight_locked",
+   "path": "ui/ui_btn_secondary_midnight_locked.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_midnight_pressed",
+   "path": "ui/ui_btn_secondary_midnight_pressed.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_midnight_selected",
+   "path": "ui/ui_btn_secondary_midnight_selected.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_parchment_default",
+   "path": "ui/ui_btn_secondary_parchment_default.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_parchment_disabled",
+   "path": "ui/ui_btn_secondary_parchment_disabled.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_parchment_hover",
+   "path": "ui/ui_btn_secondary_parchment_hover.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_parchment_locked",
+   "path": "ui/ui_btn_secondary_parchment_locked.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_parchment_pressed",
+   "path": "ui/ui_btn_secondary_parchment_pressed.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_secondary_parchment_selected",
+   "path": "ui/ui_btn_secondary_parchment_selected.png",
+   "w": 68,
+   "h": 25,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_tab_default",
+   "path": "ui/ui_btn_tab_default.png",
+   "w": 52,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_tab_disabled",
+   "path": "ui/ui_btn_tab_disabled.png",
+   "w": 52,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_tab_hover",
+   "path": "ui/ui_btn_tab_hover.png",
+   "w": 52,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_tab_locked",
+   "path": "ui/ui_btn_tab_locked.png",
+   "w": 52,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_tab_pressed",
+   "path": "ui/ui_btn_tab_pressed.png",
+   "w": 52,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_btn_tab_selected",
+   "path": "ui/ui_btn_tab_selected.png",
+   "w": 52,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_choice_bar",
+   "path": "ui/ui_choice_bar.png",
+   "w": 190,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_choice_bar_bluff",
+   "path": "ui/ui_choice_bar_bluff.png",
+   "w": 190,
+   "h": 24,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_choice_bar_confront",
+   "path": "ui/ui_choice_bar_confront.png",
+   "w": 190,
+   "h": 24,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_choice_bar_disabled",
+   "path": "ui/ui_choice_bar_disabled.png",
+   "w": 189,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_choice_bar_evidence",
+   "path": "ui/ui_choice_bar_evidence.png",
+   "w": 190,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_choice_bar_highlight",
+   "path": "ui/ui_choice_bar_highlight.png",
+   "w": 190,
+   "h": 24,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_continue_arrow",
+   "path": "ui/ui_continue_arrow.png",
+   "w": 23,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_continue_arrow_f2",
+   "path": "ui/ui_continue_arrow_f2.png",
+   "w": 9,
+   "h": 7,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_dialogue_panel",
+   "path": "ui/ui_dialogue_panel.png",
+   "w": 243,
+   "h": 65,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_divider",
+   "path": "ui/ui_divider.png",
+   "w": 188,
+   "h": 16,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_frame_brick_bottom",
+   "path": "ui/ui_frame_brick_bottom.png",
+   "w": 40,
+   "h": 16,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_frame_brick_corner",
+   "path": "ui/ui_frame_brick_corner.png",
+   "w": 16,
+   "h": 16,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_frame_brick_left",
+   "path": "ui/ui_frame_brick_left.png",
+   "w": 16,
+   "h": 40,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_frame_brick_right",
+   "path": "ui/ui_frame_brick_right.png",
+   "w": 16,
+   "h": 40,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_frame_brick_top",
+   "path": "ui/ui_frame_brick_top.png",
+   "w": 40,
+   "h": 16,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_frame_stone_room",
+   "path": "ui/ui_frame_stone_room.png",
+   "w": 776,
+   "h": 312,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_back",
+   "path": "ui/ui_icbtn_back.png",
+   "w": 34,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_clock",
+   "path": "ui/ui_icbtn_clock.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_close",
+   "path": "ui/ui_icbtn_close.png",
+   "w": 34,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_compass",
+   "path": "ui/ui_icbtn_compass.png",
+   "w": 33,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_document",
+   "path": "ui/ui_icbtn_document.png",
+   "w": 32,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_down",
+   "path": "ui/ui_icbtn_down.png",
+   "w": 34,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_exclaim",
+   "path": "ui/ui_icbtn_exclaim.png",
+   "w": 32,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_export",
+   "path": "ui/ui_icbtn_export.png",
+   "w": 32,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_eye",
+   "path": "ui/ui_icbtn_eye.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_fingerprint",
+   "path": "ui/ui_icbtn_fingerprint.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_folder",
+   "path": "ui/ui_icbtn_folder.png",
+   "w": 32,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_forward",
+   "path": "ui/ui_icbtn_forward.png",
+   "w": 33,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_fullscreen",
+   "path": "ui/ui_icbtn_fullscreen.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_fullscreen_exit",
+   "path": "ui/ui_icbtn_fullscreen_exit.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_hand",
+   "path": "ui/ui_icbtn_hand.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_home",
+   "path": "ui/ui_icbtn_home.png",
+   "w": 33,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_import",
+   "path": "ui/ui_icbtn_import.png",
+   "w": 32,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_info",
+   "path": "ui/ui_icbtn_info.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_key",
+   "path": "ui/ui_icbtn_key.png",
+   "w": 26,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_load",
+   "path": "ui/ui_icbtn_load.png",
+   "w": 34,
+   "h": 34,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_magnifier",
+   "path": "ui/ui_icbtn_magnifier.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_map",
+   "path": "ui/ui_icbtn_map.png",
+   "w": 34,
+   "h": 34,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_music",
+   "path": "ui/ui_icbtn_music.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_music_off",
+   "path": "ui/ui_icbtn_music_off.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_mute",
+   "path": "ui/ui_icbtn_mute.png",
+   "w": 34,
+   "h": 34,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_notebook",
+   "path": "ui/ui_icbtn_notebook.png",
+   "w": 32,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_padlock",
+   "path": "ui/ui_icbtn_padlock.png",
+   "w": 20,
+   "h": 32,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_pause",
+   "path": "ui/ui_icbtn_pause.png",
+   "w": 33,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_photo",
+   "path": "ui/ui_icbtn_photo.png",
+   "w": 34,
+   "h": 34,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_play",
+   "path": "ui/ui_icbtn_play.png",
+   "w": 34,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_question",
+   "path": "ui/ui_icbtn_question.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_quill",
+   "path": "ui/ui_icbtn_quill.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_restart",
+   "path": "ui/ui_icbtn_restart.png",
+   "w": 32,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_save",
+   "path": "ui/ui_icbtn_save.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_settings",
+   "path": "ui/ui_icbtn_settings.png",
+   "w": 34,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_sound",
+   "path": "ui/ui_icbtn_sound.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_sound_off",
+   "path": "ui/ui_icbtn_sound_off.png",
+   "w": 31,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_speech",
+   "path": "ui/ui_icbtn_speech.png",
+   "w": 34,
+   "h": 34,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_speech_off",
+   "path": "ui/ui_icbtn_speech_off.png",
+   "w": 34,
+   "h": 34,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_tick",
+   "path": "ui/ui_icbtn_tick.png",
+   "w": 34,
+   "h": 34,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_unlocked",
+   "path": "ui/ui_icbtn_unlocked.png",
+   "w": 18,
+   "h": 31,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_up",
+   "path": "ui/ui_icbtn_up.png",
+   "w": 34,
+   "h": 33,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_updown",
+   "path": "ui/ui_icbtn_updown.png",
+   "w": 34,
+   "h": 34,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icbtn_warning",
+   "path": "ui/ui_icbtn_warning.png",
+   "w": 34,
+   "h": 34,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_back",
+   "path": "ui/ui_icon_back.png",
+   "w": 16,
+   "h": 15,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_clock",
+   "path": "ui/ui_icon_clock.png",
+   "w": 16,
+   "h": 17,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_close",
+   "path": "ui/ui_icon_close.png",
+   "w": 17,
+   "h": 17,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_compass",
+   "path": "ui/ui_icon_compass.png",
+   "w": 17,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_document",
+   "path": "ui/ui_icon_document.png",
+   "w": 13,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_down",
+   "path": "ui/ui_icon_down.png",
+   "w": 16,
+   "h": 17,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_exclaim",
+   "path": "ui/ui_icon_exclaim.png",
+   "w": 7,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_export",
+   "path": "ui/ui_icon_export.png",
+   "w": 18,
+   "h": 16,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_eye",
+   "path": "ui/ui_icon_eye.png",
+   "w": 17,
+   "h": 13,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_fingerprint",
+   "path": "ui/ui_icon_fingerprint.png",
+   "w": 15,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_folder",
+   "path": "ui/ui_icon_folder.png",
+   "w": 17,
+   "h": 16,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_forward",
+   "path": "ui/ui_icon_forward.png",
+   "w": 16,
+   "h": 16,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_fullscreen",
+   "path": "ui/ui_icon_fullscreen.png",
+   "w": 8,
+   "h": 17,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_fullscreen4",
+   "path": "ui/ui_icon_fullscreen4.png",
+   "w": 19,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_fullscreen4_exit",
+   "path": "ui/ui_icon_fullscreen4_exit.png",
+   "w": 19,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_google",
+   "path": "ui/ui_icon_google.png",
+   "w": 18,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_hand",
+   "path": "ui/ui_icon_hand.png",
+   "w": 15,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_home",
+   "path": "ui/ui_icon_home.png",
+   "w": 17,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_import",
+   "path": "ui/ui_icon_import.png",
+   "w": 18,
+   "h": 16,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_info",
+   "path": "ui/ui_icon_info.png",
+   "w": 17,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_key",
+   "path": "ui/ui_icon_key.png",
+   "w": 18,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_load",
+   "path": "ui/ui_icon_load.png",
+   "w": 18,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_magnifier",
+   "path": "ui/ui_icon_magnifier.png",
+   "w": 19,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_map",
+   "path": "ui/ui_icon_map.png",
+   "w": 18,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_music",
+   "path": "ui/ui_icon_music.png",
+   "w": 14,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_music_off",
+   "path": "ui/ui_icon_music_off.png",
+   "w": 16,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_mute",
+   "path": "ui/ui_icon_mute.png",
+   "w": 14,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_notebook",
+   "path": "ui/ui_icon_notebook.png",
+   "w": 15,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_padlock",
+   "path": "ui/ui_icon_padlock.png",
+   "w": 14,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_pause",
+   "path": "ui/ui_icon_pause.png",
+   "w": 13,
+   "h": 16,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_photo",
+   "path": "ui/ui_icon_photo.png",
+   "w": 16,
+   "h": 17,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_play",
+   "path": "ui/ui_icon_play.png",
+   "w": 13,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_question",
+   "path": "ui/ui_icon_question.png",
+   "w": 13,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_quill",
+   "path": "ui/ui_icon_quill.png",
+   "w": 16,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_restart",
+   "path": "ui/ui_icon_restart.png",
+   "w": 17,
+   "h": 17,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_save",
+   "path": "ui/ui_icon_save.png",
+   "w": 20,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_settings",
+   "path": "ui/ui_icon_settings.png",
+   "w": 19,
+   "h": 20,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_sound",
+   "path": "ui/ui_icon_sound.png",
+   "w": 18,
+   "h": 15,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_speech",
+   "path": "ui/ui_icon_speech.png",
+   "w": 17,
+   "h": 16,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_speech_off",
+   "path": "ui/ui_icon_speech_off.png",
+   "w": 19,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_tick",
+   "path": "ui/ui_icon_tick.png",
+   "w": 17,
+   "h": 15,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_unlocked",
+   "path": "ui/ui_icon_unlocked.png",
+   "w": 13,
+   "h": 19,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_up",
+   "path": "ui/ui_icon_up.png",
+   "w": 15,
+   "h": 17,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_updown",
+   "path": "ui/ui_icon_updown.png",
+   "w": 18,
+   "h": 18,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_icon_warning",
+   "path": "ui/ui_icon_warning.png",
+   "w": 19,
+   "h": 17,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_indicator_exclaim",
+   "path": "ui/ui_indicator_exclaim.png",
+   "w": 31,
+   "h": 30,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_indicator_question",
+   "path": "ui/ui_indicator_question.png",
+   "w": 31,
+   "h": 30,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_key_prompt",
+   "path": "ui/ui_key_prompt.png",
+   "w": 30,
+   "h": 30,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_logo_case_closed",
+   "path": "ui/ui_logo_case_closed.png",
+   "w": 343,
+   "h": 199,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_name_plaque",
+   "path": "ui/ui_name_plaque.png",
+   "w": 77,
+   "h": 24,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_nb_back_cover",
+   "path": "ui/ui_nb_back_cover.png",
+   "w": 59,
+   "h": 82,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_nb_closed_strap_open",
+   "path": "ui/ui_nb_closed_strap_open.png",
+   "w": 93,
+   "h": 87,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_nb_closed_three_quarter",
+   "path": "ui/ui_nb_closed_three_quarter.png",
+   "w": 88,
+   "h": 86,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_nb_closed_top",
+   "path": "ui/ui_nb_closed_top.png",
+   "w": 69,
+   "h": 87,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_nb_inventory_icon",
+   "path": "ui/ui_nb_inventory_icon.png",
+   "w": 35,
+   "h": 46,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "animations.ui_nb_open_anim_00",
+   "path": "animations/ui_nb_open_anim_00.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_open_anim_01",
+   "path": "animations/ui_nb_open_anim_01.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_open_anim_02",
+   "path": "animations/ui_nb_open_anim_02.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_open_anim_03",
+   "path": "animations/ui_nb_open_anim_03.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_open_anim_04",
+   "path": "animations/ui_nb_open_anim_04.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_open_anim_05",
+   "path": "animations/ui_nb_open_anim_05.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_open_anim_06",
+   "path": "animations/ui_nb_open_anim_06.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_open_anim_07",
+   "path": "animations/ui_nb_open_anim_07.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "ui.ui_nb_open_beginning",
+   "path": "ui/ui_nb_open_beginning.png",
+   "w": 109,
+   "h": 76,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_nb_open_blank",
+   "path": "ui/ui_nb_open_blank.png",
+   "w": 118,
+   "h": 75,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_nb_open_end",
+   "path": "ui/ui_nb_open_end.png",
+   "w": 115,
+   "h": 75,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_nb_open_middle",
+   "path": "ui/ui_nb_open_middle.png",
+   "w": 115,
+   "h": 74,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "animations.ui_nb_page_turn_00",
+   "path": "animations/ui_nb_page_turn_00.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_page_turn_01",
+   "path": "animations/ui_nb_page_turn_01.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_page_turn_02",
+   "path": "animations/ui_nb_page_turn_02.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_page_turn_03",
+   "path": "animations/ui_nb_page_turn_03.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_page_turn_04",
+   "path": "animations/ui_nb_page_turn_04.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_page_turn_05",
+   "path": "animations/ui_nb_page_turn_05.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_page_turn_06",
+   "path": "animations/ui_nb_page_turn_06.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "animations.ui_nb_page_turn_07",
+   "path": "animations/ui_nb_page_turn_07.png",
+   "w": 142,
+   "h": 100,
+   "category": "animation",
+   "usage": "notebook animation frame"
+  },
+  {
+   "id": "ui.ui_nb_partially_open",
+   "path": "ui/ui_nb_partially_open.png",
+   "w": 77,
+   "h": 91,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_panel_corner_bl",
+   "path": "ui/ui_panel_corner_bl.png",
+   "w": 22,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_panel_corner_br",
+   "path": "ui/ui_panel_corner_br.png",
+   "w": 20,
+   "h": 23,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_panel_corner_tl",
+   "path": "ui/ui_panel_corner_tl.png",
+   "w": 20,
+   "h": 22,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_panel_corner_tr",
+   "path": "ui/ui_panel_corner_tr.png",
+   "w": 20,
+   "h": 22,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_portrait_frame",
+   "path": "ui/ui_portrait_frame.png",
+   "w": 64,
+   "h": 66,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_scroll_handle",
+   "path": "ui/ui_scroll_handle.png",
+   "w": 15,
+   "h": 28,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_scroll_track",
+   "path": "ui/ui_scroll_track.png",
+   "w": 52,
+   "h": 10,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_speech_bubble",
+   "path": "ui/ui_speech_bubble.png",
+   "w": 56,
+   "h": 38,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_thought_bubble",
+   "path": "ui/ui_thought_bubble.png",
+   "w": 50,
+   "h": 35,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "ui.ui_tooltip",
+   "path": "ui/ui_tooltip.png",
+   "w": 90,
+   "h": 26,
+   "category": "ui",
+   "usage": "interface component"
+  },
+  {
+   "id": "furniture.window_arch",
+   "path": "furniture/window_arch.png",
+   "w": 27,
+   "h": 38,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.window_round",
+   "path": "furniture/window_round.png",
+   "w": 33,
+   "h": 30,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "furniture.window_square",
+   "path": "furniture/window_square.png",
+   "w": 30,
+   "h": 29,
+   "category": "furniture",
+   "usage": "room prop / tile (separate from backgrounds)"
+  },
+  {
+   "id": "rooms.administration_office.background",
+   "path": "rooms/administration_office/background.png",
+   "w": 372,
+   "h": 140,
+   "category": "room",
+   "usage": "administration_office background (no characters baked in)"
+  },
+  {
+   "id": "rooms.archivists_office.background",
+   "path": "rooms/archivists_office/background.png",
+   "w": 372,
+   "h": 136,
+   "category": "room",
+   "usage": "archivists_office background (no characters baked in)"
+  },
+  {
+   "id": "rooms.corridor_and_entrance.background",
+   "path": "rooms/corridor_and_entrance/background.png",
+   "w": 344,
+   "h": 160,
+   "category": "room",
+   "usage": "corridor_and_entrance background (no characters baked in)"
+  },
+  {
+   "id": "rooms.library___main_hall.background",
+   "path": "rooms/library___main_hall/background.png",
+   "w": 372,
+   "h": 140,
+   "category": "room",
+   "usage": "library___main_hall background (no characters baked in)"
+  },
+  {
+   "id": "rooms.moonlit_cloister.background",
+   "path": "rooms/moonlit_cloister/background.png",
+   "w": 557,
+   "h": 314,
+   "category": "room",
+   "usage": "moonlit_cloister background (no characters baked in)"
+  },
+  {
+   "id": "rooms.old_records_annex.background",
+   "path": "rooms/old_records_annex/background.png",
+   "w": 372,
+   "h": 160,
+   "category": "room",
+   "usage": "old_records_annex background (no characters baked in)"
+  },
+  {
+   "id": "rooms.restricted_archive.background",
+   "path": "rooms/restricted_archive/background.png",
+   "w": 344,
+   "h": 135,
+   "category": "room",
+   "usage": "restricted_archive background (no characters baked in)"
+  },
+  {
+   "id": "rooms.security_room.background",
+   "path": "rooms/security_room/background.png",
+   "w": 344,
+   "h": 140,
+   "category": "room",
+   "usage": "security_room background (no characters baked in)"
+  },
+  {
+   "id": "rooms.university_entrance.background",
+   "path": "rooms/university_entrance/background.png",
+   "w": 372,
+   "h": 140,
+   "category": "room",
+   "usage": "university_entrance background (no characters baked in)"
+  },
+  {
+   "id": "cinematics.blackwater.bw01_before.background",
+   "path": "cinematics/blackwater/bw01_before/background.png",
+   "w": 480,
+   "h": 270,
+   "category": "cinematic",
+   "usage": "bw01_before background",
+   "frames": 1,
+   "fps": null
+  },
+  {
+   "id": "cinematics.blackwater.bw01_before.water_frames",
+   "path": "cinematics/blackwater/bw01_before/water_frames.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw01_before water_frames",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw01_before.lights",
+   "path": "cinematics/blackwater/bw01_before/lights.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw01_before lights",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw01_before.leaves",
+   "path": "cinematics/blackwater/bw01_before/leaves.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw01_before leaves",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw02_warning.background",
+   "path": "cinematics/blackwater/bw02_warning/background.png",
+   "w": 480,
+   "h": 270,
+   "category": "cinematic",
+   "usage": "bw02_warning background",
+   "frames": 1,
+   "fps": null
+  },
+  {
+   "id": "cinematics.blackwater.bw02_warning.lights",
+   "path": "cinematics/blackwater/bw02_warning/lights.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw02_warning lights",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw02_warning.lightning",
+   "path": "cinematics/blackwater/bw02_warning/lightning.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw02_warning lightning",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw02_warning.rain_overlay",
+   "path": "cinematics/blackwater/bw02_warning/rain_overlay.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw02_warning rain_overlay",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw03_storm.background",
+   "path": "cinematics/blackwater/bw03_storm/background.png",
+   "w": 480,
+   "h": 270,
+   "category": "cinematic",
+   "usage": "bw03_storm background",
+   "frames": 1,
+   "fps": null
+  },
+  {
+   "id": "cinematics.blackwater.bw03_storm.water_frames",
+   "path": "cinematics/blackwater/bw03_storm/water_frames.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw03_storm water_frames",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw03_storm.lights",
+   "path": "cinematics/blackwater/bw03_storm/lights.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw03_storm lights",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw03_storm.lightning",
+   "path": "cinematics/blackwater/bw03_storm/lightning.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw03_storm lightning",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw03_storm.leaves",
+   "path": "cinematics/blackwater/bw03_storm/leaves.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw03_storm leaves",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw03_storm.rain_overlay",
+   "path": "cinematics/blackwater/bw03_storm/rain_overlay.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw03_storm rain_overlay",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw04_flood.background",
+   "path": "cinematics/blackwater/bw04_flood/background.png",
+   "w": 480,
+   "h": 270,
+   "category": "cinematic",
+   "usage": "bw04_flood background",
+   "frames": 1,
+   "fps": null
+  },
+  {
+   "id": "cinematics.blackwater.bw04_flood.water_frames",
+   "path": "cinematics/blackwater/bw04_flood/water_frames.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw04_flood water_frames",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw04_flood.debris",
+   "path": "cinematics/blackwater/bw04_flood/debris.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw04_flood debris",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw04_flood.lights",
+   "path": "cinematics/blackwater/bw04_flood/lights.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw04_flood lights",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw04_flood.lightning",
+   "path": "cinematics/blackwater/bw04_flood/lightning.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw04_flood lightning",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw04_flood.rain_overlay",
+   "path": "cinematics/blackwater/bw04_flood/rain_overlay.png",
+   "w": 3840,
+   "h": 1620,
+   "category": "cinematic",
+   "usage": "bw04_flood rain_overlay",
+   "frames": 48,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw05_rescue.background",
+   "path": "cinematics/blackwater/bw05_rescue/background.png",
+   "w": 480,
+   "h": 270,
+   "category": "cinematic",
+   "usage": "bw05_rescue background",
+   "frames": 1,
+   "fps": null
+  },
+  {
+   "id": "cinematics.blackwater.bw05_rescue.water_frames",
+   "path": "cinematics/blackwater/bw05_rescue/water_frames.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw05_rescue water_frames",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw05_rescue.debris",
+   "path": "cinematics/blackwater/bw05_rescue/debris.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw05_rescue debris",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw05_rescue.lights",
+   "path": "cinematics/blackwater/bw05_rescue/lights.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw05_rescue lights",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw05_rescue.leaves",
+   "path": "cinematics/blackwater/bw05_rescue/leaves.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw05_rescue leaves",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw05_rescue.rain_overlay",
+   "path": "cinematics/blackwater/bw05_rescue/rain_overlay.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw05_rescue rain_overlay",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw06_aftermath.background",
+   "path": "cinematics/blackwater/bw06_aftermath/background.png",
+   "w": 480,
+   "h": 270,
+   "category": "cinematic",
+   "usage": "bw06_aftermath background",
+   "frames": 1,
+   "fps": null
+  },
+  {
+   "id": "cinematics.blackwater.bw06_aftermath.water_frames",
+   "path": "cinematics/blackwater/bw06_aftermath/water_frames.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw06_aftermath water_frames",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw06_aftermath.lights",
+   "path": "cinematics/blackwater/bw06_aftermath/lights.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw06_aftermath lights",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw06_aftermath.leaves",
+   "path": "cinematics/blackwater/bw06_aftermath/leaves.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw06_aftermath leaves",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw06_aftermath.rain_overlay",
+   "path": "cinematics/blackwater/bw06_aftermath/rain_overlay.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw06_aftermath rain_overlay",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw07_history.background",
+   "path": "cinematics/blackwater/bw07_history/background.png",
+   "w": 480,
+   "h": 270,
+   "category": "cinematic",
+   "usage": "bw07_history background",
+   "frames": 1,
+   "fps": null
+  },
+  {
+   "id": "cinematics.blackwater.bw07_history.overlay_frames",
+   "path": "cinematics/blackwater/bw07_history/overlay_frames.png",
+   "w": 3840,
+   "h": 3510,
+   "category": "cinematic",
+   "usage": "bw07_history overlay_frames",
+   "frames": 100,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw08_present.background",
+   "path": "cinematics/blackwater/bw08_present/background.png",
+   "w": 480,
+   "h": 270,
+   "category": "cinematic",
+   "usage": "bw08_present background",
+   "frames": 1,
+   "fps": null
+  },
+  {
+   "id": "cinematics.blackwater.bw08_present.overlay_frames",
+   "path": "cinematics/blackwater/bw08_present/overlay_frames.png",
+   "w": 3840,
+   "h": 2430,
+   "category": "cinematic",
+   "usage": "bw08_present overlay_frames",
+   "frames": 72,
+   "fps": 12
+  },
+  {
+   "id": "cinematics.blackwater.bw08_present.ambient_frames",
+   "path": "cinematics/blackwater/bw08_present/ambient_frames.png",
+   "w": 3840,
+   "h": 810,
+   "category": "cinematic",
+   "usage": "bw08_present ambient_frames",
+   "frames": 24,
+   "fps": 12
+  },
+  {
+   "id": "evidence.docs.poster",
+   "path": "evidence/docs/poster.png",
+   "w": 122,
+   "h": 162,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     14,
+     60,
+     92,
+     86
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.bound_report",
+   "path": "evidence/docs/bound_report.png",
+   "w": 122,
+   "h": 162,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     24,
+     32,
+     80,
+     92
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.form",
+   "path": "evidence/docs/form.png",
+   "w": 142,
+   "h": 172,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     28,
+     30,
+     100,
+     114
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.stamped_report",
+   "path": "evidence/docs/stamped_report.png",
+   "w": 142,
+   "h": 172,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     28,
+     30,
+     100,
+     90
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.clipping",
+   "path": "evidence/docs/clipping.png",
+   "w": 132,
+   "h": 114,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     8,
+     26,
+     114,
+     76
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.manuscript_page",
+   "path": "evidence/docs/manuscript_page.png",
+   "w": 132,
+   "h": 172,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     20,
+     14,
+     96,
+     140
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.page_leaf",
+   "path": "evidence/docs/page_leaf.png",
+   "w": 132,
+   "h": 172,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     20,
+     14,
+     96,
+     140
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.agreement",
+   "path": "evidence/docs/agreement.png",
+   "w": 132,
+   "h": 172,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     14,
+     14,
+     102,
+     118
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.notebook_page",
+   "path": "evidence/docs/notebook_page.png",
+   "w": 132,
+   "h": 162,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     22,
+     15,
+     98,
+     132
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.note",
+   "path": "evidence/docs/note.png",
+   "w": 106,
+   "h": 86,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     8,
+     14,
+     88,
+     62
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.recorder",
+   "path": "evidence/docs/recorder.png",
+   "w": 142,
+   "h": 152,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "lcd": [
+     20,
+     10,
+     58,
+     14
+    ],
+    "body": [
+     8,
+     70,
+     124,
+     72
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.letter",
+   "path": "evidence/docs/letter.png",
+   "w": 132,
+   "h": 172,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     12,
+     12,
+     106,
+     146
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.official_letter",
+   "path": "evidence/docs/official_letter.png",
+   "w": 132,
+   "h": 172,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     12,
+     12,
+     106,
+     146
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.plan",
+   "path": "evidence/docs/plan.png",
+   "w": 172,
+   "h": 126,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     10,
+     79,
+     150,
+     34
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.ledger",
+   "path": "evidence/docs/ledger.png",
+   "w": 172,
+   "h": 126,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     7,
+     16,
+     71,
+     98
+    ]
+   }
+  },
+  {
+   "id": "evidence.docs.case_file",
+   "path": "evidence/docs/case_file.png",
+   "w": 142,
+   "h": 172,
+   "category": "evidence_template",
+   "usage": "evidence close-up template; text regions in templates.json",
+   "regions": {
+    "body": [
+     16,
+     36,
+     108,
+     120
+    ]
+   }
+  }
+ ]
+}

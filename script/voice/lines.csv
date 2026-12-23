@@ -1,0 +1,137 @@
+﻿file,character,mood,line,where in the game
+detective_ded2e400.ogg,detective,neutral,"Thirty-seven years ago, Blackwater was the warmest corner of Ashford.",Backstory I · Before the flood
+detective_ac134c2a.ogg,detective,think,"Market stalls by the river, lamps on the bridge, families who knew each other by name.",Backstory I · Before the flood
+detective_7a0fbad5.ogg,detective,think,"That autumn, the municipal office kept its lamps burning late.",Backstory II · The warnings
+detective_925f5eac.ogg,detective,doubtful,"Drainage plans. Engineering reports. Papers stamped, filed and set aside as the rain began.",Backstory II · The warnings
+detective_7ff49556.ogg,detective,concerned,"On the night of the fourteenth of October, the storm did not let up.",Backstory III · The storm
+detective_a3b7c503.ogg,detective,concerned,By midnight the river had climbed past the embankment.,Backstory III · The storm
+detective_7ae17550.ogg,detective,sad,"By dawn, Blackwater was underwater.",Backstory IV · The flood
+detective_48080b2f.ogg,detective,sad,Streets became channels. Homes went dark one window at a time.,Backstory IV · The flood
+detective_5f980947.ogg,detective,surprised,"Through the worst of it, one man kept going back into the water.",Backstory V · Thomas's rescue
+detective_73ffba09.ogg,detective,determined,"Thomas — a neighbour, a father — rowed family after family to the bridge steps.",Backstory V · Thomas's rescue
+detective_bf8e8703.ogg,detective,sad,"When the water finally drew back, Blackwater counted what was left.",Backstory VI · The aftermath
+detective_aa415aac.ogg,detective,neutral,"And beside Thomas, through all of it, stood his young son, Walter.",Backstory VI · The aftermath
+detective_6d3cd07e.ogg,detective,think,The papers called it a record storm. The inquiry agreed.,Backstory VII · The official history
+detective_ce3825b8.ogg,detective,doubtful,"Five years later, a university rose where the old district had stood.",Backstory VII · The official history
+detective_9a876a98.ogg,detective,resolute,Ashford University. Thirty-seven years later.,Backstory VIII · Present day
+detective_aa935302.ogg,detective,determined,"Somewhere in this archive, the rest of that story is still waiting to be read.",Backstory VIII · Present day
+rowan_5be168bb.ogg,rowan,concerned,An archivist has vanished. Elias Voss. Ashford University.,Phone call: What happened?
+rowan_fc8c2aa4.ogg,rowan,neutral,He missed an appointment. His belongings are still in his office.,Phone call: At this hour?
+rowan_cc0fa088.ogg,rowan,concerned,We don’t know. That’s why I’m calling.,Phone call: Is anyone hurt?
+rowan_8d234e22.ogg,rowan,determined,A manuscript page is missing too. Meet me at the university.,Phone call
+rowan_da448820.ogg,rowan,concerned,Clara reported him missing after he missed their eight o’clock inventory. Walter opened his locked office.,Lobby briefing: What do we know?
+rowan_d644113f.ogg,rowan,neutral,"Alden, Clara, Walter and a visitor named Edgar, plus the night staff. All have agreed to remain available.",Lobby briefing: Who is here?
+rowan_fed132b9.ogg,rowan,concerned,Every room on the active directory. No sign of him.,Lobby briefing: Where have you searched?
+rowan_878f0b29.ogg,rowan,determined,Start with his office or speak to the staff. Bring me anything that points to another location.,Lobby briefing: What should I do?
+detective_8f20aaa3.ogg,detective,neutral,Walk to a person or object and press E. Your notebook keeps what you discover. You decide which evidence to present.,Tutorial
+detective_5658be1f.ogg,detective,concerned,His coat and bag are still here.,Archivist office: coat
+detective_dba8a374.ogg,detective,think,Stopped at an unknown time. No reliable timestamp.,Archivist office: clock
+detective_2b964463.ogg,detective,neutral,Rain blurs the courtyard.,Library: Window
+detective_71126e96.ogg,detective,neutral,"Local histories, most untouched.",Library: Bookshelf
+detective_db23e353.ogg,detective,neutral,Thomas receiving a rescue medal. Walter stands beside him as a child.,Security Room: Photograph
+detective_80ec8fe3.ogg,detective,neutral,Active corridor camera feeds. No camera covers the old annex.,Security Room: Monitor
+detective_e5016a2a.ogg,detective,neutral,Walter: 16:00–00:00.,Security Room: Shift board
+detective_7ea2aff1.ogg,detective,think,Catalogue reference required. Rowan can arrange access.,Restricted Archive: Historical storage cabinet
+rowan_061aa843.ogg,rowan,concerned,"Stay here. Elias? ... Detective, step back. I need medical assistance.",Annex discovery
+rowan_11396408.ogg,rowan,sad,He is dead. We are treating this as an unexplained death.,Annex discovery
+rowan_7bb77bb5.ogg,rowan,neutral,What have you found?,Rowan: greeting
+rowan_eb768e65.ogg,rowan,concerned,I need more information before I can act on that.,Rowan: request without proof
+rowan_848880aa.ogg,rowan,neutral,That is a location worth checking. I’ll accompany you.,Rowan: Search the annex
+rowan_8149f190.ogg,rowan,concerned,Find a location and a reason Elias might be there.,Rowan: Search the annex (not yet)
+rowan_5b499dbd.ogg,rowan,neutral,"The supervisor confirms the roster. It establishes their presence, not every movement.",Rowan: Verify the roster
+rowan_9f459b1b.ogg,rowan,neutral,I’ll speak with him.,Rowan: Walter follow-up
+rowan_74fc07d6.ogg,rowan,neutral,Walter has agreed to share his father’s letter.,Rowan: Family context
+rowan_a9dc0e03.ogg,rowan,neutral,The examination is complete. Read the findings.,Rowan: Medical report
+rowan_95eafbe8.ogg,rowan,neutral,The exhibition technician has returned my call. Here is the statement.,Rowan: Locate the technician
+rowan_8b7cfdb0.ogg,rowan,neutral,We’ll speak with him together.,Rowan: Interview Alden
+alden_3a2265d4.ogg,alden,sad,I confronted him about publication. We struggled. He fell. I never intended this.,Rowan: Interview Alden
+rowan_d0c882b2.ogg,rowan,neutral,The catalogue reference matches. I’ll authorize access.,Rowan: Historical records
+rowan_6a133f0b.ogg,rowan,think,"Check the office, records and people who saw him.",Rowan: what next (before)
+rowan_873a7b9f.ogg,rowan,think,"Establish what happened, and don’t assume the missing page explains it.",Rowan: what next (after)
+alden_4a2f74f9.ogg,alden,neutral,I have an exhibition to prepare. What can I do for you?,ALDEN: greeting
+alden_70ecb1fc.ogg,alden,sad,Inspector Rowan has informed me. This is dreadful.,ALDEN: greeting after the death
+alden_4c619253.ogg,alden,concerned,I would prefer Rowan present.,ALDEN: guarded
+alden_4b910f34.ogg,alden,neutral,A capable archivist. Sometimes rather too certain of his conclusions.,ALDEN: Relationship with Elias
+alden_5768ea54.ogg,alden,neutral,We discussed the exhibition at seven. I did not see him again.,ALDEN: Last meeting
+alden_225c4dad.ogg,alden,neutral,Local history. Nothing that required this much fuss.,ALDEN: Research
+alden_62cf720d.ogg,alden,neutral,I have no idea who removed it.,ALDEN: Missing page
+alden_6394c0a1.ogg,alden,neutral,Thirty-seven years of scholarship. It is an important occasion.,ALDEN: Tomorrow’s exhibition
+alden_82f313a1.ogg,alden,neutral,The original municipal ledger? I doubt it.,ALDEN: Bluff: We have the original ledger
+alden_25fb8b33.ogg,alden,neutral,"Speculation is not evidence, detective.",ALDEN: Pressure
+alden_9be00698.ogg,alden,neutral,I cannot account for what happened after our discussion.,ALDEN: What happened?
+alden_da75dd00.ogg,alden,neutral,Very well. We spoke again. I accompanied him to the annex.,ALDEN: shown E09
+alden_fcb42a56.ogg,alden,neutral,I approved the request. I knew what he was studying.,ALDEN: shown E12
+alden_02bacfb3.ogg,alden,neutral,My published conclusions were accepted by the university.,ALDEN: shown E02/E17
+alden_f7c8a255.ogg,alden,neutral,Research sponsorship is hardly unusual.,ALDEN: shown E18
+alden_11d1791f.ogg,alden,neutral,I dispute the interpretation. Speak to Rowan.,ALDEN: shown E21
+alden_3f60d86e.ogg,alden,neutral,I fail to see the relevance.,ALDEN: unrelated evidence
+alden_e460ab4d.ogg,alden,neutral,If there is nothing further.,ALDEN: leave
+walter_3bbb0e0c.ogg,walter,neutral,I told him not to work so late.,WALTER: greeting
+walter_f980576c.ogg,walter,sad,I thought he’d just gone somewhere. I wish I’d known.,WALTER: greeting after the death
+walter_4c619253.ogg,walter,concerned,I would prefer Rowan present.,WALTER: guarded
+walter_9c86849c.ogg,walter,neutral,Clara came looking at eight. We opened his office together.,WALTER: When was he missing?
+walter_dbf7314e.ogg,walter,neutral,I opened it for the search. That’s all I remember.,WALTER: Who entered his office?
+walter_f4136e97.ogg,walter,neutral,Clara told him he’d regret what he’d done. Around twenty to six.,WALTER: Any arguments?
+walter_65118fa7.ogg,walter,neutral,Thomas saved people in the flood. We lost our home anyway.,WALTER: Your father?
+walter_8b7e578d.ogg,walter,neutral,I found a letter after Dad died. Elias agreed to look into it.,WALTER: Why investigate Blackwater?
+walter_9db432c3.ogg,walter,neutral,You don’t know what you’re talking about.,WALTER: Accuse without proof
+detective_4f6fa866.ogg,detective,neutral,"I’m asking about the page, not judging your father.",WALTER: Reassure
+walter_7e349296.ogg,walter,neutral,No. I was on duty. I can only tell you about the office.,WALTER: Did you see Alden?
+walter_e2cc6f7b.ogg,walter,neutral,All right. I took the page. It named Dad. I needed time to understand.,WALTER: shown E10
+walter_9256d2df.ogg,walter,neutral,I’ll discuss that with Rowan.,WALTER: shown E10
+walter_69e306fa.ogg,walter,neutral,I was checking offices. That’s part of my job.,WALTER: shown E10
+walter_dc0a4a6b.ogg,walter,neutral,He was afraid of losing everything. I thought he’d tried to stop them.,WALTER: shown E11
+walter_58070b93.ogg,walter,neutral,What has that got to do with me?,WALTER: unrelated evidence
+walter_ebcaee18.ogg,walter,neutral,I’ll be here.,WALTER: leave
+clara_9f9f113f.ogg,clara,neutral,Have you found him?,CLARA: greeting
+clara_027bd334.ogg,clara,sad,I was angry with him. I never wanted this.,CLARA: greeting after the death
+clara_7cdc8012.ogg,clara,neutral,Researching Blackwater. I compared the old records.,CLARA: What were you doing together?
+clara_b7329342.ogg,clara,neutral,Before the inventory. We were both busy.,CLARA: When did you see him?
+clara_aee05956.ogg,clara,neutral,Nothing worth mentioning.,CLARA: Did you argue?
+clara_90994d19.ogg,clara,neutral,He never misses inventory. His office was locked and he didn’t answer.,CLARA: Why report him missing?
+clara_40025889.ogg,clara,neutral,B-series is municipal. The crosswalk is in the archive.,CLARA: The old catalogue
+clara_b549c304.ogg,clara,neutral,"Thank you. I wanted credit, not revenge.",CLARA: Reassure
+clara_36e0b135.ogg,clara,neutral,Being angry doesn’t make me responsible.,CLARA: Accuse without evidence
+clara_b91252c1.ogg,clara,neutral,We argued. Then I went back to the exhibition. That was the last time.,CLARA: What do you remember?
+clara_601ee166.ogg,clara,neutral,Fine. I told him he’d regret taking my work. I was furious.,CLARA: shown W2
+clara_7178a0ab.ogg,clara,neutral,His name. Only his name. He promised we would publish together.,CLARA: shown E06
+clara_ef357491.ogg,clara,neutral,I was with the display team. Ask the supervisor.,CLARA: shown E03
+clara_7a1c7c6e.ogg,clara,neutral,That message never reached me. He must have meant to send it.,CLARA: shown E09
+clara_faac0ab1.ogg,clara,neutral,I can’t help with that.,CLARA: unrelated evidence
+clara_d8febbf8.ogg,clara,neutral,Let me know if you find anything.,CLARA: leave
+edgar_89b7b9d1.ogg,edgar,neutral,"Rather unpleasant evening, isn’t it?",EDGAR: greeting
+edgar_196ceaee.ogg,edgar,neutral,Local history. I’m attending the preview.,EDGAR: What brings you here?
+edgar_ec474576.ogg,edgar,neutral,We spoke a few times.,EDGAR: Did you know Elias?
+edgar_dc064481.ogg,edgar,neutral,Yesterday’s paper. Tomorrow’s may be more interesting.,EDGAR: What are you reading?
+edgar_3332447f.ogg,edgar,neutral,People stop answering questions when they know who is asking. Some sources trusted me to keep their names private.,EDGAR: Why conceal your work?
+edgar_74eb6fdf.ogg,edgar,neutral,He mentioned checking an old annex. I don’t know where it is.,EDGAR: Where might Elias be?
+edgar_8f43d09f.ogg,edgar,neutral,I’ll tell Rowan everything relevant. I won’t expose unrelated sources.,EDGAR: Will you cooperate?
+edgar_287830d4.ogg,edgar,neutral,"I appreciate that. If I find more, I’ll contact you.",EDGAR: Respect sources
+edgar_ce5ddbb3.ogg,edgar,neutral,You can ask Rowan to verify my account.,EDGAR: Threaten
+edgar_2ce98391.ogg,edgar,neutral,"Yes, we arranged to meet tomorrow. He wanted to share his findings.",EDGAR: shown E08
+edgar_cc4767f3.ogg,edgar,neutral,I used to write for the Gazette. My editor dropped the foundation story. I refused to drop it.,EDGAR: shown E04
+edgar_483494ae.ogg,edgar,neutral,That establishes a funding connection. It doesn’t establish who ordered what.,EDGAR: shown E18
+edgar_87e3f9a5.ogg,edgar,neutral,I don’t know enough to comment.,EDGAR: unrelated evidence
+edgar_7ed07371.ogg,edgar,neutral,"Good evening, detective.",EDGAR: leave
+rowan_f9956e3f.ogg,rowan,concerned,We have more work to do.,Ending A
+rowan_6b0eedba.ogg,rowan,determined,The evidence places Alden in the fatal confrontation. Walter’s admission and the recovered page establish a separate incident.,Ending B
+detective_d25620ed.ogg,detective,resolute,Two acts. One truth they both feared.,Ending B
+rowan_7876f9fb.ogg,rowan,neutral,The question of intent is for the proper investigation. Our reconstruction is supported.,Ending B
+edgar_8cd95029.ogg,edgar,determined,The ledger confirms the diversion of maintenance funds. The safety report shows the warning was ignored.,Ending C
+walter_0c99d02c.ogg,walter,sad,He saved people. He signed that report too.,Ending C
+detective_a977e58e.ogg,detective,resolute,Both belong in the record.,Ending C
+edgar_5437dee8.ogg,edgar,think,The foundation’s history deserves a closer look.,Ending C
+clara_5e394b7b.ogg,clara,neutral,I want the record to include the work we both did.,Epilogue
+edgar_18782840.ogg,edgar,neutral,You know where to find me.,Epilogue
+walter_ede3cd95.ogg,walter,sad,I should have told you sooner.,Epilogue
+npc_warden_wolf_16e222a0.ogg,npc_warden_wolf,neutral,Inspector Rowan wants this corridor kept clear. I’ll be right here if you need me.,Background: WARDEN
+npc_clerk_beaver_d6480fa8.ogg,npc_clerk_beaver,neutral,Elias’s office is just through there. I haven’t touched a thing since the inspector arrived.,Background: CLERK
+npc_librarian_cat_d806604b.ogg,npc_librarian_cat,neutral,"Mind the tables, Detective. Some of those books are older than this university.",Background: LIBRARIAN
+npc_janitor_raccoon_9e92d8f9.ogg,npc_janitor_raccoon,neutral,"I just keep the floors clean down here. Nobody tells me anything, and I like it that way.",Background: JANITOR
+detective_73247626.ogg,detective,neutral,Rowan first. He’ll want a word before I start opening doors.,Doors: locked
+detective_421ce427.ogg,detective,think,"Locked. This one needs Rowan’s authorisation, not my curiosity.",Doors: locked
+detective_ff8f7ccb.ogg,detective,think,The library. Quiet enough to hear the rain on the glass.,Arriving: library___main_hall
+detective_bf0f06be.ogg,detective,neutral,"Security. Monitors, keys and a very long night shift.",Arriving: security_room
+detective_a14148ab.ogg,detective,determined,Elias’s office. Let’s see what he left behind.,Arriving: archivists_office
+detective_69a2bbaf.ogg,detective,think,The restricted archive. Fewer visitors. Longer memories.,Arriving: restricted_archive
+elias_44fe3329.ogg,elias,neutral,"Clara, I’m going with Alden to the old records annex. I’ll be back for inventory.",Evidence: Voice message (office recorder)

@@ -1,0 +1,12 @@
+{
+  "paletteColors": 4096,
+  "sourceCellPixels": 3,
+  "rectangles": 192499,
+  "groups": {
+    "entrance": 76940,
+    "buttons": 45300,
+    "opening": 32284,
+    "page_turn": 37975
+  },
+  "assets": 107
+}

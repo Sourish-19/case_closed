@@ -1,0 +1,13 @@
+{
+  "name": "case-closed-brandkit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline A4 notebook brand kit for CASE CLOSED",
+  "scripts": {
+    "build": "python build.py",
+    "check": "node render.cjs --check",
+    "pdf": "node render.cjs",
+    "serve": "python -m http.server 8000 --bind 127.0.0.1"
+  },
+  "devDependencies": { "puppeteer-core": "25.19.0" }
+}

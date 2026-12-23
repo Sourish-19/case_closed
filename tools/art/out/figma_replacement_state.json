@@ -1,0 +1,1055 @@
+{
+  "sessionId": "2521dde8-98e0-42a0-82a1-2258a4ad6526",
+  "fileKey": "Z7oohpp76HU135onqQxVDy",
+  "scope": "Replace four named designs with supplied artwork",
+  "step": "sources-uploaded",
+  "original": {
+    "file_key": "Z7oohpp76HU135onqQxVDy",
+    "page": {
+      "id": "1:5",
+      "name": "03 Rooms & UI",
+      "type": "PAGE"
+    },
+    "inspection": {
+      "source": "Configured Figma MCP get_metadata",
+      "scope": "Page 1:5; no other page subtrees inspected",
+      "figma_edits": false,
+      "local_files_written": false,
+      "credentials_saved": false
+    },
+    "geometry": {
+      "bounds_format": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "coordinates": "Parent-relative, in pixels",
+      "component_row_columns": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "component_metadata_type": "symbol"
+    },
+    "targets": [
+      {
+        "id": "64:3",
+        "name": "Playable — University Entrance",
+        "type": "FRAME",
+        "bounds": [
+          9000,
+          0,
+          3104,
+          1248
+        ],
+        "immediate_child_count": 2,
+        "children": [
+          {
+            "id": "64:4",
+            "name": "Viewport",
+            "type": "FRAME",
+            "bounds": [
+              64,
+              64,
+              2976,
+              1120
+            ],
+            "children": [
+              {
+                "id": "64:5",
+                "name": "Scene art",
+                "type": "INSTANCE",
+                "bounds": [
+                  0,
+                  0,
+                  2976,
+                  1120
+                ]
+              },
+              {
+                "id": "64:8157",
+                "name": "Depth — y-sorted",
+                "type": "FRAME",
+                "bounds": [
+                  0,
+                  0,
+                  2976,
+                  1120
+                ],
+                "immediate_child_count": 10
+              },
+              {
+                "id": "64:15349",
+                "name": "DEBUG overlays (toggle visibility)",
+                "type": "FRAME",
+                "bounds": [
+                  0,
+                  0,
+                  2976,
+                  1120
+                ],
+                "hidden": true,
+                "immediate_child_count": 13
+              }
+            ]
+          },
+          {
+            "id": "65:144414",
+            "name": "Stone wall border",
+            "type": "INSTANCE",
+            "bounds": [
+              0,
+              0,
+              3104,
+              1248
+            ]
+          }
+        ]
+      },
+      {
+        "id": "54:3",
+        "name": "UI kit — Buttons (default / hover / pressed / selected / disabled / locked)",
+        "type": "SECTION",
+        "bounds": [
+          0,
+          14200,
+          2864,
+          2168
+        ],
+        "immediate_child_count": 90,
+        "children_type": "COMPONENT",
+        "children": [
+          [
+            "54:4",
+            "btn_primary_default",
+            64,
+            64,
+            272,
+            100
+          ],
+          [
+            "54:25",
+            "btn_primary_hover",
+            376,
+            64,
+            272,
+            100
+          ],
+          [
+            "54:45",
+            "btn_primary_pressed",
+            688,
+            64,
+            272,
+            100
+          ],
+          [
+            "54:66",
+            "btn_primary_selected",
+            1000,
+            64,
+            272,
+            100
+          ],
+          [
+            "54:99",
+            "btn_primary_disabled",
+            1312,
+            64,
+            272,
+            100
+          ],
+          [
+            "54:119",
+            "btn_primary_locked",
+            1624,
+            64,
+            272,
+            100
+          ],
+          [
+            "54:153",
+            "btn_secondary_parchment_default",
+            64,
+            200,
+            272,
+            100
+          ],
+          [
+            "54:174",
+            "btn_secondary_parchment_hover",
+            376,
+            200,
+            272,
+            100
+          ],
+          [
+            "54:194",
+            "btn_secondary_parchment_pressed",
+            688,
+            200,
+            272,
+            100
+          ],
+          [
+            "54:215",
+            "btn_secondary_parchment_selected",
+            1000,
+            200,
+            272,
+            100
+          ],
+          [
+            "54:248",
+            "btn_secondary_parchment_disabled",
+            1312,
+            200,
+            272,
+            100
+          ],
+          [
+            "54:262",
+            "btn_secondary_parchment_locked",
+            1624,
+            200,
+            272,
+            100
+          ],
+          [
+            "54:290",
+            "btn_destructive_default",
+            64,
+            336,
+            272,
+            100
+          ],
+          [
+            "54:310",
+            "btn_destructive_hover",
+            376,
+            336,
+            272,
+            100
+          ],
+          [
+            "54:330",
+            "btn_destructive_pressed",
+            688,
+            336,
+            272,
+            100
+          ],
+          [
+            "54:347",
+            "btn_destructive_selected",
+            1000,
+            336,
+            272,
+            100
+          ],
+          [
+            "54:379",
+            "btn_destructive_disabled",
+            1312,
+            336,
+            272,
+            100
+          ],
+          [
+            "54:396",
+            "btn_destructive_locked",
+            1624,
+            336,
+            272,
+            100
+          ],
+          [
+            "54:427",
+            "btn_confirm_default",
+            64,
+            472,
+            272,
+            100
+          ],
+          [
+            "54:447",
+            "btn_confirm_hover",
+            376,
+            472,
+            272,
+            100
+          ],
+          [
+            "54:467",
+            "btn_confirm_pressed",
+            688,
+            472,
+            272,
+            100
+          ],
+          [
+            "54:484",
+            "btn_confirm_selected",
+            1000,
+            472,
+            272,
+            100
+          ],
+          [
+            "54:516",
+            "btn_confirm_disabled",
+            1312,
+            472,
+            272,
+            100
+          ],
+          [
+            "54:533",
+            "btn_confirm_locked",
+            1624,
+            472,
+            272,
+            100
+          ],
+          [
+            "54:564",
+            "btn_secondary_midnight_default",
+            64,
+            608,
+            272,
+            100
+          ],
+          [
+            "54:585",
+            "btn_secondary_midnight_hover",
+            376,
+            608,
+            272,
+            100
+          ],
+          [
+            "54:605",
+            "btn_secondary_midnight_pressed",
+            688,
+            608,
+            272,
+            100
+          ],
+          [
+            "54:626",
+            "btn_secondary_midnight_selected",
+            1000,
+            608,
+            272,
+            100
+          ],
+          [
+            "54:659",
+            "btn_secondary_midnight_disabled",
+            1312,
+            608,
+            272,
+            100
+          ],
+          [
+            "54:678",
+            "btn_secondary_midnight_locked",
+            1624,
+            608,
+            272,
+            100
+          ],
+          [
+            "54:711",
+            "btn_icon_square_default",
+            64,
+            744,
+            96,
+            100
+          ],
+          [
+            "54:732",
+            "btn_icon_square_hover",
+            200,
+            744,
+            96,
+            100
+          ],
+          [
+            "54:752",
+            "btn_icon_square_pressed",
+            336,
+            744,
+            96,
+            100
+          ],
+          [
+            "54:773",
+            "btn_icon_square_selected",
+            472,
+            744,
+            96,
+            100
+          ],
+          [
+            "54:806",
+            "btn_icon_square_disabled",
+            608,
+            744,
+            96,
+            100
+          ],
+          [
+            "54:826",
+            "btn_icon_square_locked",
+            744,
+            744,
+            96,
+            100
+          ],
+          [
+            "54:860",
+            "btn_icon_circle_default",
+            64,
+            880,
+            96,
+            100
+          ],
+          [
+            "54:915",
+            "btn_icon_circle_hover",
+            200,
+            880,
+            96,
+            100
+          ],
+          [
+            "54:947",
+            "btn_icon_circle_pressed",
+            336,
+            880,
+            96,
+            100
+          ],
+          [
+            "54:1002",
+            "btn_icon_circle_selected",
+            472,
+            880,
+            96,
+            100
+          ],
+          [
+            "54:1081",
+            "btn_icon_circle_disabled",
+            608,
+            880,
+            96,
+            100
+          ],
+          [
+            "54:1136",
+            "btn_icon_circle_locked",
+            744,
+            880,
+            96,
+            100
+          ],
+          [
+            "54:1201",
+            "btn_menu_wide_default",
+            64,
+            1016,
+            400,
+            100
+          ],
+          [
+            "54:1222",
+            "btn_menu_wide_hover",
+            504,
+            1016,
+            400,
+            100
+          ],
+          [
+            "54:1242",
+            "btn_menu_wide_pressed",
+            944,
+            1016,
+            400,
+            100
+          ],
+          [
+            "54:1263",
+            "btn_menu_wide_selected",
+            1384,
+            1016,
+            400,
+            100
+          ],
+          [
+            "54:1296",
+            "btn_menu_wide_disabled",
+            1824,
+            1016,
+            400,
+            100
+          ],
+          [
+            "54:1316",
+            "btn_menu_wide_locked",
+            2264,
+            1016,
+            400,
+            100
+          ],
+          [
+            "54:1350",
+            "btn_dialogue_choice_default",
+            64,
+            1152,
+            368,
+            76
+          ],
+          [
+            "54:1367",
+            "btn_dialogue_choice_hover",
+            472,
+            1152,
+            368,
+            76
+          ],
+          [
+            "54:1383",
+            "btn_dialogue_choice_pressed",
+            880,
+            1152,
+            368,
+            76
+          ],
+          [
+            "54:1400",
+            "btn_dialogue_choice_selected",
+            1288,
+            1152,
+            368,
+            76
+          ],
+          [
+            "54:1425",
+            "btn_dialogue_choice_disabled",
+            1696,
+            1152,
+            368,
+            76
+          ],
+          [
+            "54:1438",
+            "btn_dialogue_choice_locked",
+            2104,
+            1152,
+            368,
+            76
+          ],
+          [
+            "54:1464",
+            "btn_case_select_premium_default",
+            64,
+            1288,
+            416,
+            132
+          ],
+          [
+            "54:1502",
+            "btn_case_select_premium_hover",
+            520,
+            1288,
+            416,
+            132
+          ],
+          [
+            "54:1534",
+            "btn_case_select_premium_pressed",
+            976,
+            1288,
+            416,
+            132
+          ],
+          [
+            "54:1572",
+            "btn_case_select_premium_selected",
+            1432,
+            1288,
+            416,
+            132
+          ],
+          [
+            "54:1626",
+            "btn_case_select_premium_disabled",
+            1888,
+            1288,
+            416,
+            132
+          ],
+          [
+            "54:1658",
+            "btn_case_select_premium_locked",
+            2344,
+            1288,
+            416,
+            132
+          ],
+          [
+            "54:1703",
+            "btn_ghost_brass_default",
+            64,
+            1424,
+            272,
+            100
+          ],
+          [
+            "54:1704",
+            "btn_ghost_brass_hover",
+            376,
+            1424,
+            272,
+            100
+          ],
+          [
+            "54:1705",
+            "btn_ghost_brass_pressed",
+            688,
+            1424,
+            272,
+            100
+          ],
+          [
+            "54:1706",
+            "btn_ghost_brass_selected",
+            1000,
+            1424,
+            272,
+            100
+          ],
+          [
+            "54:1707",
+            "btn_ghost_brass_disabled",
+            1312,
+            1424,
+            272,
+            100
+          ],
+          [
+            "54:1708",
+            "btn_ghost_brass_locked",
+            1624,
+            1424,
+            272,
+            100
+          ],
+          [
+            "54:1716",
+            "btn_context_small_default",
+            64,
+            1560,
+            176,
+            76
+          ],
+          [
+            "54:1733",
+            "btn_context_small_hover",
+            280,
+            1560,
+            176,
+            76
+          ],
+          [
+            "54:1749",
+            "btn_context_small_pressed",
+            496,
+            1560,
+            176,
+            76
+          ],
+          [
+            "54:1766",
+            "btn_context_small_selected",
+            712,
+            1560,
+            176,
+            76
+          ],
+          [
+            "54:1791",
+            "btn_context_small_disabled",
+            928,
+            1560,
+            176,
+            76
+          ],
+          [
+            "54:1807",
+            "btn_context_small_locked",
+            1144,
+            1560,
+            176,
+            76
+          ],
+          [
+            "54:1836",
+            "btn_tab_default",
+            64,
+            1696,
+            208,
+            92
+          ],
+          [
+            "54:1854",
+            "btn_tab_hover",
+            312,
+            1696,
+            208,
+            92
+          ],
+          [
+            "54:1869",
+            "btn_tab_pressed",
+            560,
+            1696,
+            208,
+            92
+          ],
+          [
+            "54:1887",
+            "btn_tab_selected",
+            808,
+            1696,
+            208,
+            92
+          ],
+          [
+            "54:1915",
+            "btn_tab_disabled",
+            1056,
+            1696,
+            208,
+            92
+          ],
+          [
+            "54:1929",
+            "btn_tab_locked",
+            1304,
+            1696,
+            208,
+            92
+          ],
+          [
+            "54:1957",
+            "btn_ribbon_default",
+            64,
+            1832,
+            288,
+            92
+          ],
+          [
+            "54:2004",
+            "btn_ribbon_hover",
+            392,
+            1832,
+            288,
+            92
+          ],
+          [
+            "54:2059",
+            "btn_ribbon_pressed",
+            720,
+            1832,
+            288,
+            92
+          ],
+          [
+            "54:2106",
+            "btn_ribbon_selected",
+            1048,
+            1832,
+            288,
+            92
+          ],
+          [
+            "54:2181",
+            "btn_ribbon_disabled",
+            1376,
+            1832,
+            288,
+            92
+          ],
+          [
+            "54:2229",
+            "btn_ribbon_locked",
+            1704,
+            1832,
+            288,
+            92
+          ],
+          [
+            "54:2289",
+            "btn_locked_padlock_default",
+            64,
+            1968,
+            272,
+            100
+          ],
+          [
+            "54:2324",
+            "btn_locked_padlock_hover",
+            376,
+            1968,
+            272,
+            100
+          ],
+          [
+            "54:2358",
+            "btn_locked_padlock_pressed",
+            688,
+            1968,
+            272,
+            100
+          ],
+          [
+            "54:2393",
+            "btn_locked_padlock_selected",
+            1000,
+            1968,
+            272,
+            100
+          ],
+          [
+            "54:2440",
+            "btn_locked_padlock_disabled",
+            1312,
+            1968,
+            272,
+            100
+          ],
+          [
+            "54:2474",
+            "btn_locked_padlock_locked",
+            1624,
+            1968,
+            272,
+            100
+          ]
+        ]
+      },
+      {
+        "id": "63:11588",
+        "name": "UI kit — Notebook opening animation (8 frames, fixed pivot)",
+        "type": "SECTION",
+        "bounds": [
+          0,
+          17928,
+          2592,
+          1024
+        ],
+        "immediate_child_count": 8,
+        "children_type": "COMPONENT",
+        "children": [
+          [
+            "63:11589",
+            "nb_open_anim_00",
+            64,
+            64,
+            568,
+            400
+          ],
+          [
+            "63:12986",
+            "nb_open_anim_01",
+            680,
+            64,
+            568,
+            400
+          ],
+          [
+            "63:14371",
+            "nb_open_anim_02",
+            1296,
+            64,
+            568,
+            400
+          ],
+          [
+            "63:15954",
+            "nb_open_anim_03",
+            1912,
+            64,
+            568,
+            400
+          ],
+          [
+            "63:17376",
+            "nb_open_anim_04",
+            64,
+            512,
+            568,
+            400
+          ],
+          [
+            "63:17912",
+            "nb_open_anim_05",
+            680,
+            512,
+            568,
+            400
+          ],
+          [
+            "63:18714",
+            "nb_open_anim_06",
+            1296,
+            512,
+            568,
+            400
+          ],
+          [
+            "63:19559",
+            "nb_open_anim_07",
+            1912,
+            512,
+            568,
+            400
+          ]
+        ],
+        "pivot_verification": "Fixed pivot appears in the section name; pivot properties are not exposed by metadata."
+      },
+      {
+        "id": "63:20703",
+        "name": "UI kit — Page-turn animation (8 frames)",
+        "type": "SECTION",
+        "bounds": [
+          2764,
+          17928,
+          2592,
+          1024
+        ],
+        "immediate_child_count": 8,
+        "children_type": "COMPONENT",
+        "children": [
+          [
+            "63:20704",
+            "nb_page_turn_00",
+            64,
+            64,
+            568,
+            400
+          ],
+          [
+            "63:21401",
+            "nb_page_turn_01",
+            680,
+            64,
+            568,
+            400
+          ],
+          [
+            "63:22363",
+            "nb_page_turn_02",
+            1296,
+            64,
+            568,
+            400
+          ],
+          [
+            "63:23438",
+            "nb_page_turn_03",
+            1912,
+            64,
+            568,
+            400
+          ],
+          [
+            "63:24584",
+            "nb_page_turn_04",
+            64,
+            512,
+            568,
+            400
+          ],
+          [
+            "63:25728",
+            "nb_page_turn_05",
+            680,
+            512,
+            568,
+            400
+          ],
+          [
+            "63:26800",
+            "nb_page_turn_06",
+            1296,
+            512,
+            568,
+            400
+          ],
+          [
+            "63:27756",
+            "nb_page_turn_07",
+            1912,
+            512,
+            568,
+            400
+          ]
+        ]
+      }
+    ],
+    "tools": {
+      "use_figma": {
+        "available": true,
+        "capability": "Read and edit canvas nodes through JavaScript and the Figma Plugin API.",
+        "execution_limitation": "Read-only invocation was cancelled: interactive approval is unavailable in exec mode."
+      },
+      "upload_assets": {
+        "available": true,
+        "local_png_import": true,
+        "method": "Obtain upload URLs, then POST PNG bytes with Content-Type image/png. Can replace existing node fills or create image-filled frames on a specified page.",
+        "maximum_asset_size": "10 MB",
+        "maximum_assets_per_call": 60,
+        "invoked": false,
+        "execution_verified": false
+      }
+    }
+  },
+  "assets": [
+    {
+      "name": "ref_entrance.png",
+      "nodeId": "93:215483",
+      "hash": "e93b48acebaa7a31e12525be605354c17a4de5cb",
+      "w": 2016,
+      "h": 864
+    },
+    {
+      "name": "ref_buttons.png",
+      "nodeId": "93:215484",
+      "hash": "ca267de8a41987407fd99c82ef8cb18229098f81",
+      "w": 1536,
+      "h": 2048
+    },
+    {
+      "name": "ref_nb_open_anim.png",
+      "nodeId": "93:215485",
+      "hash": "679e2ed61ea934ef980867a7e9f96fccdba7c2aa",
+      "w": 2048,
+      "h": 1024
+    },
+    {
+      "name": "ref_nb_page_turn.png",
+      "nodeId": "93:215486",
+      "hash": "921e1c0505dd874689095750c2e036d6921822dd",
+      "w": 2048,
+      "h": 1024
+    }
+  ]
+}

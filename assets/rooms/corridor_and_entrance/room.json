@@ -1,0 +1,227 @@
+{
+ "id": "corridor_and_entrance",
+ "background": "background.png",
+ "size": [
+  688,
+  320
+ ],
+ "walkable": [
+  [
+   110,
+   290
+  ],
+  [
+   330,
+   290
+  ],
+  [
+   330,
+   262
+  ],
+  [
+   420,
+   180
+  ],
+  [
+   560,
+   180
+  ],
+  [
+   640,
+   240
+  ],
+  [
+   688,
+   290
+  ],
+  [
+   688,
+   320
+  ],
+  [
+   110,
+   320
+  ]
+ ],
+ "collision": [
+  [
+   0,
+   210,
+   90,
+   110
+  ],
+  [
+   122,
+   210,
+   130,
+   92
+  ],
+  [
+   265,
+   228,
+   50,
+   42
+  ],
+  [
+   322,
+   180,
+   50,
+   65
+  ],
+  [
+   545,
+   195,
+   35,
+   42
+  ],
+  [
+   600,
+   232,
+   40,
+   42
+  ],
+  [
+   630,
+   280,
+   58,
+   40
+  ]
+ ],
+ "occluders": [],
+ "spawns": {
+  "Library": [
+   450,
+   306,
+   "up"
+  ],
+  "Security Room": [
+   120,
+   280,
+   "right"
+  ],
+  "Archivist's Office": [
+   650,
+   306,
+   "left"
+  ],
+  "Restricted Archive": [
+   520,
+   196,
+   "down"
+  ]
+ },
+ "doors": [
+  {
+   "to": "Restricted Archive",
+   "rect": [
+    495,
+    170,
+    50,
+    20
+   ]
+  },
+  {
+   "to": "Library",
+   "rect": [
+    380,
+    312,
+    140,
+    8
+   ]
+  },
+  {
+   "to": "Security Room",
+   "rect": [
+    90,
+    230,
+    40,
+    70
+   ]
+  },
+  {
+   "to": "Archivist's Office",
+   "rect": [
+    640,
+    290,
+    48,
+    30
+   ]
+  }
+ ],
+ "interactions": [
+  {
+   "label": "Read the noticeboard",
+   "rect": [
+    160,
+    115,
+    88,
+    82
+   ]
+  },
+  {
+   "label": "Ashford Heritage banner",
+   "rect": [
+    125,
+    70,
+    55,
+    135
+   ]
+  }
+ ],
+ "depthScale": [
+  180,
+  0.55,
+  320,
+  1.0
+ ],
+ "notes": "walkable = floor polygon; collision rects [x,y,w,h] are not baked into art; occluder = slice of background drawn above actors whose feet y < depth",
+ "todo": null,
+ "furniture": [
+  [
+   0,
+   210,
+   90,
+   105
+  ],
+  [
+   122,
+   210,
+   130,
+   80
+  ],
+  [
+   265,
+   0,
+   50,
+   258
+  ],
+  [
+   322,
+   145,
+   50,
+   88
+  ],
+  [
+   545,
+   0,
+   35,
+   225
+  ],
+  [
+   600,
+   0,
+   40,
+   262
+  ],
+  [
+   630,
+   150,
+   58,
+   160
+  ]
+ ],
+ "spriteClear": {
+  "hw": 18,
+  "hh": 80
+ }
+}

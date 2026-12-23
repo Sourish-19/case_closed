@@ -1,0 +1,64 @@
+{
+  "pages": 74,
+  "assets": 850,
+  "overflows": [
+    {
+      "page": "folio-027",
+      "element": "field-note",
+      "overflowBottom": -30210,
+      "overflowRight": -724
+    },
+    {
+      "page": "folio-028",
+      "element": "field-note",
+      "overflowBottom": -31332,
+      "overflowRight": -724
+    },
+    {
+      "page": "folio-029",
+      "element": "field-note",
+      "overflowBottom": -32455,
+      "overflowRight": -724
+    },
+    {
+      "page": "folio-030",
+      "element": "field-note",
+      "overflowBottom": -33577,
+      "overflowRight": -724
+    },
+    {
+      "page": "folio-031",
+      "element": "field-note",
+      "overflowBottom": -34700,
+      "overflowRight": -724
+    },
+    {
+      "page": "folio-032",
+      "element": "field-note",
+      "overflowBottom": -35822,
+      "overflowRight": -724
+    },
+    {
+      "page": "folio-033",
+      "element": "field-note",
+      "overflowBottom": -36945,
+      "overflowRight": -724
+    },
+    {
+      "page": "folio-034",
+      "element": "field-note",
+      "overflowBottom": -38068,
+      "overflowRight": -724
+    },
+    {
+      "page": "folio-035",
+      "element": "field-note",
+      "overflowBottom": -39190,
+      "overflowRight": -724
+    }
+  ],
+  "broken": [],
+  "unreferenced": [],
+  "a4": true,
+  "scriptErrors": []
+}
