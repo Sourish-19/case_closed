@@ -16,7 +16,16 @@ import { S, STORY, KEY_OF, apply, cond, judge, load as loadStory, presentable, r
 }
 
 // Rooms switch in-page through their doors (Production Script 04 scene graph); ?room=<id> still opens a room directly for testing
-const URL_ROOM = new URLSearchParams(location.search).get('room');
+// address-bar options (?room=, ?touch, ?loading) and console handles are for the development server only; the published game ignores them
+const DEV = import.meta.env.DEV;
+const Q = DEV ? new URLSearchParams(location.search) : new URLSearchParams();
+if (!DEV && (location.search || location.hash)) history.replaceState(null, '', location.pathname);   // keep the address clean
+const URL_ROOM = Q.get('room');
+// asset protection: no right-click menu, no dragging images out, no text selection, no long-press "save image", no save / view-source / print shortcuts.
+// Text boxes (the bug report) keep normal editing. This stops casual copying only: anything a browser downloads can still be found by someone determined.
+const editable = (t: EventTarget | null) => !!(t as Element | null)?.closest?.('textarea, input, [contenteditable="true"]');
+for (const ev of ['contextmenu', 'dragstart', 'selectstart']) addEventListener(ev, e => { if (!editable(e.target)) e.preventDefault(); });
+addEventListener('keydown', e => { const k = e.key.toLowerCase(); if ((e.ctrlKey || e.metaKey) && !e.altKey && (k === 's' || k === 'u' || k === 'p') && !editable(e.target)) e.preventDefault(); }, true);
 let ROOM = URL_ROOM || 'corridor_and_entrance';
 let ARRIVE: string | null = null;                             // name of the room we came from (picks the spawn point)
 let W = 744, H = 272;
@@ -60,8 +69,7 @@ const STEP_VOL: Record<Floor, number> = { wood: 0.2, stone: 0.3, carpet: 0.22 };
 const RAIN: Record<string, number> = { archivists_office: 0.5, corridor_and_entrance: 0.3, library___main_hall: 0.32, security_room: 0.14, restricted_archive: 0.12, old_records_annex: 0.36 };
 const storyMusic = () => Audio.music(S.phase === 'death' ? 'tension' : 'investigation');
 const state = { busy: false, tutorial: false, fox: null as [number, number] | null };
-(window as any).state = S; (window as any).story = { S, cond };   // debug handles
-(window as any).inspect = (id: string) => inspect(id);
+if (DEV) { (window as any).state = S; (window as any).story = { S, cond }; (window as any).inspect = (id: string) => inspect(id); }   // debug handles (dev server only)
 
 const roomInfo = (id = ROOM) => STORY.rooms[id] ?? { name: id, npcs: [], hotspots: [] };
 const roomByName = (name: string) => Object.keys(STORY.rooms).find(k => k !== '_source' && STORY.rooms[k].name.replace('’', "'") === name.replace(/\s*\(.*\)$/, '').replace('’', "'"));
@@ -405,7 +413,7 @@ function openNotebook() {
 addEventListener('resize', () => { if (!$('notebook').classList.contains('hidden')) layNotebook(nbAt); });   // keep the page position right after a resize
 // ---- touch controls: the d-pad holds a direction (slide between buttons to turn), E interacts / advances dialogue
 const touchDir = { up: false, down: false, left: false, right: false };
-const TOUCH = new URLSearchParams(location.search).has('touch') || matchMedia('(pointer: coarse)').matches;
+const TOUCH = Q.has('touch') || matchMedia('(pointer: coarse)').matches;
 {
   const pad = document.querySelector('#touch .tpad') as HTMLElement, act = document.querySelector('#touch .tact') as HTMLElement;
   const setDir = (d: string | null) => { for (const k of Object.keys(touchDir) as (keyof typeof touchDir)[]) touchDir[k] = k === d; pad.querySelectorAll('button').forEach(b => b.classList.toggle('on', (b as HTMLElement).dataset.dir === d)); };
@@ -857,7 +865,7 @@ function fit() {
 }
 addEventListener('resize', fit); fit();
 
-(window as any).game = new Phaser.Game({
+const game = new Phaser.Game({
   type: Phaser.AUTO, parent: 'game', width: VW, height: VH, pixelArt: true, roundPixels: true,
   backgroundColor: '#100c12', scale: { mode: Phaser.Scale.NONE }, scene: Room,
 });
@@ -905,17 +913,17 @@ const bootTick = () => { Loading.set(bootArt * 0.6 + bootRoom * 0.4); if (bootAr
 Loading.show('LOADING THE CASE', 'case');
 // browsers that cannot run the game at all: the broken projector, before anything else
 if (!document.createElement('canvas').getContext || !((window as any).AudioContext || (window as any).webkitAudioContext)) Menus.stateScreen('broken');
-setTimeout(() => { if ((bootArt < 1 || bootRoom < 1) && !new URLSearchParams(location.search).has('loading')) Menus.stateScreen('closed'); }, 45000);   // never finished loading
+setTimeout(() => { if ((bootArt < 1 || bootRoom < 1) && !Q.has('loading')) Menus.stateScreen('closed'); }, 45000);   // never finished loading
 addEventListener('error', () => { if (bootRoom < 1 && !Menus.stateShown) Menus.stateScreen('closed'); });               // crashed while loading
 document.documentElement.classList.add('boot');
-if (new URLSearchParams(location.search).has('loading')) {
-  const sc = new URLSearchParams(location.search).get('loading'); Loading.show(sc === 'blackwater' ? 'LOADING THE BACKSTORY' : 'LOADING THE CASE', sc === 'blackwater' ? 'blackwater' : 'case');          // /?loading : preview the loading bar, filling in a loop
+if (Q.has('loading')) {
+  const sc = Q.get('loading'); Loading.show(sc === 'blackwater' ? 'LOADING THE BACKSTORY' : 'LOADING THE CASE', sc === 'blackwater' ? 'blackwater' : 'case');          // /?loading : preview the loading bar, filling in a loop
   let p = 0; Loading.hold(); setInterval(() => { p = p >= 1 ? 0 : p + 0.05; Loading.set(p); }, 180);
 }
 Loading.images(['/ui/title_anim/base.png', '/ui/title_anim/fx_sheet.png', '/ui/ui_frame_stone_room.png', '/ui/ui_dialogue_panel.png', '/ui/ui_btn2_ornate_default.png', '/ui/ui_btn2_brown_default.png',
   '/ui/ui_btn2_brown_hover.png', '/ui/ui_btn2_parchment_default.png', '/ui/ui_btn2_red_default.png', '/ui/ui_backdrop_brick.png', '/ui/ui_backdrop_brick_cover.png', '/ui/ui_nb_turn_sheet.png', '/ui/ui_nb_open_sheet.png', '/ui/ui_logo_case_closed.png'],
   p => { bootArt = p; bootTick(); if (p >= 1 && Loading.failed) Menus.stateScreen('broken'); });
-(window as any).dev = { travel, talk, openTheory, finish, endCard, allLines, takeCount, unlisted, get scene() { return scene; } };   // test handle
+if (DEV) Object.assign(window as any, { game, dev: { travel, talk, openTheory, finish, endCard, allLines, takeCount, unlisted, get scene() { return scene; } } });   // test handles (dev server only)
 state.busy = true;                                   // menus first
 setInterval(Menus.autosave, 3000);
 

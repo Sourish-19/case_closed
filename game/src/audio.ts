@@ -123,7 +123,7 @@ document.addEventListener('focusin', e => { if ((e.target as HTMLElement).matche
 
 // debug readout for tests: what is playing right now
 export const debug = () => ({ speaking: !!voiceEl, ctx: ctx?.state ?? 'locked', music: current?.name ?? null, playing: !!current && !current.el.paused, ambience: amb?.name ?? null, ambVol: amb ? Math.round(amb.gain.gain.value * 100) / 100 : 0, decoded: [...buffers.keys()].length, loaded: [...buffers.keys()].map(k => k.split('/').pop()) });
-(window as any).audio = { debug };
+if (import.meta.env.DEV) (window as any).audio = { debug };   // dev server only
 
 
 // ---------------------------------------------------------------- voices

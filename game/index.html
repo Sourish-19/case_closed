@@ -20,6 +20,9 @@
   :root.cur-release{--hand:image-set(url(/ui/cursor/hand_release.png) 1x,url(/ui/cursor/hand_release@2x.png) 2x) 13 7,pointer}
 }
 html{cursor:var(--arrow)}
+html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* asset protection: no selecting, no long-press save */
+img,canvas{-webkit-user-drag:none}
+textarea,input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 body *{cursor:inherit}
 textarea,input[type=text]{cursor:text}
 a[href]{cursor:var(--hand)}

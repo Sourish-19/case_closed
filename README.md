@@ -158,7 +158,7 @@ npm run dev          # http://localhost:5173
 | `npm run build` | Type-checks and builds the publishable game into `game/dist` (about 35 MB). |
 | `npm run preview` | Serves the built game locally to test the production version. |
 
-**Handy URLs while developing**
+**Handy URLs while developing** (these only work on the dev server; the published game ignores them and cleans the address)
 - `/?states`: a gallery of every full-screen state (loading, offline, not found and so on).
 - `/?touch`: forces the touch controls on a desktop.
 - `/?state=rotate` or `/?state=small`: previews the device notices.

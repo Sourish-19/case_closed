@@ -54,7 +54,8 @@ const ICONS: Record<string, string> = {        // "Evidence & investigation item
 // full-size evidence illustrations (assets/evidence/art) for the inspect view; only ones whose text agrees with the script
 // evidence with the user's illustration (assets/evidence/art); ten of them brought in line with the script by art/fix_evidence.py
 const ART = new Set(['appointment_note', 'exhibition_poster', 'voice_message', 'published_report', 'preview_roster', 'publication_agreement', 'old_plan',
-  'catalogue_crosswalk', 'newspaper_clipping', 'scene_observation', 'medical_report', 'technician_statement', 'alden_admission', 'walter_handover']);
+  'catalogue_crosswalk', 'newspaper_clipping', 'scene_observation', 'medical_report', 'technician_statement', 'alden_admission', 'walter_handover',
+  'records_request', 'research_notebook', 'thomas_letter', 'page_thirteen', 'safety_report', 'ledger', 'foundation_letter', 'incomplete_manuscript', 'access_register']);   // the user's art for the last documents (originals in reference/evidence-art)
 export function evidence(key: string): Evidence {
   const [head, rest = ''] = file(`evidence/${key}`).split(/^---$/m);
   const tpl = field(head, 'template') || 'form';

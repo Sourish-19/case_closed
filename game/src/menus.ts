@@ -669,12 +669,12 @@ export function init(h: Hooks) {
   document.documentElement.classList.toggle('rm', H.settings.reducedMotion);
   document.documentElement.classList.toggle('lt', H.settings.largeText);
   skeleton();
-  const q = new URLSearchParams(location.search), st = q.get('state') as StateKind | null;
+  const q = import.meta.env.DEV ? new URLSearchParams(location.search) : new URLSearchParams(), st = q.get('state') as StateKind | null;   // screen previews: dev server only
   if ((st as string) === 'rotate' || (st as string) === 'small') { deviceForced = st as unknown as 'rotate' | 'small'; deviceCheck(); }   // /?state=rotate | small : preview the device notice
   else deviceCheck();
   if (st && st in STATES) return stateScreen(st, () => { location.href = '/?states'; });   // /?state=notfound | closed | offline : preview one screen
   if (!['/', '/index.html'].includes(location.pathname)) return stateScreen('notfound');   // any other path: the wrong door
-  if (new URLSearchParams(location.search).has('states')) return void auth.current().then(u => { user = u ?? { id: 'guest', name: 'Guest', provider: 'guest' }; gallery(); });
+  if (q.has('states')) return void auth.current().then(u => { user = u ?? { id: 'guest', name: 'Guest', provider: 'guest' }; gallery(); });
   auth.current().then(u => {
     user = u;
     if (!u) return signIn();
