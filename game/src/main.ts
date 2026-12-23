@@ -159,7 +159,8 @@ const endTalk = () => { Audio.stopVoice(); $('dlg').classList.add('hidden'); $('
 const asked = new Set<string>();
 function talk(who: string) {
   if (STORY.extras?.[who]) return say([[who, 'neutral', STORY.extras[who].line]]);   // background people: a single line
-  menuPage[who] = 0; if (who !== 'rowan') S.flags.add('met_' + who);   // the Suspects page shows who has been spoken to                                   // a new conversation starts on the first page
+  menuPage[who] = 0;
+  if (who !== 'rowan' && !S.flags.has('met_' + who)) { S.flags.add('met_' + who); toast('SUSPECT ADDED: ' + speaker(who).name.toUpperCase(), `/portraits/avatar_${who}.png`); }   // first meeting: the suspect joins the notebook's Suspects page;   // the Suspects page shows who has been spoken to                                   // a new conversation starts on the first page
   if (who === 'rowan') return rowan();
   const c = STORY.characters[who];
   const guarded = c.guardFlag && S.flags.has(c.guardFlag);
@@ -363,14 +364,15 @@ function fillNotebook(section: 'ev' | 'st' | 'su', turnIn = false) {
       (li as HTMLElement).onclick = open;
       (li as HTMLElement).onkeydown = e => { if (e.key === 'Enter') open(); };
     });
-  } else if (section === 'su') {                    // suspects: only what the player has seen (portrait, where they are, met or not, statements taken)
+  } else if (section === 'su') {                    // suspects: each appears only once the detective has spoken to them, in the order they were met
     const SUSPECTS = ['alden', 'walter', 'clara', 'edgar'];
+    const met = [...S.flags].filter(f => f.startsWith('met_')).map(f => f.slice(4)).filter(w => SUSPECTS.includes(w));   // flags keep the order they were added (and are saved in that order)
     const where = (who: string) => Object.values(STORY.rooms as Record<string, any>).find(r => (r.npcs ?? []).some((n: any) => n.who === who))?.name ?? '';
-    flow.innerHTML = '<h3>SUSPECTS</h3><ul>' + SUSPECTS.map(who => {
-      const sp = speaker(who), n = [...S.statements.values()].filter(st => st.who === who).length, met = S.flags.has('met_' + who);
-      return `<li class="su"><img src="/portraits/portrait_${sp.portrait}_neutral.png" alt=""><span><b>${sp.name}</b><span class="t">${where(who)} · ${n} ${n === 1 ? 'statement' : 'statements'}</span>`
-        + `<span class="t">${met ? 'Spoken to' : 'Not spoken to yet'}</span></span></li>`;
-    }).join('') + '</ul>';
+    flow.innerHTML = '<h3>SUSPECTS</h3><ul>' + (met.map(who => {
+      const sp = speaker(who), n = [...S.statements.values()].filter(st => st.who === who).length;
+      return `<li class="su"><img src="/portraits/portrait_${sp.portrait}_neutral.png" alt=""><span><b>${sp.name}</b><span class="t">${where(who)}</span>`
+        + `<span class="t">${n} ${n === 1 ? 'statement' : 'statements'} recorded</span></span></li>`;
+    }).join('') || '<li class="empty"><img src="/ui/ui_icon_magnifier.png" style="width:3.7cqw" alt=""><span>No one questioned yet.</span></li>') + '</ul>';
   } else {                                          // statements grouped by who said them
     const by = new Map<string, [string, string][]>();
     for (const [id, st] of S.statements) by.set(st.who, [...(by.get(st.who) ?? []), [id, st.text]]);
