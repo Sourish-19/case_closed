@@ -26,7 +26,7 @@ const CHAR = 2;                                               // character scale
 const CAST = ['detective', 'rowan', 'alden', 'walter', 'clara', 'edgar'];
 // background people (the NPC kit): they stand beside exits that have no door drawn, so the way through reads; no dialogue, just solid
 const EXTRAS: Record<string, { who: string; pos: [number, number]; face: string }[]> = {
-  corridor_and_entrance: [{ who: 'npc_warden_wolf', pos: [180, 282], face: 'left' }, { who: 'npc_clerk_beaver', pos: [612, 300], face: 'right' }],
+  corridor_and_entrance: [{ who: 'npc_warden_wolf', pos: [182, 302], face: 'left' }, { who: 'npc_clerk_beaver', pos: [612, 300], face: 'right' }],
   library___main_hall: [{ who: 'npc_librarian_cat', pos: [324, 278], face: 'right' }],   // in front of the table, clear of it
   restricted_archive: [{ who: 'npc_janitor_raccoon', pos: [276, 258], face: 'right' }],
 };
