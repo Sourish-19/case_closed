@@ -474,12 +474,10 @@ html.rm #menu .kbtn:hover,html.rm #menu .kicon:hover{transform:none}
 #menu .mtitlemenu:has(.kbtn:focus-visible) .kbtn.primary:not(:focus-visible):hover{--cap:9px;--bh:25px;--bl:url(/ui/btn/brown_hover_l.png);--bm:url(/ui/btn/brown_hover_m.png);--br:url(/ui/btn/brown_hover_r.png)}
 #menu .mtitlemenu:has(.kbtn:focus-visible) .kbtn.primary:not(:focus-visible):active{--cap:9px;--bh:24px;--bl:url(/ui/btn/brown_pressed_l.png);--bm:url(/ui/btn/brown_pressed_m.png);--br:url(/ui/btn/brown_pressed_r.png)}
 /* end screen (section 18): the key art; the ending stamped in ink under the logo; the case file (kit parchment panel) on the right, over the castle */
-#menu .mcover .mview.mendv{top:68%;align-items:center}
-#menu .mstamp{--ink:#e0483a;position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:round(calc(var(--c)*2px),1px);padding:round(calc(var(--c)*4px),1px) round(calc(var(--c)*7px),1px) round(calc(var(--c)*5px),1px);border:round(calc(var(--c)*2px),1px) solid var(--ink);box-shadow:inset 0 0 0 round(calc(var(--c)*2px),1px) #0000,inset 0 0 0 round(calc(var(--c)*3px),1px) var(--ink);color:var(--ink);background:#14101aa8;white-space:nowrap;transform:rotate(-5deg);filter:drop-shadow(0 round(calc(var(--c)*1px),1px) 0 #000);animation:mstampin .34s steps(6) .3s both}
-#menu .mstamp small{font:round(calc(var(--c)*4.5px),1px)/1 Silkscreen,monospace;letter-spacing:.3em;opacity:.85}
-#menu .mstamp span{font:calc(var(--c)*var(--fs))/1 Silkscreen,monospace;letter-spacing:.04em}
-#menu .mstamp.eA{--ink:#c9a27a}
-@keyframes mstampin{0%{transform:rotate(-5deg) scale(2.3);opacity:0}65%{transform:rotate(-5deg) scale(.93);opacity:1}100%{transform:rotate(-5deg) scale(1);opacity:1}}
+#menu .mcover .mview.mendv{top:66.5%;align-items:center}
+#menu .mstamp{display:block;width:round(calc(var(--c)*64px),1px);height:auto;transform:rotate(-8deg);filter:drop-shadow(0 round(calc(var(--c)*2px),1px) 0 #0008) drop-shadow(0 0 round(calc(var(--c)*6px),1px) #0009);animation:mstampin .34s steps(6) .3s both}
+#menu .mstamp.eA{filter:none}   /* the CASE UNRESOLVED seal shows exactly as drawn */
+@keyframes mstampin{0%{transform:rotate(-8deg) scale(2.3);opacity:0}65%{transform:rotate(-8deg) scale(.93);opacity:1}100%{transform:rotate(-8deg) scale(1);opacity:1}}
 html.rm #menu .mstamp{animation:none}
 #menu .mcover .mfile{--s3:max(1, round(down, var(--c), 1));position:absolute;right:round(calc(var(--c)*8px),1px);top:round(calc(var(--c)*14px),1px);width:round(calc(var(--c)*116px),1px);box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;gap:round(calc(var(--c)*2.5px),1px);border:calc(var(--s3)*10px) solid;border-image:url(/ui/ui_dialogue_panel.png) 10 / calc(var(--s3)*10px) stretch;background:#f0caa3 padding-box;padding:round(calc(var(--c)*2px),1px) round(calc(var(--c)*3px),1px);image-rendering:pixelated;color:#2b1f22;animation:mfilein .3s steps(4) .55s both}
 @keyframes mfilein{from{opacity:0;translate:round(calc(var(--c)*8px),1px) 0}to{opacity:1;translate:0 0}}
@@ -496,6 +494,7 @@ html.rm #menu .mcover .mfile{animation:none}
 #menu .mcover .mview.mcenter .msolution .mlead{max-width:round(calc(var(--k)*190px),1px)}
 #menu .kbtn .msoon{position:absolute;right:round(calc(var(--k)*-9px),1px);top:50%;width:round(calc(var(--k)*28px),1px);height:auto;transform:translateY(-50%) rotate(-10deg);filter:drop-shadow(0 round(calc(var(--k)*1px),1px) 0 #0006);pointer-events:none}   /* COMING SOON wax seal on locked cases */
 #menu .mcaselist .kbtn{position:relative}
+#menu .kbtn .msoon.msolved{width:round(calc(var(--k)*30px),1px);transform:translateY(-50%) rotate(8deg)}
 /* settings is the tallest panel: tighter rows and a slimmer BACK so it stays inside the room view */
 #menu .msettings{gap:round(calc(var(--k)*3px),1px)}
 #menu .msettings .msgrid{gap:round(calc(var(--k)*2.5px),1px) round(calc(var(--k)*18px),1px)}

@@ -79,7 +79,7 @@ Plus the night staff (the warden, the clerk, the librarian and the janitor), eac
 - **Real questioning.** Ask about topics, present evidence, bluff or apply pressure. Push someone too hard and they'll only talk with Rowan in the room.
 - **A notebook that keeps up.** Evidence, notes, suspects, timeline and locations, with page-turn animations and a page listing every suspect you've met.
 - **A final theory, not a multiple-choice guess.** Answer six questions, then cite the evidence that proves each claim. Only what you actually found counts.
-- **Three endings and an epilogue.** How you treated people during the case changes who speaks at the end.
+- **Three endings and an epilogue.** Each ending has its own wax seal, stamped onto the end screen beside your case file. How you treated people during the case changes who speaks at the end.
 - **Fully voiced.** All 136 lines are spoken, with the music dipping under every line.
 - **An animated prologue.** Eight narrated scenes of Blackwater before, during and after the flood.
 - **Made for everyone.**
@@ -87,6 +87,17 @@ Plus the night staff (the warden, the clerk, the librarian and the janitor), eac
   - Separate music and sound volume.
   - Fullscreen, plus touch controls on phones and tablets.
 - **Picks up where you left off.** Autosave, sign in with Google or play as a guest, and send bug reports or feedback from inside the game.
+
+<br>
+
+<p align="center">
+  <img src="assets/ui/stamp/seal_ending_a.png" width="150" alt="Ending A seal: Case unresolved">
+  &nbsp;&nbsp;
+  <img src="assets/ui/stamp/seal_ending_b.png" width="150" alt="Ending B seal: Case closed">
+  &nbsp;&nbsp;
+  <img src="assets/ui/stamp/seal_ending_c.png" width="150" alt="Ending C seal: The buried truth">
+</p>
+<p align="center"><sub>Three endings, three seals: <b>Case unresolved</b> · <b>Case closed</b> · <b>The buried truth</b>. The one you earn is stamped onto the end screen.</sub></p>
 
 <br>
 
@@ -106,7 +117,7 @@ Plus the night staff (the warden, the clerk, the librarian and the janitor), eac
 <p align="center"><sub>Inspecting evidence in Elias's office · the detective's notebook</sub></p>
 
 <p align="center"><img src="docs/readme/case-select.png" width="49%" alt="Case select"> <img src="docs/readme/ending.png" width="49%" alt="End screen"></p>
-<p align="center"><sub>Choosing a case · the end screen and case file</sub></p>
+<p align="center"><sub>Choosing a case (a solved case wears the CASE CLOSED seal) · the end screen, with your seal and case file</sub></p>
 
 <br>
 
@@ -245,4 +256,4 @@ The story, characters, art and code are not licensed for reuse. The CC0 audio an
 
 <br>
 
-<p align="center"><sub>CASE CLOSED · Original 001 · The Thirteenth Page</sub></p>
+<p align="center"><img src="assets/ui/stamp/seal_case_closed.png" width="96" alt="Case closed seal"><br><sub>CASE CLOSED · Original 001 · The Thirteenth Page</sub></p>

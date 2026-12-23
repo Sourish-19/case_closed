@@ -286,7 +286,8 @@ function caseSelect(hasSave: boolean) {   // section 22: Part I playable, Parts 
   for (const c of STORY.cases.list as { id: string; title: string; subtitle: string; state: string }[]) {
     const open = c.state === 'open';
     const b = btn(c.subtitle.toUpperCase(), 'wide', () => newCase(hasSave), { icon: open ? 'folder' : 'padlock', disabled: !open, title: open ? c.title : `${c.title} · coming soon` });
-    if (!open) { const st = document.createElement('img'); st.className = 'msoon'; st.src = '/ui/ui_stamp_coming_soon.png'; st.alt = 'Coming soon'; b.appendChild(st); }   // the user's wax seal, pressed onto the corner
+    if (open && get('cc_solved_' + c.id)) { const st = document.createElement('img'); st.className = 'msoon msolved'; st.src = '/ui/stamp/seal_case_closed.png'; st.alt = 'Case closed'; b.appendChild(st); }   // a solved case carries the CASE CLOSED seal
+    if (!open) { const st = document.createElement('img'); st.className = 'msoon'; st.src = '/ui/stamp/ui_stamp_coming_soon.png'; st.alt = 'Coming soon'; b.appendChild(st); }   // the user's wax seal, pressed onto the corner
     panel.appendChild(b);
   }
   panel.append(btn('BACK', 'wide', startMenu, { icon: 'back' }));
@@ -606,8 +607,9 @@ export type EndInfo = {
 };
 export function endScreen(o: EndInfo) {
   onEsc = null; onTitle = true; quiet = true;
-  const stamp = el('div', 'mstamp e' + o.ending, `<small>ENDING ${o.ending}</small><span>${esc(o.title.toUpperCase())}</span>`);
-  stamp.style.setProperty('--fs', `${Math.min(12, Math.floor((138 / (o.title.length * 1.15)) * 2) / 2)}px`);   // the longer titles stamp smaller, so all three fit under the logo
+  const stamp = el('img', 'mstamp e' + o.ending) as HTMLImageElement;   // the user's seal for this ending: CASE CLOSED (B), THE BURIED TRUTH (C), CASE UNRESOLVED (A)
+  stamp.src = `/ui/stamp/seal_ending_${o.ending.toLowerCase()}.png`; stamp.alt = `Ending ${o.ending}: ${o.title}`;
+  if (o.ending !== 'A') { const id = (STORY.cases.list as { id: string; state: string }[]).find(c => c.state === 'open')?.id; if (id) try { localStorage.setItem('cc_solved_' + id, o.ending); } catch { /* storage blocked */ } }   // remembered for the case-select seal
   const file = el('div', 'mfile');
   const row = (label: string, value: string) => el('p', 'frow', `<span>${label}</span><b>${value}</b>`);
   const t = o.stats;
