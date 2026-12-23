@@ -8,6 +8,8 @@
   collect the evidence, and build a theory that holds up.
 </p>
 
+<h3 align="center"><a href="https://playcaseclosed.pages.dev">▶ Play it in your browser: playcaseclosed.pages.dev</a></h3>
+
 <p align="center">
   <img alt="Original 001" src="https://img.shields.io/badge/case-Original%20001-7a2a26?style=flat-square">
   <img alt="Status" src="https://img.shields.io/badge/status-alpha-c9a46a?style=flat-square">
@@ -163,7 +165,7 @@ npm run dev          # http://localhost:5173
 - `/?touch`: forces the touch controls on a desktop.
 - `/?state=rotate` or `/?state=small`: previews the device notices.
 
-**Publishing.** The game is set up for Firebase Hosting, Google sign-in and Firestore (for bug reports). See [`game/DEPLOY.md`](game/DEPLOY.md). `game/firebase.config.json` holds the public web config. It's safe to commit, because access is controlled by [`game/firestore.rules`](game/firestore.rules).
+**Publishing.** The live game is hosted free on Cloudflare Pages at [playcaseclosed.pages.dev](https://playcaseclosed.pages.dev): build, then `npx wrangler pages deploy dist --project-name playcaseclosed --branch main` from `game/`. Google sign-in and bug reports use Firebase (Auth and Firestore); see [`game/DEPLOY.md`](game/DEPLOY.md). `game/firebase.config.json` holds the public web config. It's safe to commit, because access is controlled by [`game/firestore.rules`](game/firestore.rules).
 
 <br>
 
