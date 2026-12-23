@@ -909,7 +909,19 @@ Menus.init({
 });
 // boot loading: the art every first screen needs, plus the first room (Phaser loader)
 let bootArt = 0, bootRoom = 0;
-const bootTick = () => { Loading.set(bootArt * 0.6 + bootRoom * 0.4); if (bootArt >= 1 && bootRoom >= 1) Loading.hide(); };
+// once the title is up, fetch every in-game picture quietly at low priority (list written by the build: prefetch.json), so rooms, portraits and
+// evidence are already in the browser's cache when they're first needed. Skipped on data saver and very slow connections.
+let prefetched = false;
+function prefetchArt() {
+  if (prefetched) return; prefetched = true;
+  const c = (navigator as any).connection; if (c?.saveData || /(^|-)2g$/.test(c?.effectiveType ?? '')) return;
+  fetch('/prefetch.json').then(r => (r.ok ? r.json() : [])).then((list: string[]) => {
+    let i = 0;
+    const next = () => { if (i >= list.length) return; const img = new Image(); (img as any).fetchPriority = 'low'; img.decoding = 'async'; img.onload = img.onerror = () => setTimeout(next, 20); img.src = list[i++]; };
+    for (let k = 0; k < 3; k++) next();                // three at a time, so the game itself always gets the bandwidth first
+  }).catch(() => { /* dev server: no list */ });
+}
+const bootTick = () => { Loading.set(bootArt * 0.6 + bootRoom * 0.4); if (bootArt >= 1 && bootRoom >= 1) { Loading.hide(); setTimeout(prefetchArt, 1500); } };
 Loading.show('LOADING THE CASE', 'case');
 // browsers that cannot run the game at all: the broken projector, before anything else
 if (!document.createElement('canvas').getContext || !((window as any).AudioContext || (window as any).webkitAudioContext)) Menus.stateScreen('broken');

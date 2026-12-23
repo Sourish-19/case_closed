@@ -1,5 +1,5 @@
 import { defineConfig, type Plugin } from 'vite';
-import { rmSync, readdirSync, statSync } from 'node:fs';
+import { rmSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 // Source designs and previews live in ../assets beside the game files, but the game never loads them.
@@ -25,6 +25,22 @@ function pruneDist(): Plugin {
       const size = (p: string): number => statSync(p).isDirectory() ? readdirSync(p).reduce((s, f) => s + size(join(p, f)), 0) : statSync(p).size;
       walk(root);
       console.log(`prune-unused-assets: left out ${n} items, ${(bytes / 1048576).toFixed(1)} MB`);
+      // browser caching on Cloudflare Pages (dist/_headers): hashed code forever; art and audio served from cache at once and quietly re-checked after a day
+      writeFileSync(join(root, '_headers'), [
+        '/assets/*', '  Cache-Control: public, max-age=31536000, immutable',
+        ...['ui', 'rooms', 'characters', 'portraits', 'evidence', 'cinematics', 'animations', 'furniture', 'audio'].flatMap(d => [`/${d}/*`, '  Cache-Control: public, max-age=86400, stale-while-revalidate=604800']),
+      ].join('\n') + '\n');
+      // every in-game picture, for the game to fetch quietly in the background once the title is up (dist/prefetch.json)
+      const pics: string[] = [];
+      const list = (d: string) => { for (const f of readdirSync(d)) { const p = join(d, f), rel = relative(root, p).replace(/\\/g, '/');
+        if (statSync(p).isDirectory()) list(p); else if (/\.(png|webp)$/.test(f) && /^(rooms|characters|portraits|evidence|furniture|animations|ui)\//.test(rel)) pics.push('/' + rel); } };
+      list(root);
+      const order = ['rooms', 'characters', 'portraits', 'furniture', 'animations', 'ui', 'evidence'];   // what gameplay needs first
+      const wanted = pics.filter(p => !/^\/(ui\/state_|ui\/title_anim\/|ui\/stamp\/|evidence\/docs\/)/.test(p))      // error screens, title art (loaded at boot), end seals, unused templates
+        .sort((a, b) => order.indexOf(a.split('/')[1]) - order.indexOf(b.split('/')[1]));
+      pics.length = 0; pics.push(...wanted);
+      writeFileSync(join(root, 'prefetch.json'), JSON.stringify(pics));
+      console.log(`cache rules written; ${pics.length} pictures listed for background prefetch`);
     },
   };
 }
