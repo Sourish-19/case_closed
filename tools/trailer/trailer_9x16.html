@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b0812}
+*{box-sizing:border-box}
+#stage{position:absolute;inset:0;overflow:hidden}
+.art{position:absolute;left:0;top:0;transform-origin:0 0;image-rendering:pixelated}
+.art .base,.art .fx{position:absolute;inset:0;background-repeat:no-repeat;image-rendering:pixelated}
+#game{position:absolute;left:0;top:0;image-rendering:pixelated;display:none}
+#dim{position:absolute;inset:0;background:#07050c;opacity:0}
+#shade{position:absolute;inset:0;background:linear-gradient(#0b0812f2 0%,#0b0812a0 16%,transparent 30%,transparent 58%,#0b0812c8 74%,#0b0812f8 100%)}
+/* captions on the game's ribbon plate */
+#cap{position:absolute;left:50%;top:96px;height:120px;padding:0 18px;border:solid;border-width:36px 64px;border-image:url(A/ui/ui_btn2_ribbon_default.png) 9 16 fill / 36px 64px stretch;image-rendering:pixelated;display:flex;align-items:center;font:44px/1 Silkscreen,monospace;color:#f7ecd2;text-shadow:0 4px 0 #0009;white-space:nowrap;transform:translateX(-50%);opacity:0}
+#kick{position:absolute;left:0;right:0;top:120px;text-align:center;font:36px/1 Silkscreen,monospace;letter-spacing:4px;color:#e8b65a;text-shadow:0 4px 0 #000c;opacity:0}
+/* dialogue: the game's portrait frame, name ribbon and dialogue panel */
+#sub{position:absolute;left:40px;width:1000px;top:1380px;height:264px;opacity:0}
+#sub .pf{position:absolute;left:0;top:0;width:256px;height:264px;background:url(A/ui/ui_portrait_frame.png) 0 0/100% 100%;image-rendering:pixelated}
+#sub .pf img{position:absolute;left:-6%;top:-6%;width:112%;height:112%;image-rendering:pixelated}
+#sub .box{position:absolute;left:268px;right:0;top:0;height:264px;border:40px solid;border-image:url(A/ui/ui_dialogue_panel.png) 10 fill / 40px stretch;image-rendering:pixelated;padding:4px 18px 0 10px;font:40px/1.28 "Pixelify Sans",sans-serif;color:#2b1f22}
+#sub .name{position:absolute;left:268px;top:-62px;height:72px;padding:0 10px;border:solid;border-width:21px 37px;border-image:url(A/ui/ui_btn2_ribbon_default.png) 9 16 fill / 21px 37px stretch;image-rendering:pixelated;display:flex;align-items:center;font:26px/1 Silkscreen,monospace;color:#f7ecd2;text-shadow:0 3px 0 #0009}
+#sub .ghost{visibility:hidden}
+/* choices: the game's parchment buttons */
+#choices{position:absolute;left:120px;right:120px;top:1296px;display:flex;flex-direction:column;gap:22px;opacity:0}
+#choices .c{height:104px;border:solid;border-width:24px 32px;border-image:url(A/ui/ui_btn2_parchment_default.png) 8 9 fill / 24px 32px stretch;image-rendering:pixelated;display:flex;align-items:center;justify-content:center;font:40px/1 "Pixelify Sans",sans-serif;color:#2b1f22}
+#choices .c.sel{border-image-source:url(A/ui/ui_btn2_parchment_selected.png)}
+#choices .c.press{border-image-source:url(A/ui/ui_btn2_parchment_pressed.png)}
+/* evidence card */
+#card{position:absolute;left:50%;top:640px;width:622px;height:720px;margin-left:-311px;background:url(A/evidence/art/appointment_note.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 14px 0 #0007) drop-shadow(0 0 40px #000a);opacity:0}
+#toast{position:absolute;left:50%;top:1420px;height:96px;padding:0 14px;border:solid;border-width:28px 50px;border-image:url(A/ui/ui_btn2_ribbon_default.png) 9 16 fill / 28px 50px stretch;image-rendering:pixelated;display:flex;align-items:center;gap:18px;font:34px/1 Silkscreen,monospace;color:#f7ecd2;text-shadow:0 3px 0 #0009;white-space:nowrap;transform:translateX(-50%);opacity:0}
+#toast img{width:48px;height:48px;image-rendering:pixelated}
+#book{position:absolute;left:0;top:0;transform-origin:0 0;display:none}
+#bookwin{position:absolute;left:21px;top:620px;width:1038px;height:756px;overflow:hidden;opacity:0}
+#logo{position:absolute;left:50%;top:150px;width:845px;height:565px;margin-left:-422px;background:url(logo.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 10px 0 #0a0710) drop-shadow(0 0 30px #000c);opacity:0}
+#mark{position:absolute;left:50%;top:1680px;width:338px;height:226px;margin-left:-169px;background:url(logo.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #0a0710) drop-shadow(0 0 18px #000);opacity:0}
+#tag{position:absolute;left:0;right:0;top:760px;text-align:center;font:34px/1 Silkscreen,monospace;letter-spacing:4px;color:#e8b65a;text-shadow:0 4px 0 #000,0 0 14px #000;opacity:0}
+#credit{position:absolute;left:0;right:0;top:1662px;text-align:center;opacity:0}
+#credit .k{font:30px/1 Silkscreen,monospace;letter-spacing:5px;color:#e8b65a;text-shadow:0 4px 0 #000a}
+#credit .n{margin-top:22px;font:600 62px/1 "Pixelify Sans",sans-serif;color:#f7ecd2;text-shadow:0 6px 0 #000b}
+#place{position:absolute;left:0;right:0;top:300px;text-align:center;color:#f7ecd2;opacity:0}
+#place .a{font:68px/1 Silkscreen,monospace;text-shadow:0 6px 0 #000,0 0 26px #000c;white-space:nowrap}
+#place .b{margin-top:20px;font:44px/1 Silkscreen,monospace;letter-spacing:3px;color:#e8d6b0;text-shadow:0 4px 0 #000,0 0 20px #000c}
+#place .gh{visibility:hidden}
+#fade{position:absolute;inset:0;background:#000;opacity:1}
+#flash{position:absolute;inset:0;background:#fff6e0;opacity:0}
+</style></head>
+<body><div id="stage">
+  <div class="art" id="art"><div class="base"></div><div class="fx"></div></div>
+  <img id="game">
+  <div id="shade"></div><div id="dim"></div>
+  <div id="bookwin"><img id="book"></div>
+  <div id="card"></div>
+  <div id="toast"><img src="">EVIDENCE ADDED: APPOINTMENT NOTE</div>
+  <div id="place"><div class="a"><span class="v"></span><span class="gh"></span></div><div class="b"><span class="v"></span><span class="gh"></span></div></div>
+  <div id="kick">A COZY-NOIR DETECTIVE MYSTERY</div>
+  <div id="cap"></div>
+  <div id="logo"></div><div id="tag">A COZY-NOIR DETECTIVE MYSTERY</div>
+  <div id="choices"><div class="c">Bluff: We have the original ledger</div><div class="c">Pressure</div><div class="c">Leave</div></div>
+  <div id="sub"><div class="pf"><img></div><div class="name"></div><div class="box"><span class="vis"></span><span class="ghost"></span></div></div>
+  <div id="mark"></div>
+  <div id="credit"><div class="k">BUILT BY</div><div class="n">Sourish &amp; Suhas</div></div>
+  <div id="flash"></div><div id="fade"></div>
+</div>
+<script src="big_log.js"></script>
+<script>
+const A = new URL('../../assets', location.href).href;   // the game's own assets
+document.querySelectorAll('style').forEach(s => s.textContent = s.textContent.replaceAll('url(A/', `url(${A}/`));
+document.querySelector('#toast img').src = `${A}/ui/ui_icon_tick.png`;
+const $ = s => document.querySelector(s);
+const FPS = 30, DUR = 44.0;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const ramp = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+
+// animated scenes: base + fx sheet, as the game plays them
+const SCENES = {
+  BW03: { dir: '/cinematics/prologue/BW03', w: 480, h: 270, frames: 48, cols: 8, fps: 12 },
+  BW04: { dir: '/cinematics/prologue/BW04', w: 480, h: 270, frames: 48, cols: 8, fps: 12 },
+  BW08: { dir: '/cinematics/prologue/BW08_entrance', fx: 'bw08_fx_notext.png', w: 480, h: 270, frames: 48, cols: 8, fps: 12 },   // its baked title is set as text below instead
+  KEY:  { dir: '/ui/title_anim', w: 427, h: 240, frames: 72, cols: 8, fps: 12 },
+};
+function drawArt(key, t, scale, x, y) {
+  const el = $('#art'), s = SCENES[key];
+  el.style.display = 'block'; el.style.width = s.w + 'px'; el.style.height = s.h + 'px';
+  const b = el.querySelector('.base'), f = el.querySelector('.fx');
+  const bu = `url("${A}${s.dir}/base.png")`, fu = s.fx ? `url("${s.fx}")` : `url("${A}${s.dir}/fx_sheet.png")`;
+  if (b.dataset.k !== key) { b.style.backgroundImage = bu; f.style.backgroundImage = fu; b.dataset.k = key; }
+  const fr = Math.floor(t * s.fps) % s.frames;
+  f.style.backgroundPosition = `${-(fr % s.cols) * s.w}px ${-Math.floor(fr / s.cols) * s.h}px`;
+  el.style.transform = `translate(${Math.round(-x * scale)}px,${Math.round(-y * scale)}px) scale(${scale})`;
+}
+
+// ---- gameplay: real frames of the game at ~7x; the camera follows a focus point (world x) computed from the logged state
+const K = BIG.ev.clip.width / 744, GW = BIG.ev.clip.width, GH = BIG.ev.clip.height;
+function focusTrack(clip, fn) {             // smoothed screen-x of the focus, per frame
+  const L = BIG.log[clip], out = []; let v = null;
+  let last = L.find(e => e) || [0, 0, 0, 0, 1];
+  for (const e of L) { if (e) last = e; const [fx, fy, sx, sy, z] = last; const target = ((fn(fx) - sx - 372) * z + 372) * K; v = v === null ? target : v + (target - v) * .12; out.push(v); }
+  return out;
+}
+const TRACK = {
+  walk: focusTrack('walk', fx => fx),
+  office_in: focusTrack('office_in', fx => fx - 20),
+  office: focusTrack('office', fx => fx),
+  edgar: focusTrack('edgar', fx => 585),
+  alden: focusTrack('alden', fx => 392),
+  walter: focusTrack('walter', fx => 515),
+};
+const SHOTS = [
+  { t0: 11.4, t1: 15.0, clip: 'walk', f0: 0 },
+  { t0: 15.0, t1: 16.0, clip: 'office_in', f0: 0 },
+  { t0: 20.4, t1: 28.2, clip: 'office', f0: 0 },
+  { t0: 28.2, t1: 30.3, clip: 'edgar', f0: 8 },
+  { t0: 30.3, t1: 32.5, clip: 'walter', f0: 0 },
+  { t0: 32.5, t1: 36.8, clip: 'alden', f0: 0 },
+];
+const CINE = [   // [t0, t1, scene, cropX from, to, cropY]  (scale 8 fills the screen: 135 x 240 art px)
+  [0.0, 4.9, 'BW03', 214, 176, 15],
+  [4.9, 7.6, 'BW04', 150, 182, 15],
+  [7.6, 11.4, 'BW08', 172, 172, 15],
+];
+const CAPS = [
+  [11.4, 16.0, 'AN ARCHIVIST HAS VANISHED'],
+  [20.4, 25.4, 'SEARCH EVERY ROOM'],
+  [25.4, 28.2, 'KEEP EVERY CLUE'],
+  [28.2, 32.5, 'QUESTION THE SUSPECTS'],
+  [32.5, 36.8, 'PRESS FOR THE TRUTH'],
+];
+const VO = [   // [start, duration, speaker, portrait, exact script text]
+  [0.5, 4.10, 'DETECTIVE', 'fox_concerned', 'On the night of the fourteenth of October, the storm did not let up.'],
+  [5.1, 2.34, 'DETECTIVE', 'fox_sad', 'By dawn, Blackwater was underwater.'],
+  [7.8, 3.50, 'DETECTIVE', 'fox_resolute', 'Ashford University. Thirty-seven years later.'],
+  [11.6, 4.30, 'ROWAN', 'rowan_concerned', 'An archivist has vanished. Elias Voss. Ashford University.'],
+  [16.5, 3.90, 'ROWAN', 'rowan_determined', 'A manuscript page is missing too. Meet me at the university.'],
+  [20.55, 3.30, 'DETECTIVE', 'fox_determined', 'Elias\u2019s office. Let\u2019s see what he left behind.'],
+  [25.6, 1.85, 'DETECTIVE', 'fox_neutral', 'Your notebook keeps what you discover.'],
+  [28.3, 1.59, 'EDGAR', 'edgar_neutral', 'Rather unpleasant evening, isn\u2019t it?'],
+  [30.4, 1.99, 'WALTER', 'walter_neutral', 'I told him not to work so late.'],
+  [34.55, 2.04, 'ALDEN', 'alden_neutral', 'Speculation is not evidence, detective.'],
+  [37.1, 4.80, 'DETECTIVE', 'fox_determined', 'Somewhere in this archive, the rest of that story is still waiting to be read.'],
+];
+const SUBHOLD = { 4: 20.4, 10: 43.4 };
+
+const gameImg = $('#game'), bookImg = $('#book');
+async function render(t) {
+  const pend = [];
+  const titleOn = t >= 16.0 && t < 20.4, endOn = t >= 36.8;
+  const cine = CINE.find(c => t >= c[0] && t < c[1]);
+  const shot = SHOTS.find(s => t >= s.t0 && t < s.t1);
+  $('#art').style.display = 'none'; gameImg.style.display = 'none';
+  if (cine) { const u = (t - cine[0]) / (cine[1] - cine[0]); drawArt(cine[2], t, 8, cine[3] + (cine[4] - cine[3]) * u, cine[5]); }
+  if (titleOn || endOn) drawArt('KEY', t, 8, titleOn ? 206 + (t - 16) * 1.6 : 212 + (t - 36.8) * 2.2, 0);
+  if (shot) {
+    const n = BIG.log[shot.clip].length - 1, f = Math.min(n, shot.f0 + Math.floor((t - shot.t0) * FPS + 1e-6));
+    const src = `captures/big2/${shot.clip}/${String(f).padStart(4, '0')}.jpg`;
+    gameImg.style.display = 'block';
+    if (!gameImg.src.endsWith(src)) { gameImg.src = src; pend.push(gameImg.decode().catch(() => {})); }
+    const x = clamp(Math.round(TRACK[shot.clip][f] - 540), 0, GW - 1080);
+    gameImg.style.transform = `translate(${-x}px,${-Math.round((GH - 1920) / 2)}px)`;
+  }
+  // evidence pickup (office), then the notebook over the dimmed room
+  const pressT = 20.4 + (BIG.ev.office.press ?? 90) / 30;
+  const cardU = ramp(t, pressT + .1, pressT + .35), cardOut = 1 - ramp(t, 25.1, 25.4);
+  const bookU = t >= 25.4 && t < 28.2 ? Math.min(ramp(t, 25.4, 25.6), 1 - ramp(t, 28.0, 28.2)) : 0;
+  $('#dim').style.opacity = Math.max(t < 25.4 ? cardU * cardOut * .62 : 0, bookU * .7);
+  const card = $('#card'); card.style.opacity = t < 25.4 ? cardU * cardOut : 0;
+  card.style.transform = `translateY(${Math.round((1 - ease(cardU)) * 60)}px) scale(${(.9 + .1 * ease(cardU)).toFixed(3)}) rotate(${(-2 * ease(cardU)).toFixed(2)}deg)`;
+  const toast = $('#toast'), tu = ramp(t, pressT + .3, pressT + .5); toast.style.opacity = t < 25.4 ? tu * cardOut : 0;
+  toast.style.transform = `translateX(-50%) translateY(${Math.round((1 - tu) * 20)}px)`;
+  const bw = $('#bookwin'); bw.style.opacity = bookU;
+  if (bookU > 0) {
+    const f = Math.min(98, 3 + Math.floor((t - 25.4) * FPS + 1e-6)), src = `captures/nb2/${String(f).padStart(4, '0')}.png`;
+    bookImg.style.display = 'block';
+    if (!bookImg.src.endsWith(src)) { bookImg.src = src; pend.push(bookImg.decode().catch(() => {})); }
+    bookImg.style.width = '2400px'; bookImg.style.imageRendering = 'pixelated'; bookImg.style.transform = 'translate(-682px,-323px)';
+  }
+  // Alden: pick "Pressure" with the game's buttons
+  const ch = $('#choices'), cs = ch.querySelectorAll('.c');
+  const chU = t >= 32.7 && t < 34.4 ? Math.min(ramp(t, 32.7, 32.9), 1 - ramp(t, 34.25, 34.4)) : 0;
+  ch.style.opacity = chU;
+  cs.forEach((c, i) => { c.classList.toggle('sel', (i === 0 && t >= 33.0 && t < 33.5) || (i === 1 && t >= 33.5)); c.classList.toggle('press', i === 1 && t >= 33.95 && t < 34.15); });
+  // key art logo / tag / credits
+  const logo = $('#logo');
+  if (titleOn) { const u = ramp(t, 16.0, 16.35); logo.style.opacity = u > 0 ? 1 : 0; logo.style.transform = `scale(${(1.35 - .35 * ease(u)).toFixed(3)})`; }
+  else if (endOn) { const u = ramp(t, 37.0, 37.8); logo.style.opacity = u; logo.style.transform = `translateY(${Math.round((1 - ease(u)) * 30)}px)`; }
+  else logo.style.opacity = 0;
+  $('#tag').style.opacity = endOn ? ramp(t, 37.6, 38.2) : 0;
+  {  // the place card on the entrance shot, typed on like the original art's title
+    const pl = $('#place'), on = t >= 7.6 && t < 11.4, L = [['ASHFORD UNIVERSITY', 7.95, 8.75], ['37 YEARS LATER', 8.75, 9.25]];
+    pl.style.opacity = on ? Math.min(1, 1 - ramp(t, 11.2, 11.4)) : 0;
+    pl.querySelectorAll(':scope > div').forEach((d, i) => { const [txt, a, b] = L[i], n = Math.round(ramp(t, a, b) * txt.length); d.querySelector('.v').textContent = txt.slice(0, n); d.querySelector('.gh').textContent = txt.slice(n); });
+  }
+  $('#kick').style.opacity = t < 11.4 ? Math.min(ramp(t, .6, 1.2), 1 - ramp(t, 11.1, 11.4)) : 0;
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]), capEl = $('#cap');
+  if (cap) {
+    if (capEl.textContent !== cap[2]) capEl.textContent = cap[2];
+    const u = ramp(t, cap[0], cap[0] + .18), o = 1 - ramp(t, cap[1] - .12, cap[1]);
+    capEl.style.opacity = Math.min(u, o);
+    capEl.style.transform = `translateX(-50%) translateY(${Math.round((1 - u) * -24)}px) scale(${(.86 + .14 * u).toFixed(3)})`;
+  } else capEl.style.opacity = 0;
+  // dialogue panel
+  const sub = $('#sub'); let vi = -1;
+  VO.forEach((v, i) => { const until = SUBHOLD[i] ?? (v[0] + v[1] + .45); if (t >= v[0] - .12 && t < until) vi = i; });
+  if (vi >= 0) {
+    const v = VO[vi], until = SUBHOLD[vi] ?? (v[0] + v[1] + .45);
+    sub.style.opacity = Math.min(ramp(t, v[0] - .12, v[0] + .05), 1 - ramp(t, until - .15, until));
+    sub.style.top = (endOn ? 1300 : titleOn ? 1430 : shot ? 300 : 1380) + 'px';
+    const img = sub.querySelector('.pf img'), ps = `${A}/portraits/portrait_${v[3]}.png`;
+    if (img.src !== ps) { img.src = ps; pend.push(img.decode().catch(() => {})); }
+    sub.querySelector('.name').textContent = v[2];
+    const n = Math.floor(clamp((t - v[0]) / (v[1] * .78), 0, 1) * v[4].length);
+    sub.querySelector('.vis').textContent = v[4].slice(0, n); sub.querySelector('.ghost').textContent = v[4].slice(n);
+  } else sub.style.opacity = 0;
+  $('#mark').style.opacity = (titleOn || endOn || shot || t < 0.6) ? 0 : Math.min(ramp(t, .6, 1.2), 1);
+  $('#shade').style.background = shot ? 'linear-gradient(#0b0812f2 0%,#0b0812c0 17%,#0b081240 31%,transparent 38%,transparent 86%,#0b081270 100%)' : 'linear-gradient(#0b0812f2 0%,#0b0812a0 16%,transparent 30%,transparent 58%,#0b0812c8 74%,#0b0812f8 100%)';
+  const cr = $('#credit'), cu = ramp(t, 41.7, 42.1);
+  cr.style.opacity = cu; cr.style.transform = `scale(${(1.25 - .25 * ease(cu)).toFixed(3)})`;
+  // fades + title flash
+  let fade = 1 - ramp(t, 0, .6);
+  for (const c of [4.9, 7.6, 11.4, 20.4]) fade = Math.max(fade, 1 - Math.abs(t - c) / .18);
+  if (t < 16) fade = Math.max(fade, ramp(t, 15.75, 16.0));
+  if (t < 36.8) fade = Math.max(fade, ramp(t, 36.55, 36.8)); else fade = Math.max(fade, 1 - ramp(t, 36.8, 37.2));
+  fade = Math.max(fade, ramp(t, 43.5, 44.0));
+  $('#fade').style.opacity = clamp(fade, 0, 1);
+  $('#flash').style.opacity = t >= 16 ? (1 - ramp(t, 16.0, 16.5)) * .85 : 0;
+  await Promise.all(pend);
+  return true;
+}
+window.render = render;
+</script></body></html>

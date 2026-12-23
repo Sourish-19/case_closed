@@ -69,7 +69,7 @@ Plus the night staff (the warden, the clerk, the librarian and the janitor), eac
   &nbsp;&nbsp;
   <a href="marketing/case-closed-trailer-9x16.mp4"><img src="docs/readme/trailer-poster.jpg" alt="Watch the full trailer" width="300"></a>
 </p>
-<p align="center"><sub>44-second vertical trailer (1080 × 1920) · <a href="marketing/case-closed-trailer-9x16.mp4">watch the full video with sound</a></sub></p>
+<p align="center"><sub>44-second vertical trailer (1080 × 1920) · <a href="marketing/case-closed-trailer-9x16.mp4">watch the full video with sound</a><br>Also for feeds: <a href="marketing/case-closed-trailer-4x5.mp4">4:5 portrait (1080 × 1350)</a> · <a href="marketing/case-closed-trailer-1x1.mp4">1:1 square (1080 × 1080)</a></sub></p>
 
 <br>
 
@@ -188,11 +188,11 @@ case_closed/
 │   ├── story/case001.json   drives the game: rooms, people, topics, evidence, endings
 │   ├── dialogue/  evidence/  source/   the production script it's built from
 │   └── voice/lines.csv      every voiced line, with its file name and mood
-├── tools/           Python tools that build and fix assets (Pillow)
+├── tools/           Python tools that build and fix assets (Pillow), and the trailer source
 │   ├── art/  art-pipeline/  brandkit/
 ├── reference/       design sources the game doesn't load (art bible, mockups, originals)
 ├── docs/            design notes, the endings document and the playtest guide
-└── marketing/       the trailer
+└── marketing/       the trailer in 9:16, 4:5 and 1:1
 ```
 
 Only `assets/` ships with the game. `tools/`, `reference/`, `docs/` and `marketing/` never do.
