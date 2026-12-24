@@ -39,12 +39,22 @@ const EXTRAS: Record<string, { who: string; pos: [number, number]; face: string 
   library___main_hall: [{ who: 'npc_librarian_cat', pos: [324, 278], face: 'right' }],   // in front of the table, clear of it
   restricted_archive: [{ who: 'npc_janitor_raccoon', pos: [276, 258], face: 'right' }],
 };
+// background life. Routines loop: go = walk to a point (open floor, clear of doors), wait = stand facing a way for a while.
+// Suspects stay on their authored spots (story framework: no daily schedules); they only glance around and turn to the detective.
+type LifeStep = { go?: [number, number]; wait?: number; face?: string };
+const ROUTINES: Record<string, LifeStep[]> = {
+  npc_warden_wolf: [{ wait: 4000, face: 'left' }, { go: [240, 304] }, { wait: 3500, face: 'up' }, { wait: 1800, face: 'right' }, { go: [182, 302] }, { wait: 3000, face: 'right' }],
+  npc_clerk_beaver: [{ wait: 3500, face: 'right' }, { wait: 2500, face: 'up' }, { go: [580, 300] }, { wait: 3200, face: 'left' }, { go: [612, 300] }, { wait: 2500, face: 'up' }],
+  npc_librarian_cat: [{ wait: 3000, face: 'right' }, { go: [254, 278] }, { wait: 4500, face: 'up' }, { wait: 1500, face: 'left' }, { go: [324, 278] }],
+  walter: [{ wait: 4000, face: 'left' }, { go: [430, 262] }, { wait: 4500, face: 'up' }, { go: [520, 258] }, { wait: 3000, face: 'up' }, { go: [480, 252] }, { wait: 3500, face: 'left' }],   // on duty: monitors, shift board, back to his post
+  npc_janitor_raccoon: [{ wait: 3500, face: 'right' }, { go: [300, 238] }, { go: [300, 212] }, { wait: 3500, face: 'left' }, { wait: 2500, face: 'up' }, { go: [300, 238] }, { go: [276, 258] }],
+};
 const ROSTER = [...CAST, ...new Set(Object.values(EXTRAS).flat().map(e => e.who))];
 document.documentElement.style.setProperty('--rw', String(VW)); document.documentElement.style.setProperty('--rh', String(VH));
 type Rect = [number, number, number, number];
 type RoomData = {
   furniture?: number[][];                // [x, y, w, h, flag]: 1 = stand just behind (low table), 2 = has an overlay sprite (walk behind it)
-  props?: { name: string; file: string; x: number; y: number; w: number; h: number; depth: number }[];
+  props?: { name: string; file: string; x: number; y: number; w: number; h: number; depth: number; if?: string; block?: Rect }[];   // if: story condition to show it; block: floor it covers
   depthScale?: [number, number, number, number];
   size?: [number, number]; walkable: [number, number][]; collision: Rect[];
   occluders: { rect: Rect; depth: number }[]; doors: { to: string; rect: Rect }[];
@@ -230,7 +240,12 @@ function requests() {
   const opts: Opt[] = (r.requests as any[]).map(q => ({
     label: q.q, fn: () => {
       if (!cond(q.need)) return say([['rowan', 'concerned', q.else ?? r.missing]], requests);
-      say([['rowan', 'neutral', q.say], ...((q.then ?? []) as Line[])], () => { report(apply(q.do, 'rowan', q.say)); requests(); });
+      const escort = (q.do ?? []).includes('set:annexAuthorized') && !S.flags.has('deathFound');
+      say([['rowan', 'neutral', q.say], ...((q.then ?? []) as Line[])], () => {
+        report(apply(q.do, 'rowan', q.say));
+        if (!escort) return requests();
+        endTalk(); S.flags.add('rowanEscort'); scene?.startEscort(); scene?.walkToAnnex();   // "I'll accompany you": the two of them walk there together
+      });
     },
   }));
   const death = S.flags.has('deathFound');
@@ -513,7 +528,12 @@ const inRect = (x: number, y: number, r: Rect, pad = 0) => x >= r[0] - pad && x 
 let scene: Room | null = null;
 
 // change room in-page: state is kept, the scene restarts with the new room
+// Rowan walks with the detective to the annex once he agrees to search it ('rowanEscort'): the two walk the route by themselves.
+const ROWAN_ANNEX: [number, number] = [300, 308];   // where Rowan stands in the annex after the discovery
+const ESCORT_ROUTE = ['corridor_and_entrance', 'restricted_archive', 'old_records_annex'];
+let rowanInAnnex = false;                              // after the discovery he stays in the annex until the detective leaves it
 function travel(to: string, fromName: string | null) {
+  if (ROOM === 'old_records_annex' && to !== ROOM) rowanInAnnex = false;
   ROOM = to; S.room = to; ARRIVE = fromName;
   state.fox = null;
   if (scene) scene.scene.restart();
@@ -529,9 +549,14 @@ class Room extends Phaser.Scene {
   spawn: [number, number] = [600, 246];
   lastPos: [number, number] | null = null;
   occ: { o: { rect: Rect; depth: number }; img: Phaser.GameObjects.Image }[] = [];
+  condProps: { p: NonNullable<RoomData['props']>[number]; img: Phaser.GameObjects.Image }[] = [];
   doorPad?: number[];                                  // per-door trigger reach, measured when the room is built
   hots: Hot[] = [];
   stride = 0;
+  follower?: { s: Phaser.GameObjects.Sprite; sh: Phaser.GameObjects.Ellipse; n: { who: string; x: number; y: number; follow?: boolean }; trail: [number, number][]; face: string; walking?: boolean; turn?: number; goal?: boolean };
+  pair = false;                                        // the annex walk: both walk to the door by themselves
+  lives: { who: string; s: Phaser.GameObjects.Sprite; sh: Phaser.GameObjects.Ellipse; n: { who: string; x: number; y: number }; face: string; base: string;
+    steps?: LifeStep[]; i: number; t: number; glance: number; walking: boolean }[] = [];
 
   constructor() { super('room'); }
 
@@ -577,22 +602,31 @@ class Room extends Phaser.Scene {
     });
     if (ROOM === 'archivists_office' && !settings.reducedMotion) this.lightning();
     if (!settings.reducedMotion) this.cameras.main.fadeIn(350, 16, 12, 18);   // room transition
-    for (const p of this.room.props ?? []) this.add.image(p.x, p.y, `prop:${ROOM}:${p.name}`).setOrigin(0).setScale(SCALE).setDepth(p.depth);
+    this.condProps = [];
+    for (const p of this.room.props ?? []) {
+      const img = this.add.image(p.x, p.y, `prop:${ROOM}:${p.name}`).setOrigin(0).setScale(SCALE).setDepth(p.depth);
+      if (p.if) img.setVisible(cond(p.if));            // shown only once a story condition holds
+      if (p.if || p.block) this.condProps.push({ p, img });   // block: solid floor (Elias's body)
+    }
     for (const [c, d] of Object.entries(this.chars))
       for (const [name, a] of Object.entries(d.animations))
         if (!this.anims.exists(`${c}:${name}`)) this.anims.create({ key: `${c}:${name}`, frames: this.anims.generateFrameNumbers(`${c}:${name}`), frameRate: a.fps, repeat: -1 });
 
     // characters from the story data; Rowan leaves the lobby only for the one-shot annex scene
-    for (const n of (roomInfo().npcs ?? []) as { who: string; pos: [number, number]; face: string }[]) {
-      this.add.ellipse(n.pos[0], n.pos[1], 44, 12, 0x211c26, 0.38).setDepth(n.pos[1] - 1).setScale(CHAR / 2);
-      this.actor(n.who, `idle_${n.face}`, n.pos[0], n.pos[1]);
-      this.npcs.push({ who: n.who, x: n.pos[0], y: n.pos[1] });
-    }
-    for (const e of EXTRAS[ROOM] ?? []) {                // background people beside door-less exits
-      this.add.ellipse(e.pos[0], e.pos[1], 44, 12, 0x211c26, 0.38).setDepth(e.pos[1] - 1).setScale(CHAR / 2);
-      this.actor(e.who, `idle_${e.face}`, e.pos[0], e.pos[1]);
-      this.npcs.push({ who: e.who, x: e.pos[0], y: e.pos[1] });   // talkable: one line each (story data: extras)
-    }
+    const npcList = ((roomInfo().npcs ?? []) as { who: string; pos: [number, number]; face: string }[])
+      .filter(n => n.who !== 'rowan' || (!S.flags.has('rowanEscort') && !rowanInAnnex));
+    if (ROOM === 'old_records_annex' && rowanInAnnex) npcList.push({ who: 'rowan', pos: ROWAN_ANNEX, face: 'left' });
+    this.lives = [];
+    const person = (who: string, pos: [number, number], face: string) => {
+      const sh = this.add.ellipse(pos[0], pos[1], 44, 12, 0x211c26, 0.38).setDepth(pos[1] - 1).setScale(CHAR / 2);
+      const sp = this.actor(who, `idle_${face}`, pos[0], pos[1]);
+      if (who === 'rowan') { sh.setName('rowan'); sp.setName('rowan'); }
+      const n = { who, x: pos[0], y: pos[1] };
+      this.npcs.push(n);
+      this.lives.push({ who, s: sp, sh, n, face, base: face, steps: ROUTINES[who], i: 0, t: 0, glance: 4 + Math.random() * 6, walking: false });
+    };
+    for (const n of npcList) person(n.who, n.pos, n.face);
+    for (const e of EXTRAS[ROOM] ?? []) person(e.who, e.pos, e.face);   // background people (talkable: one line each, story data: extras)
     this.hots = (roomInfo().hotspots ?? []) as Hot[];
 
 
@@ -608,6 +642,8 @@ class Room extends Phaser.Scene {
     }
     this.facing = String(sdir);
     this.fox = this.actor('detective', `idle_${sdir}`, this.spawn[0], this.spawn[1]);
+    this.follower = undefined;
+    if (S.flags.has('rowanEscort')) { this.startEscort(); this.walkToAnnex(); }
     const cam = this.cameras.main;
     cam.setZoom(Math.max(1, VW / W, VH / H)).setBounds(0, 0, W, H).setRoundPixels(true).startFollow(this.fox, true, 0.12, 0.12);
 
@@ -630,12 +666,12 @@ class Room extends Phaser.Scene {
     this.time.addEvent({ delay: 33, loop: true, callback: tickType });
 
     // one-shot annex scene (10 / S08): first entry after Rowan authorises it
-    if (ROOM === 'old_records_annex' && S.flags.has('annexAuthorized') && !S.flags.has('deathFound')) {
+    if (ROOM === 'old_records_annex' && S.flags.has('rowanEscort') && !S.flags.has('deathFound')) {
       const A = STORY.annexScene;
       Audio.music(null);
       this.time.delayedCall(450, () => say(A.before, () => {
         state.busy = true; cam.fadeOut(600, 0, 0, 0);
-        cam.once('camerafadeoutcomplete', () => { S.flags.add('deathFound'); S.phase = 'death'; cam.fadeIn(600, 0, 0, 0); Audio.music('tension'); say(A.after); });
+        cam.once('camerafadeoutcomplete', () => { S.flags.add('deathFound'); S.phase = 'death'; this.settleRowan(); cam.fadeIn(600, 0, 0, 0); Audio.music('tension'); say(A.after); });
       }));
     }
   }
@@ -691,6 +727,150 @@ class Room extends Phaser.Scene {
     return s;
   }
 
+  // Rowan escort: he appears beside the detective and walks a few steps behind along the path the detective took
+  startEscort() {
+    if (!this.fox?.active || this.follower) return;
+    const here = this.npcs.find(n => n.who === 'rowan');   // he was standing in this room: he sets off from his own spot
+    this.npcs = this.npcs.filter(n => n.who !== 'rowan'); this.lives = this.lives.filter(l => l.who !== 'rowan');
+    this.children.list.filter(o => o.name === 'rowan').forEach(o => o.destroy());
+    const fx = this.fox.x, fy = this.fox.y;
+    const tries: [number, number][] = [[fx - 46, fy + 2], [fx + 46, fy + 2], [fx - 36, fy + 16], [fx + 36, fy + 16], [fx, fy + 24]];
+    const clear = (tx: number, ty: number) => this.free(tx, ty) && this.npcs.every(n => Math.hypot(n.x - tx, n.y - ty) > 64);   // not squeezed against someone else
+    const [x, y] = here ? [here.x, here.y] : tries.find(([tx, ty]) => clear(tx, ty)) ?? tries.find(([tx, ty]) => this.free(tx, ty)) ?? [fx, fy];
+    const s = this.actor('rowan', 'idle_down', x, y);
+    const sh = this.add.ellipse(x, y, 44, 12, 0x211c26, 0.38).setDepth(y - 1).setScale(CHAR / 2);
+    const n = { who: 'rowan', x, y, follow: true };
+    this.npcs.push(n);
+    this.follower = { s, sh, n, trail: [[fx, fy]], face: 'down' };
+  }
+  // Rowan walks at his own pace: he waits until the detective is a few steps ahead, sets off along the detective's path,
+  // and stops once he has caught up. Standing, he looks toward the next door on the way to the annex.
+  follow(dt: number) {
+    const f = this.follower; if (!f || !f.s.active) return;
+    if (this.pair) { f.s.setDepth(f.s.y).setScale(CHAR * this.depth(f.s.y)); f.sh.setPosition(f.s.x, f.s.y).setDepth(f.s.y - 1); f.n.x = f.s.x; f.n.y = f.s.y; return; }
+    const fox: [number, number] = [this.fox.x, this.fox.y], last = f.trail[f.trail.length - 1];
+    if (!f.goal && (!last || Math.hypot(fox[0] - last[0], fox[1] - last[1]) > 10)) f.trail.push(fox);   // heading for his spot: stop copying the detective's steps
+    const gap = Math.max(Math.abs(fox[0] - f.s.x) / 50, Math.abs(fox[1] - f.s.y) / 88);   // 1 = the sprites just touch (they are tall, so further back above/below)
+    if (!f.walking && gap > 1.7) f.walking = true;           // let the detective get a few steps ahead first
+    if (f.walking && ((!f.goal && gap < 1.15) || !f.trail.length)) { f.walking = false; f.goal = false; }
+    const spd = this.chars.rowan.walkSpeed1x;
+    let face = f.face;
+    if (f.walking) {
+      let budget = 1 * dt * CHAR * this.depth(f.s.y) * (gap > 3 ? 1.25 : 1);   // his own walking speed (side / vertical like everyone), a little quicker if far behind
+      let ux = 0, uy = 0;
+      while (budget > 0 && f.trail.length) {
+        const [tx, ty] = f.trail[0], dx = tx - f.s.x, dy = ty - f.s.y, d = Math.hypot(dx, dy);
+        if (d < 0.5) { f.trail.shift(); continue; }
+        ux = dx / d; uy = dy / d;
+        const v = Math.hypot(ux * spd.side, uy * spd.vertical) * budget;   // px this frame along this leg
+        if (v >= d) { f.s.setPosition(tx, ty); f.trail.shift(); budget *= 1 - d / v; }
+        else { f.s.setPosition(f.s.x + ux * v, f.s.y + uy * v); budget = 0; }
+      }
+      if (ux || uy) face = Math.abs(ux) * spd.vertical >= Math.abs(uy) * spd.side * 0.9 ? (ux < 0 ? 'left' : 'right') : (uy < 0 ? 'up' : 'down');
+    } else {
+      const gate = this.room.doors.find(d => roomByName(d.to) === ESCORT_ROUTE[ESCORT_ROUTE.indexOf(ROOM) + 1]);
+      if (gate) {
+        const dx = gate.rect[0] + gate.rect[2] / 2 - f.s.x, dy = gate.rect[1] + gate.rect[3] / 2 - f.s.y;
+        face = Math.abs(dx) > Math.abs(dy) * 1.5 ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
+      }
+    }
+    // turn only once a new direction has held for a moment, so he doesn't flick between facings on a winding path
+    if (face !== f.face) { f.turn = (f.turn ?? 0) + dt; if (f.turn > (f.walking ? 0.16 : 0.35)) { f.face = face; f.turn = 0; } } else f.turn = 0;
+    const want = `rowan:${f.walking ? 'walk' : 'idle'}_${f.face}`;
+    if (f.s.anims.currentAnim?.key !== want) {
+      const a = this.chars.rowan.animations[want.split(':')[1]];
+      f.s.setTexture(want).setOrigin(a.footAnchor[0] / a.frameWidth, a.footAnchor[1] / a.frameHeight).play(want);
+    }
+    f.s.setDepth(f.s.y).setScale(CHAR * this.depth(f.s.y));
+    f.sh.setPosition(f.s.x, f.s.y).setDepth(f.s.y - 1).setScale(CHAR / 2 * this.depth(f.s.y));
+    f.n.x = f.s.x; f.n.y = f.s.y;
+  }
+  // after "Search the annex": the detective and Rowan walk to the next door on the route by themselves and go through
+  walkToAnnex() {
+    if (!S.flags.has('rowanEscort') || !this.fox?.active || !this.follower) return;
+    const next = ESCORT_ROUTE[ESCORT_ROUTE.indexOf(ROOM) + 1];
+    const door = this.room.doors.find(d => roomByName(d.to) === next); if (!door) return;
+    const gx = door.rect[0] + door.rect[2] / 2;
+    const gy = ({ corridor_and_entrance: 198, restricted_archive: 200 } as Record<string, number>)[ROOM] ?? door.rect[1] + door.rect[3] + 8;
+    const f = this.follower;
+    // they walk side by side, Rowan on whichever side he already stands, and both arrive at the door together
+    const side = f.s.x < this.fox.x ? -1 : 1;
+    const rt: [number, number] = [gx + side * 46, gy + 4];
+    if (!this.free(...rt)) rt[0] = gx - side * 46;
+    const sp = this.chars.detective.walkSpeed1x, v = (sp.side + sp.vertical) / 2 * CHAR;   // px/s
+    const dist = Math.max(Math.hypot(gx - this.fox.x, gy - this.fox.y), Math.hypot(rt[0] - f.s.x, rt[1] - f.s.y));
+    const ms = Math.max(600, dist / v * 1000);
+    state.busy = true; $('prompt').classList.add('hidden');
+    const dir = (dx: number, dy: number) => (dy < -4 ? 'up' : Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : 'down');   // heading to the door: their backs to us
+    this.pair = true; this.facing = dir(gx - this.fox.x, gy - this.fox.y);
+    const play = (spr: Phaser.GameObjects.Sprite, c: string, anim: string) => {
+      const a = this.chars[c].animations[anim];
+      if (spr.anims.currentAnim?.key !== `${c}:${anim}`) spr.setTexture(`${c}:${anim}`).setOrigin(a.footAnchor[0] / a.frameWidth, a.footAnchor[1] / a.frameHeight).play(`${c}:${anim}`);
+    };
+    f.face = dir(rt[0] - f.s.x, rt[1] - f.s.y); play(f.s, 'rowan', `walk_${f.face}`);
+    this.tweens.add({ targets: this.fox, x: gx, y: gy, duration: ms, ease: 'Linear' });
+    this.tweens.add({ targets: f.s, x: rt[0], y: rt[1], duration: ms, ease: 'Linear', onComplete: () => {
+      this.facing = 'up'; f.face = 'up'; play(f.s, 'rowan', 'idle_up'); f.trail = [];
+      this.time.delayedCall(350, () => {
+        this.pair = false; Audio.sfx('door_open', { vol: 0.8 }); state.busy = false;
+        travel(next, roomInfo().name.replace('’', "'"));
+      });
+    } });
+  }
+  // background life: routines for the background people, glances for the suspects; everyone turns to the detective close by
+  live(dt: number) {
+    const frozen = state.busy || Menus.isOpen();
+    const fx = this.fox.x, fy = this.fox.y;
+    const dirTo = (dx: number, dy: number) => (Math.abs(dx) > Math.abs(dy) * 1.2 ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down'));
+    for (const l of this.lives) {
+      if (!l.s.active) continue;
+      const near = Math.hypot(fx - l.s.x, (fy - l.s.y) * 1.4) < 62;   // close enough to talk: look at the detective
+      let face = l.face, walking = false;
+      if (frozen) { /* dialogue, menus, cutscenes: everyone holds still */ }
+      else if (near && !l.walking) face = dirTo(fx - l.s.x, fy - l.s.y);
+      else if (l.steps) {
+        const st = l.steps[l.i % l.steps.length];
+        if (st.go) {
+          const [tx, ty] = st.go, dx = tx - l.s.x, dy = ty - l.s.y, d = Math.hypot(dx, dy);
+          const sp = this.chars[l.who].walkSpeed1x, v = Math.hypot(dx / (d || 1) * sp.side, dy / (d || 1) * sp.vertical) * CHAR * this.depth(l.s.y) * 0.75 * dt;
+          const nx = d <= v ? tx : l.s.x + dx / d * v, ny = d <= v ? ty : l.s.y + dy / d * v;
+          if (Math.hypot(fx - nx, (fy - ny) * 1.4) < 40) { /* the detective is in the way: wait */ }
+          else if (d <= v) { l.s.setPosition(tx, ty); l.i++; }
+          else { l.s.setPosition(nx, ny); walking = true; face = dirTo(dx, dy); }
+        } else {
+          l.t += dt; face = st.face ?? face;
+          if (l.t * 1000 >= (st.wait ?? 0)) { l.t = 0; l.i++; }
+        }
+      } else {                                         // suspects: now and then a short look elsewhere, then back
+        l.glance -= dt;
+        if (l.glance <= 0) {
+          if (face === l.base) { const o = ['left', 'right', 'up', 'down'].filter(d => d !== l.base && d !== { left: 'right', right: 'left', up: 'down', down: 'up' }[l.base]); face = o[Math.floor(Math.random() * o.length)]; l.glance = 1.6 + Math.random(); }
+          else { face = l.base; l.glance = 6 + Math.random() * 7; }
+        }
+      }
+      l.walking = walking; l.face = face;
+      const anim = `${walking ? 'walk' : 'idle'}_${face}`;
+      const key = `${l.who}:${anim}`;
+      if (l.s.anims.currentAnim?.key !== key) {
+        const a = this.chars[l.who].animations[anim];
+        l.s.setTexture(key).setOrigin(a.footAnchor[0] / a.frameWidth, a.footAnchor[1] / a.frameHeight).play(key);
+      }
+      l.s.setDepth(l.s.y).setScale(CHAR * this.depth(l.s.y));
+      l.sh.setPosition(l.s.x, l.s.y).setDepth(l.s.y - 1).setScale(CHAR / 2 * this.depth(l.s.y));
+      l.n.x = l.s.x; l.n.y = l.s.y;
+    }
+  }
+  // after the discovery: the escort ends, and Rowan stays in the annex where he stands
+  settleRowan() {
+    S.flags.delete('rowanEscort'); rowanInAnnex = true;
+    const f = this.follower; this.follower = undefined;
+    if (f) { f.s.destroy(); f.sh.destroy(); this.npcs = this.npcs.filter(n => n !== f.n); }
+    const [x, y] = ROWAN_ANNEX;
+    this.add.ellipse(x, y, 44, 12, 0x211c26, 0.38).setDepth(y - 1).setScale(CHAR / 2);
+    this.actor('rowan', 'idle_left', x, y);
+    this.npcs.push({ who: 'rowan', x, y });
+  }
+
   depth(y: number) {
     const d = this.room.depthScale; if (!d) return 1;
     const t = Math.max(0, Math.min(1, (y - d[0]) / (d[2] - d[0])));
@@ -707,7 +887,8 @@ class Room extends Phaser.Scene {
 
   free(x: number, y: number) {
     const k = this.depth(y), fw = 8 * CHAR * k;
-    if ([...this.npcs, ...this.extras].some(n => Math.abs(x - n.x) < 12 * CHAR && Math.abs(y - n.y) < 6)) return false;   // people are solid
+    if ([...this.npcs, ...this.extras].some(n => !(n as { follow?: boolean }).follow && Math.abs(x - n.x) < 12 * CHAR && Math.abs(y - n.y) < 6)) return false;   // people are solid (not Rowan walking behind you)
+    if (this.condProps.some(({ p, img }) => img.visible && p.block && x + fw > p.block[0] && x - fw < p.block[0] + p.block[2] && y > p.block[1] && y < p.block[1] + p.block[3])) return false;
     const art = this.room.furniture;
     if (art) {
       if (![[x, y], [x - fw, y], [x + fw, y]].every(([px, py]) => inPoly(px, py, this.room.walkable))) return false;
@@ -737,7 +918,8 @@ class Room extends Phaser.Scene {
       const d = this.room.doors[n.idx], name = d.to.replace(/\s*\(.*\)$/, ''), to = roomByName(d.to);
       if (S.phase === 'briefing' && ROOM === 'corridor_and_entrance') { Audio.sfx('latch', { vol: 0.9 }); return say([STORY.doorLines.briefingLocked as Line]); }
       const lock = roomInfo().doorLocks?.[name];
-      if (lock && !cond(lock)) { Audio.sfx('latch', { vol: 0.9 }); return say([STORY.doorLines.rowanLocked as Line]); }
+      const needRowan = to === 'old_records_annex' && !S.flags.has('deathFound') && !S.flags.has('rowanEscort');
+      if ((lock && !cond(lock)) || needRowan) { Audio.sfx('latch', { vol: 0.9 }); return say([STORY.doorLines.rowanLocked as Line]); }
       if (!to) return toast('THIS WAY IS NOT OPEN YET', '/ui/ui_icon_padlock.png');
       Audio.sfx('door_open', { vol: 0.8 });
       return travel(to, roomInfo().name.replace('’', "'"));
@@ -751,10 +933,10 @@ class Room extends Phaser.Scene {
 
   update(_t: number, dtMs: number) {
     if (!this.fox || !this.fox.active || !this.fox.anims) return;   // between rooms: the old sprite is gone, the new one not built yet
-    if (!this.free(this.fox.x, this.fox.y)) this.unstick();
+    if (!this.pair && !this.free(this.fox.x, this.fox.y)) this.unstick();
     const k = this.keys, dt = dtMs / 1000;
     let vx = 0, vy = 0;
-    if (!state.busy) {
+    if (this.pair) { /* the annex walk moves both of them */ } else if (!state.busy) {
       if (k.LEFT.isDown || k.A.isDown || touchDir.left) vx = -1; else if (k.RIGHT.isDown || k.D.isDown || touchDir.right) vx = 1;
       if (k.UP.isDown || k.W.isDown || touchDir.up) vy = -1; else if (k.DOWN.isDown || k.S.isDown || touchDir.down) vy = 1;
     }
@@ -787,9 +969,12 @@ class Room extends Phaser.Scene {
     }
     this.fox.setDepth(this.fox.y).setScale(CHAR * this.depth(this.fox.y));
     const hw = 9 * CHAR * this.depth(this.fox.y);
+    for (const { p, img } of this.condProps) if (p.if && img.visible !== cond(p.if)) img.setVisible(cond(p.if));
     for (const { o, img } of this.occ)
       img.setVisible(this.fox.y < o.depth && this.fox.x + hw > o.rect[0] && this.fox.x - hw < o.rect[0] + o.rect[2]);
     this.foxShadow.setPosition(this.fox.x, this.fox.y).setDepth(this.fox.y - 1).setScale(CHAR / 2 * this.depth(this.fox.y));
+    this.follow(dt);
+    this.live(dt);
     this.findNear();
   }
 
@@ -921,7 +1106,16 @@ function prefetchArt() {
     for (let k = 0; k < 3; k++) next();                // three at a time, so the game itself always gets the bandwidth first
   }).catch(() => { /* dev server: no list */ });
 }
-const bootTick = () => { Loading.set(bootArt * 0.6 + bootRoom * 0.4); if (bootArt >= 1 && bootRoom >= 1) { Loading.hide(); setTimeout(prefetchArt, 1500); } };
+// dev server only: /?room=<id> skips the title screens and drops straight into that room (&dead: after the death is found)
+let jumped = false;
+function devJump() {
+  if (jumped || !DEV || !URL_ROOM) return; jumped = true;
+  resetCase(); S.phase = 'investigation'; Menus.close(); state.busy = false;
+  if (Q.has('annex')) { S.evidence.add(KEY_OF.E13); S.evidence.add(KEY_OF.E07); }   // &annex: Rowan's "Search the annex" is ready to ask
+  if (Q.has('dead')) { S.flags.add('annexAuthorized'); S.flags.add('deathFound'); S.phase = 'death'; rowanInAnnex = true; if (ROOM === 'old_records_annex') travel(ROOM, null); }   // &dead: after the annex discovery
+  (document.querySelector('#game canvas') as HTMLElement | null)?.focus();
+}
+const bootTick = () => { Loading.set(bootArt * 0.6 + bootRoom * 0.4); if (bootArt >= 1 && bootRoom >= 1) { Loading.hide(); setTimeout(prefetchArt, 1500); setTimeout(devJump, 300); } };
 Loading.show('LOADING THE CASE', 'case');
 // browsers that cannot run the game at all: the broken projector, before anything else
 if (!document.createElement('canvas').getContext || !((window as any).AudioContext || (window as any).webkitAudioContext)) Menus.stateScreen('broken');
