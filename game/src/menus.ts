@@ -242,6 +242,7 @@ export const DLG = {
   alpha: (ok: () => void): Dlg => ({ icon: 'info', title: 'ALPHA BUILD', text: page('alpha').body, buttons: [['UNDERSTOOD', 'primary', ok, 'tick']], back: ok }),
   sessionExpired: (ok: () => void): Dlg => ({ icon: 'key', title: 'SESSION EXPIRED', text: 'Please sign in again to keep saving your progress.', buttons: [['SIGN IN', 'primary', ok, 'key']], back: ok }),
   cloudConflict: (local: () => void, cloud: () => void): Dlg => ({ icon: 'updown', title: 'TWO SAVED CASES FOUND', text: 'This browser and your account have different progress. Which one should be kept?', buttons: [["THIS BROWSER'S", 'primary', local, 'load'], ["ACCOUNT'S", 'wide', cloud, 'import']] }),
+  signOut: (yes: () => void, no: () => void): Dlg => ({ icon: 'key', title: 'SIGN OUT?', text: 'Your saved case stays in this browser.', buttons: [['SIGN OUT', 'primary', yes, 'key'], ['CANCEL', 'wide', no, 'close']], back: no }),
   deleteAccount: (yes: () => void, no: () => void): Dlg => ({ icon: 'warning', title: 'DELETE YOUR ACCOUNT?', text: 'Your profile and saved cases will be permanently removed.', buttons: [['DELETE', 'destructive', yes, 'close'], ['CANCEL', 'wide', no, 'back']], back: no }),
 };
 
@@ -346,11 +347,11 @@ export function settings(back: () => void) {
   const s = readSave().save, prev = readSave(prevKey()).save;
   // quiet ink links for the rare actions, instead of a row of big buttons
   const link = (label: string, on: () => void, danger = false) => { const a = el('button', 'mlink' + (danger ? ' danger' : ''), label); a.onclick = on; return a; };
-  const links = el('div', 'mlinks');
+  const links = el('div', 'mlinks' + (onTitle ? '' : ' mrule'));
   links.append(link('Reset settings', () => dialog(DLG.resetSettings(() => { Object.assign(S, H.defaults); dirty = true; H.saveSettings(); document.documentElement.classList.remove('rm', 'lt'); here(); }, here))));
   if (onTitle && prev) links.append(link('Restore previous save', () => dialog(DLG.restore(prev.t, () => { localStorage.setItem(progressKey(), get(prevKey())!); del(prevKey()); H.toast('SAVE RESTORED', '/ui/ui_icon_load.png'); here(); }, here))));
   if (onTitle && s) links.append(link('Delete saved case', () => dialog(DLG.deleteSave(() => { clearSave(); H.toast('SAVED CASE DELETED', '/ui/ui_icon_close.png'); here(); }, here)), true));
-  // account: who is signed in, with small kit buttons (sign out / delete for Google accounts, sign in for guests)
+  // account: who is signed in, with small kit buttons (sign out / delete for Google accounts, sign in for guests); title screen only
   const account = el('div', 'maccount');
   const who = el('div', 'mwho');
   who.append(el('span', 'mlabel', 'ACCOUNT'), el('span', 'mname', user?.provider === 'google' ? `${esc(user.name)} <i>· Google account</i>` : '<i>Playing as guest</i>'));
@@ -358,7 +359,7 @@ export function settings(back: () => void) {
   const small = (label: string, kind: string, on: () => void) => { const b = btn(label, kind, on); b.classList.add('ksmall'); return b; };
   const out = async () => { if (storageOK && !onTitle) write(); await auth.signOut(); user = null; signIn(); };
   if (user?.provider === 'google') {
-    acts.append(small('SIGN OUT', 'wide', out), small('DELETE', 'destructive', () => dialog(DLG.deleteAccount(async () => {
+    acts.append(small('SIGN OUT', 'wide', () => dialog(DLG.signOut(out, here))), small('DELETE', 'destructive', () => dialog(DLG.deleteAccount(async () => {
       const keys = [progressKey(), prevKey()];
       if (!(await auth.deleteAccount())) { H.toast('ACCOUNT NOT DELETED · TRY AGAIN', '/ui/ui_icon_warning.png'); return here(); }
       keys.forEach(del); user = null; H.toast('ACCOUNT DELETED', '/ui/ui_icon_close.png'); signIn();
@@ -380,7 +381,7 @@ export function settings(back: () => void) {
     row('MUSIC VOLUME', vol('musicVol')),
     row('SOUND VOLUME', vol('soundVol')),
     row('TEXT SPEED', speed),
-    account,
+    ...(onTitle ? [account] : []),
     links,
     btn('BACK', 'wide', () => onEsc!(), { icon: 'back' }),
   );
@@ -582,7 +583,7 @@ export function gallery() {
   const G: [string, [string, () => void][]][] = [
     ['CONFIRMATIONS', [['New investigation', () => dialog(DLG.newCase(ok, back, true))], ['Restart', () => dialog(DLG.restart(ok, back))], ['Abandon', () => dialog(DLG.abandon(ok, back))], ['Return to title', () => dialog(DLG.toTitle(ok, back))], ['Final theory', () => dialog(DLG.finalTheory(ok, back))], ['Reveal solution', () => dialog(DLG.reveal(ok, back))], ['Reset settings', () => dialog(DLG.resetSettings(ok, back))], ['Skip cutscene', () => dialog(DLG.skip(ok, back))], ['Exit game', () => dialog(DLG.exit(ok, back))]]],
     ['SAVE & RECOVERY', [['Saved', () => dialog(DLG.saved(ok))], ['Autosave icon', () => { close(); saving(); setTimeout(gallery, 1600); }], ['Save failed', () => dialog(DLG.saveFailed(ok, ok))], ['Damaged save', () => dialog(DLG.corrupt(ok, back, ok))], ['Old version', () => dialog(DLG.version(ok, back))], ['Storage blocked', () => dialog(DLG.storageBlocked(ok))], ['Storage full', () => dialog(DLG.storageFull(ok))], ['Leave unsaved', () => dialog({ ...DLG.toTitle(ok, back), ...{ icon: 'warning', title: 'LEAVE WITHOUT SAVING?', text: 'This browser cannot save, so your progress will be lost.' } })], ['Delete save', () => dialog(DLG.deleteSave(ok, back))], ['Restore save', () => dialog(DLG.restore(Date.now() - 36e5, ok, back))], ['Resume', () => dialog(DLG.resume(Date.now() - 9e5, ok, back))]]],
-    ['DEVICE & ACCOUNT', [['Fullscreen prompt', () => dialog(DLG.fullscreenPrompt(ok, back))], ['Fullscreen off', () => dialog(DLG.fullscreenUnavailable(ok))], ['Controls', () => controls(back)], ['Onboarding', () => controls(back, true)], ['Settings', () => settings(back)], ['Session expired', () => dialog(DLG.sessionExpired(ok))], ['Cloud conflict', () => dialog(DLG.cloudConflict(ok, ok))], ['Delete account', () => dialog(DLG.deleteAccount(ok, back))]]],
+    ['DEVICE & ACCOUNT', [['Fullscreen prompt', () => dialog(DLG.fullscreenPrompt(ok, back))], ['Fullscreen off', () => dialog(DLG.fullscreenUnavailable(ok))], ['Controls', () => controls(back)], ['Onboarding', () => controls(back, true)], ['Settings', () => settings(back)], ['Session expired', () => dialog(DLG.sessionExpired(ok))], ['Cloud conflict', () => dialog(DLG.cloudConflict(ok, ok))], ['Sign out', () => dialog(DLG.signOut(ok, back))], ['Delete account', () => dialog(DLG.deleteAccount(ok, back))]]],
     ['INFO', [['Alpha notice', () => dialog(DLG.alpha(ok))], ['Content warning', () => dialog(DLG.contentWarning(ok, back))], ...NAV.map(([k, l]) => [l.charAt(0) + l.slice(1).toLowerCase(), () => pages(k, back)] as [string, () => void]), ['Loading skeleton', () => { skeleton(); setTimeout(gallery, 2000); }]]],
     ['FULL-SCREEN STATES', [['Rotate phone', () => { deviceForced = 'rotate'; deviceCheck(); setTimeout(() => { deviceForced = null; deviceCheck(); }, 3500); }], ['Screen too small', () => { deviceForced = 'small'; deviceCheck(); setTimeout(() => { deviceForced = null; deviceCheck(); }, 3500); }], ['404 · Wrong door', () => stateScreen('notfound', back)], ['Server error · Archive closed', () => stateScreen('closed', back)], ['Offline · Line cut', () => stateScreen('offline', back)], ['Files failed · Projector', () => stateScreen('broken', back)], ['Loading · Case file', () => { close(); H.loading?.('case'); }], ['Loading · Blackwater', () => { close(); H.loading?.('blackwater'); }]]],
     ['TOASTS', [['Evidence', () => H.toast('EVIDENCE ADDED: APPOINTMENT NOTE', '/evidence/ev_page.png')], ['Statement', () => H.toast('STATEMENT ADDED TO NOTEBOOK', '/ui/ui_icon_speech.png')], ['Settings saved', () => H.toast('SETTINGS SAVED', '/ui/ui_icon_tick.png')], ['Offline', () => H.toast('CONNECTION LOST', '/ui/ui_icon_warning.png')], ['Online', () => H.toast('CONNECTION RESTORED', '/ui/ui_icon_tick.png')], ['Save restored', () => H.toast('SAVE RESTORED', '/ui/ui_icon_load.png')], ['Update', () => H.toast('UPDATE AVAILABLE · RELOAD TO PLAY IT', '/ui/ui_icon_import.png')], ['Unavailable', () => H.toast('NOTHING TO DO HERE YET', '/ui/ui_icon_exclaim.png')], ['Door locked', () => H.toast('THIS WAY IS NOT OPEN YET', '/ui/ui_icon_padlock.png')], ["Rowan's request", () => H.toast('YOU NEED MORE EVIDENCE FIRST', '/ui/ui_icon_question.png')]]],
