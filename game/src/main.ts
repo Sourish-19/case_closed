@@ -36,7 +36,7 @@ const CAST = ['detective', 'rowan', 'alden', 'walter', 'clara', 'edgar'];
 // background people (the NPC kit): they stand beside exits that have no door drawn, so the way through reads; no dialogue, just solid
 const EXTRAS: Record<string, { who: string; pos: [number, number]; face: string }[]> = {
   corridor_and_entrance: [{ who: 'npc_warden_wolf', pos: [182, 302], face: 'left' }, { who: 'npc_clerk_beaver', pos: [612, 300], face: 'right' }],
-  library___main_hall: [{ who: 'npc_librarian_cat', pos: [324, 278], face: 'right' }],   // in front of the table, clear of it
+  library___main_hall: [{ who: 'npc_librarian_cat', pos: [272, 278], face: 'right' }],   // in front of the table, clear of it
   restricted_archive: [{ who: 'npc_janitor_raccoon', pos: [276, 258], face: 'right' }],
 };
 // background life. Routines loop: go = walk to a point (open floor, clear of doors), wait = stand facing a way for a while.
@@ -45,7 +45,7 @@ type LifeStep = { go?: [number, number]; wait?: number; face?: string };
 const ROUTINES: Record<string, LifeStep[]> = {
   npc_warden_wolf: [{ wait: 4000, face: 'left' }, { go: [240, 304] }, { wait: 3500, face: 'up' }, { wait: 1800, face: 'right' }, { go: [182, 302] }, { wait: 3000, face: 'right' }],
   npc_clerk_beaver: [{ wait: 3500, face: 'right' }, { wait: 2500, face: 'up' }, { go: [580, 300] }, { wait: 3200, face: 'left' }, { go: [612, 300] }, { wait: 2500, face: 'up' }],
-  npc_librarian_cat: [{ wait: 3000, face: 'right' }, { go: [254, 278] }, { wait: 4500, face: 'up' }, { wait: 1500, face: 'left' }, { go: [324, 278] }],
+  npc_librarian_cat: [{ wait: 3000, face: 'right' }, { go: [206, 278] }, { wait: 4500, face: 'up' }, { wait: 1500, face: 'left' }, { go: [272, 278] }],
   walter: [{ wait: 4000, face: 'left' }, { go: [430, 262] }, { wait: 4500, face: 'up' }, { go: [520, 258] }, { wait: 3000, face: 'up' }, { go: [480, 252] }, { wait: 3500, face: 'left' }],   // on duty: monitors, shift board, back to his post
   npc_janitor_raccoon: [{ wait: 3500, face: 'right' }, { go: [300, 238] }, { go: [300, 212] }, { wait: 3500, face: 'left' }, { wait: 2500, face: 'up' }, { go: [300, 238] }, { go: [276, 258] }],
 };
@@ -241,10 +241,14 @@ function requests() {
     label: q.q, fn: () => {
       if (!cond(q.need)) return say([['rowan', 'concerned', q.else ?? r.missing]], requests);
       const escort = (q.do ?? []).includes('set:annexAuthorized') && !S.flags.has('deathFound');
+      const interview = !!q.then && !S.flags.has('rowanInLibrary');   // "We'll speak with him together": the interview happens in the library
+      if (interview) return say([['rowan', 'neutral', q.say]], () => {
+        endTalk(); S.flags.add('rowanEscort'); S.flags.add('toLibrary'); scene?.startEscort(); scene?.walkToNext();
+      });
       say([['rowan', 'neutral', q.say], ...((q.then ?? []) as Line[])], () => {
         report(apply(q.do, 'rowan', q.say));
         if (!escort) return requests();
-        endTalk(); S.flags.add('rowanEscort'); scene?.startEscort(); scene?.walkToAnnex();   // "I'll accompany you": the two of them walk there together
+        endTalk(); S.flags.add('rowanEscort'); scene?.startEscort(); scene?.walkToNext();   // "I'll accompany you": the two of them walk there together
       });
     },
   }));
@@ -528,9 +532,22 @@ const inRect = (x: number, y: number, r: Rect, pad = 0) => x >= r[0] - pad && x 
 let scene: Room | null = null;
 
 // change room in-page: state is kept, the scene restarts with the new room
-// Rowan walks with the detective to the annex once he agrees to search it ('rowanEscort'): the two walk the route by themselves.
+// Rowan walks with the detective ('rowanEscort'): to the annex after "Search the annex", to the library after "Interview Alden"
+// ('toLibrary'). The two walk the route by themselves, room by room.
 const ROWAN_ANNEX: [number, number] = [300, 308];   // where Rowan stands in the annex after the discovery
-const ESCORT_ROUTE = ['corridor_and_entrance', 'restricted_archive', 'old_records_annex'];
+const ROWAN_LIBRARY: [number, number] = [426, 268];   // ...and in the library, beside Alden, after the interview (rest of the case)
+const ROUTE: Record<string, Record<string, string>> = {
+  old_records_annex: { corridor_and_entrance: 'restricted_archive', restricted_archive: 'old_records_annex' },
+  library___main_hall: { old_records_annex: 'restricted_archive', restricted_archive: 'corridor_and_entrance', corridor_and_entrance: 'library___main_hall', security_room: 'corridor_and_entrance', archivists_office: 'corridor_and_entrance' },
+};
+const escortGoal = () => (S.flags.has('toLibrary') ? 'library___main_hall' : 'old_records_annex');
+const nextRoom = () => ROUTE[escortGoal()][ROOM];
+// where the two stop in front of each door (room>next): just inside the doorway
+const DOOR_STOP: Record<string, [number, number]> = {
+  'corridor_and_entrance>restricted_archive': [520, 198], 'restricted_archive>old_records_annex': [375, 200],
+  'old_records_annex>restricted_archive': [375, 312], 'restricted_archive>corridor_and_entrance': [360, 254],
+  'corridor_and_entrance>library___main_hall': [450, 304], 'security_room>corridor_and_entrance': [600, 214], 'archivists_office>corridor_and_entrance': [700, 220],
+};
 let rowanInAnnex = false;                              // after the discovery he stays in the annex until the detective leaves it
 function travel(to: string, fromName: string | null) {
   if (ROOM === 'old_records_annex' && to !== ROOM) rowanInAnnex = false;
@@ -614,8 +631,11 @@ class Room extends Phaser.Scene {
 
     // characters from the story data; Rowan leaves the lobby only for the one-shot annex scene
     const npcList = ((roomInfo().npcs ?? []) as { who: string; pos: [number, number]; face: string }[])
-      .filter(n => n.who !== 'rowan' || (!S.flags.has('rowanEscort') && !rowanInAnnex));
-    if (ROOM === 'old_records_annex' && rowanInAnnex) npcList.push({ who: 'rowan', pos: ROWAN_ANNEX, face: 'left' });
+      .filter(n => n.who !== 'rowan' || (!S.flags.has('rowanEscort') && !rowanInAnnex && !S.flags.has('rowanInLibrary')));
+    if (!S.flags.has('rowanEscort')) {
+      if (ROOM === 'old_records_annex' && rowanInAnnex) npcList.push({ who: 'rowan', pos: ROWAN_ANNEX, face: 'left' });
+      if (ROOM === 'library___main_hall' && S.flags.has('rowanInLibrary')) npcList.push({ who: 'rowan', pos: ROWAN_LIBRARY, face: 'left' });
+    }
     this.lives = [];
     const person = (who: string, pos: [number, number], face: string) => {
       const sh = this.add.ellipse(pos[0], pos[1], 44, 12, 0x211c26, 0.38).setDepth(pos[1] - 1).setScale(CHAR / 2);
@@ -643,7 +663,7 @@ class Room extends Phaser.Scene {
     this.facing = String(sdir);
     this.fox = this.actor('detective', `idle_${sdir}`, this.spawn[0], this.spawn[1]);
     this.follower = undefined;
-    if (S.flags.has('rowanEscort')) { this.startEscort(); this.walkToAnnex(); }
+    if (S.flags.has('rowanEscort')) { this.startEscort(); if (ROOM === 'library___main_hall' && S.flags.has('toLibrary')) this.time.delayedCall(400, () => this.interview()); else this.walkToNext(); }
     const cam = this.cameras.main;
     cam.setZoom(Math.max(1, VW / W, VH / H)).setBounds(0, 0, W, H).setRoundPixels(true).startFollow(this.fox, true, 0.12, 0.12);
 
@@ -747,7 +767,7 @@ class Room extends Phaser.Scene {
   // and stops once he has caught up. Standing, he looks toward the next door on the way to the annex.
   follow(dt: number) {
     const f = this.follower; if (!f || !f.s.active) return;
-    if (this.pair) { f.s.setDepth(f.s.y).setScale(CHAR * this.depth(f.s.y)); f.sh.setPosition(f.s.x, f.s.y).setDepth(f.s.y - 1); f.n.x = f.s.x; f.n.y = f.s.y; return; }
+    if (this.pair || state.busy) { f.s.setDepth(f.s.y).setScale(CHAR * this.depth(f.s.y)); f.sh.setPosition(f.s.x, f.s.y).setDepth(f.s.y - 1); f.n.x = f.s.x; f.n.y = f.s.y; return; }
     const fox: [number, number] = [this.fox.x, this.fox.y], last = f.trail[f.trail.length - 1];
     if (!f.goal && (!last || Math.hypot(fox[0] - last[0], fox[1] - last[1]) > 10)) f.trail.push(fox);   // heading for his spot: stop copying the detective's steps
     const gap = Math.max(Math.abs(fox[0] - f.s.x) / 50, Math.abs(fox[1] - f.s.y) / 88);   // 1 = the sprites just touch (they are tall, so further back above/below)
@@ -768,7 +788,7 @@ class Room extends Phaser.Scene {
       }
       if (ux || uy) face = Math.abs(ux) * spd.vertical >= Math.abs(uy) * spd.side * 0.9 ? (ux < 0 ? 'left' : 'right') : (uy < 0 ? 'up' : 'down');
     } else {
-      const gate = this.room.doors.find(d => roomByName(d.to) === ESCORT_ROUTE[ESCORT_ROUTE.indexOf(ROOM) + 1]);
+      const gate = this.room.doors.find(d => roomByName(d.to) === nextRoom());
       if (gate) {
         const dx = gate.rect[0] + gate.rect[2] / 2 - f.s.x, dy = gate.rect[1] + gate.rect[3] / 2 - f.s.y;
         face = Math.abs(dx) > Math.abs(dy) * 1.5 ? (dx < 0 ? 'left' : 'right') : (dy < 0 ? 'up' : 'down');
@@ -786,36 +806,54 @@ class Room extends Phaser.Scene {
     f.n.x = f.s.x; f.n.y = f.s.y;
   }
   // after "Search the annex": the detective and Rowan walk to the next door on the route by themselves and go through
-  walkToAnnex() {
-    if (!S.flags.has('rowanEscort') || !this.fox?.active || !this.follower) return;
-    const next = ESCORT_ROUTE[ESCORT_ROUTE.indexOf(ROOM) + 1];
-    const door = this.room.doors.find(d => roomByName(d.to) === next); if (!door) return;
-    const gx = door.rect[0] + door.rect[2] / 2;
-    const gy = ({ corridor_and_entrance: 198, restricted_archive: 200 } as Record<string, number>)[ROOM] ?? door.rect[1] + door.rect[3] + 8;
-    const f = this.follower;
-    // they walk side by side, Rowan on whichever side he already stands, and both arrive at the door together
-    const side = f.s.x < this.fox.x ? -1 : 1;
-    const rt: [number, number] = [gx + side * 46, gy + 4];
-    if (!this.free(...rt)) rt[0] = gx - side * 46;
+  // both walk at once to their points, side by side, arriving together; then they stand facing `end`
+  pairWalk(ft: [number, number], rt: [number, number], end: string, done: () => void) {
+    const f = this.follower; if (!f) return done();
     const sp = this.chars.detective.walkSpeed1x, v = (sp.side + sp.vertical) / 2 * CHAR;   // px/s
-    const dist = Math.max(Math.hypot(gx - this.fox.x, gy - this.fox.y), Math.hypot(rt[0] - f.s.x, rt[1] - f.s.y));
-    const ms = Math.max(600, dist / v * 1000);
+    const dist = Math.max(Math.hypot(ft[0] - this.fox.x, ft[1] - this.fox.y), Math.hypot(rt[0] - f.s.x, rt[1] - f.s.y));
+    const ms = Math.max(500, dist / v * 1000);
     state.busy = true; $('prompt').classList.add('hidden');
-    const dir = (dx: number, dy: number) => (dy < -4 ? 'up' : Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : 'down');   // heading to the door: their backs to us
-    this.pair = true; this.facing = dir(gx - this.fox.x, gy - this.fox.y);
+    const dir = (dx: number, dy: number) => (dy < -4 ? 'up' : Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'left' : 'right') : 'down');   // heading away: their backs to us
     const play = (spr: Phaser.GameObjects.Sprite, c: string, anim: string) => {
       const a = this.chars[c].animations[anim];
       if (spr.anims.currentAnim?.key !== `${c}:${anim}`) spr.setTexture(`${c}:${anim}`).setOrigin(a.footAnchor[0] / a.frameWidth, a.footAnchor[1] / a.frameHeight).play(`${c}:${anim}`);
     };
+    this.pair = true; this.facing = dir(ft[0] - this.fox.x, ft[1] - this.fox.y);
     f.face = dir(rt[0] - f.s.x, rt[1] - f.s.y); play(f.s, 'rowan', `walk_${f.face}`);
-    this.tweens.add({ targets: this.fox, x: gx, y: gy, duration: ms, ease: 'Linear' });
+    this.tweens.add({ targets: this.fox, x: ft[0], y: ft[1], duration: ms, ease: 'Linear' });
     this.tweens.add({ targets: f.s, x: rt[0], y: rt[1], duration: ms, ease: 'Linear', onComplete: () => {
-      this.facing = 'up'; f.face = 'up'; play(f.s, 'rowan', 'idle_up'); f.trail = [];
-      this.time.delayedCall(350, () => {
-        this.pair = false; Audio.sfx('door_open', { vol: 0.8 }); state.busy = false;
-        travel(next, roomInfo().name.replace('’', "'"));
-      });
+      this.facing = end; f.face = end; play(f.s, 'rowan', `idle_${end}`); f.trail = [];
+      this.time.delayedCall(350, () => { this.pair = false; done(); });
     } });
+  }
+  // the next leg of an escort: walk to this room's door on the route and go through
+  walkToNext() {
+    if (!S.flags.has('rowanEscort') || !this.fox?.active || !this.follower) return;
+    const next = nextRoom(); if (!next) return;
+    const door = this.room.doors.find(d => roomByName(d.to) === next); if (!door) return;
+    const [gx, gy] = DOOR_STOP[`${ROOM}>${next}`] ?? [door.rect[0] + door.rect[2] / 2, door.rect[1] + door.rect[3] + 8];
+    const side = this.follower.s.x < this.fox.x ? -1 : 1;   // Rowan keeps to the side he is already on
+    const rt: [number, number] = [gx + side * 46, gy + 4];
+    if (!this.free(...rt)) rt[0] = gx - side * 46;
+    const end = gy > H - 40 ? 'down' : 'up';
+    this.pairWalk([gx, gy], rt, end, () => { Audio.sfx('door_open', { vol: 0.8 }); state.busy = false; travel(next, roomInfo().name.replace('’', "'")); });
+  }
+  // "Interview Alden": the two walk up to Alden in the library and he answers there (the request's lines, from the script)
+  interview() {
+    if (!this.follower) return;
+    const q = (STORY.characters.rowan.requests as any[]).find(r => r.then);
+    const alden = this.lives.find(l => l.who === 'alden');
+    this.pairWalk([336, 268], [ROWAN_LIBRARY[0], ROWAN_LIBRARY[1]], 'up', () => {
+      if (alden) { alden.face = 'down'; alden.glance = 99; }
+      say(q.then as Line[], () => {
+        report(apply(q.do, 'rowan', q.say));
+        S.flags.delete('rowanEscort'); S.flags.delete('toLibrary'); S.flags.add('rowanInLibrary');
+        const f = this.follower; this.follower = undefined;
+        if (f) { this.npcs = this.npcs.filter(n => n !== f.n); f.n = { who: 'rowan', x: f.s.x, y: f.s.y }; this.npcs.push(f.n);   // he stays here for the rest of the case
+          this.lives.push({ who: 'rowan', s: f.s, sh: f.sh, n: f.n, face: 'up', base: 'left', i: 0, t: 0, glance: 3, walking: false }); }
+        if (alden) alden.glance = 6;
+      });
+    });
   }
   // background life: routines for the background people, glances for the suspects; everyone turns to the detective close by
   live(dt: number) {
@@ -866,8 +904,8 @@ class Room extends Phaser.Scene {
     const f = this.follower; this.follower = undefined;
     if (f) { f.s.destroy(); f.sh.destroy(); this.npcs = this.npcs.filter(n => n !== f.n); }
     const [x, y] = ROWAN_ANNEX;
-    this.add.ellipse(x, y, 44, 12, 0x211c26, 0.38).setDepth(y - 1).setScale(CHAR / 2);
-    this.actor('rowan', 'idle_left', x, y);
+    this.add.ellipse(x, y, 44, 12, 0x211c26, 0.38).setDepth(y - 1).setScale(CHAR / 2).setName('rowan');
+    this.actor('rowan', 'idle_left', x, y).setName('rowan');
     this.npcs.push({ who: 'rowan', x, y });
   }
 
@@ -1111,7 +1149,8 @@ let jumped = false;
 function devJump() {
   if (jumped || !DEV || !URL_ROOM) return; jumped = true;
   resetCase(); S.phase = 'investigation'; Menus.close(); state.busy = false;
-  if (Q.has('annex')) { S.evidence.add(KEY_OF.E13); S.evidence.add(KEY_OF.E07); }   // &annex: Rowan's "Search the annex" is ready to ask
+  if (Q.has('annex')) { S.evidence.add(KEY_OF.E13); S.evidence.add(KEY_OF.E07); }
+  if (Q.has('interview')) { S.evidence.add(KEY_OF.E20); S.evidence.add(KEY_OF.E21); }   // &interview (with &dead): Rowan's "Interview Alden" is ready to ask   // &annex: Rowan's "Search the annex" is ready to ask
   if (Q.has('dead')) { S.flags.add('annexAuthorized'); S.flags.add('deathFound'); S.phase = 'death'; rowanInAnnex = true; if (ROOM === 'old_records_annex') travel(ROOM, null); }   // &dead: after the annex discovery
   (document.querySelector('#game canvas') as HTMLElement | null)?.focus();
 }
