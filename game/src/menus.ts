@@ -392,13 +392,19 @@ export function settings(back: () => void) {
 function alignSettings(panel: HTMLElement) {
   const fitRows = () => {
     const ic = panel.querySelector('.msgrid .kicon'); if (!ic || !panel.isConnected) return;
-    const left = ic.getBoundingClientRect().left;
-    panel.querySelectorAll<HTMLElement>('.kslider, .mpips').forEach(c => {
-      const want = c.parentElement!.getBoundingClientRect().right - left;
-      c.style.width = `${Math.round(want)}px`;
-      const off = c.getBoundingClientRect().left - left;           // borders / box model: correct by what was actually drawn
-      if (Math.abs(off) > 0.5) c.style.width = `${Math.round(want + off)}px`;
-    });
+    // the panel can size itself to these rows (in game, with no account row), so one row's width moves the edge
+    // the next row measures from: repeat until every row starts exactly at the icon column
+    for (let pass = 0; pass < 4; pass++) {
+      let moved = false;
+      const left = ic.getBoundingClientRect().left;
+      panel.querySelectorAll<HTMLElement>('.kslider, .mpips').forEach(c => {
+        const off = c.getBoundingClientRect().left - left;
+        if (Math.abs(off) <= 0.5 && c.style.width) return;
+        const w = c.style.width ? parseFloat(c.style.width) + off : c.parentElement!.getBoundingClientRect().right - left;
+        c.style.width = `${Math.round(w)}px`; moved = true;
+      });
+      if (!moved) break;
+    }
     snapPixels(panel);
   };
   requestAnimationFrame(fitRows);
