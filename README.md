@@ -165,7 +165,7 @@ npm run dev          # http://localhost:5173
 - `/?touch`: forces the touch controls on a desktop.
 - `/?state=rotate` or `/?state=small`: previews the device notices.
 
-**Publishing.** The live game is hosted free on Cloudflare Pages at [playcaseclosed.pages.dev](https://playcaseclosed.pages.dev): build, then `npx wrangler pages deploy dist --project-name playcaseclosed --branch main` from `game/`. Google sign-in and bug reports use Firebase (Auth and Firestore); see [`game/DEPLOY.md`](game/DEPLOY.md). `game/firebase.config.json` holds the public web config. It's safe to commit, because access is controlled by [`game/firestore.rules`](game/firestore.rules).
+**Publishing.** The live game is hosted free on Cloudflare Pages at [playcaseclosed.pages.dev](https://playcaseclosed.pages.dev): every push to `main` that changes `game/`, `assets/` or `script/` builds and publishes it automatically ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)). To publish by hand, build, then `npx wrangler pages deploy dist --project-name playcaseclosed --branch main` from `game/`. Google sign-in and bug reports use Firebase (Auth and Firestore); see [`game/DEPLOY.md`](game/DEPLOY.md). `game/firebase.config.json` holds the public web config. It's safe to commit, because access is controlled by [`game/firestore.rules`](game/firestore.rules).
 
 <br>
 
