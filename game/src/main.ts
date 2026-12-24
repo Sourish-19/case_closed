@@ -1152,6 +1152,11 @@ function devJump() {
   if (Q.has('annex')) { S.evidence.add(KEY_OF.E13); S.evidence.add(KEY_OF.E07); }
   if (Q.has('interview')) { S.evidence.add(KEY_OF.E20); S.evidence.add(KEY_OF.E21); }   // &interview (with &dead): Rowan's "Interview Alden" is ready to ask   // &annex: Rowan's "Search the annex" is ready to ask
   if (Q.has('dead')) { S.flags.add('annexAuthorized'); S.flags.add('deathFound'); S.phase = 'death'; rowanInAnnex = true; if (ROOM === 'old_records_annex') travel(ROOM, null); }   // &dead: after the annex discovery
+  if (Q.has('prologue')) {                          // &prologue: play the Blackwater backstory (after a click: browsers only allow sound after one)
+    state.busy = true; toast('CLICK OR PRESS ANY KEY TO PLAY THE BACKSTORY', '/ui/ui_icon_exclaim.png');
+    const go = () => { removeEventListener('pointerdown', go); removeEventListener('keydown', go); setTimeout(() => prologue(() => { state.busy = false; }), 60); };
+    addEventListener('pointerdown', go); addEventListener('keydown', go);
+  }
   (document.querySelector('#game canvas') as HTMLElement | null)?.focus();
 }
 const bootTick = () => { Loading.set(bootArt * 0.6 + bootRoom * 0.4); if (bootArt >= 1 && bootRoom >= 1) { Loading.hide(); setTimeout(prefetchArt, 1500); setTimeout(devJump, 300); } };

@@ -12,7 +12,7 @@ A fox detective explores Ashford University at night, questions animal character
 
 ## The truth in one paragraph
 
-Thirty-seven years ago, diverted public funds and neglected flood defences contributed to the Blackwater disaster. Thomas, a maintenance supervisor, signed a false safety report under pressure but genuinely rescued people during the flood. Alden knowingly helped conceal the truth and built his career on the cover-up. Thomas’s son Walter asks archivist Elias to investigate. Elias and Clara discover a manuscript, but Elias tries to take sole credit. Alden confines Elias to delay his meeting with journalist Edgar. Separately, Walter removes page thirteen to protect his father’s legacy. Neither knows about the other’s act.
+Thirty-seven years ago, diverted public funds and neglected flood defences contributed to the Blackwater disaster. Thomas, a maintenance supervisor, signed a false safety report under pressure but genuinely rescued people during the flood, dying on his last trip out (revised 2026-12-24). Alden knowingly helped conceal the truth and built his career on the cover-up. Thomas’s son Walter asks archivist Elias to investigate. Elias and Clara discover a manuscript, but Elias tries to take sole credit. Alden confines Elias to delay his meeting with journalist Edgar. Separately, Walter removes page thirteen to protect his father’s legacy. Neither knows about the other’s act.
 
 ## Reading guide
 
@@ -28,7 +28,7 @@ What really happens
 
 37 years ago
 
-Flood; Thomas signs false report before disaster and later rescues residents. Alden helps conceal misconduct.
+Flood; Thomas signs false report before disaster, rescues residents and dies in the flood. Alden helps conceal misconduct.
 
 3 weeks earlier
 

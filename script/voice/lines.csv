@@ -9,8 +9,9 @@ detective_7ae17550.ogg,detective,sad,"By dawn, Blackwater was underwater.",Backs
 detective_48080b2f.ogg,detective,sad,Streets became channels. Homes went dark one window at a time.,Backstory IV · The flood
 detective_5f980947.ogg,detective,surprised,"Through the worst of it, one man kept going back into the water.",Backstory V · Thomas's rescue
 detective_73ffba09.ogg,detective,determined,"Thomas — a neighbour, a father — rowed family after family to the bridge steps.",Backstory V · Thomas's rescue
+detective_0103e3c6.ogg,detective,sad,"On his last trip out, the river kept him.",Backstory V · Thomas's rescue
 detective_bf8e8703.ogg,detective,sad,"When the water finally drew back, Blackwater counted what was left.",Backstory VI · The aftermath
-detective_aa415aac.ogg,detective,neutral,"And beside Thomas, through all of it, stood his young son, Walter.",Backstory VI · The aftermath
+detective_efa8d783.ogg,detective,sad,"Thomas never came home. His family kept his good name, and lost everything else.",Backstory VI · The aftermath
 detective_6d3cd07e.ogg,detective,think,The papers called it a record storm. The inquiry agreed.,Backstory VII · The official history
 detective_ce3825b8.ogg,detective,doubtful,"Five years later, a university rose where the old district had stood.",Backstory VII · The official history
 detective_9a876a98.ogg,detective,resolute,Ashford University. Thirty-seven years later.,Backstory VIII · Present day
@@ -28,7 +29,7 @@ detective_5658be1f.ogg,detective,concerned,His coat and bag are still here.,Arch
 detective_dba8a374.ogg,detective,think,Stopped at an unknown time. No reliable timestamp.,Archivist office: clock
 detective_2b964463.ogg,detective,neutral,Rain blurs the courtyard.,Library: Window
 detective_71126e96.ogg,detective,neutral,"Local histories, most untouched.",Library: Bookshelf
-detective_db23e353.ogg,detective,neutral,Thomas receiving a rescue medal. Walter stands beside him as a child.,Security Room: Photograph
+detective_9492ae4d.ogg,detective,neutral,"Thomas’s rescue medal, awarded after the flood. Walter holds it, still a child.",Security Room: Photograph
 detective_80ec8fe3.ogg,detective,neutral,Active corridor camera feeds. No camera covers the old annex.,Security Room: Monitor
 detective_e5016a2a.ogg,detective,neutral,Walter: 16:00–00:00.,Security Room: Shift board
 detective_7ea2aff1.ogg,detective,think,Catalogue reference required. Rowan can arrange access.,Restricted Archive: Historical storage cabinet
@@ -72,8 +73,8 @@ walter_4c619253.ogg,walter,concerned,I would prefer Rowan present.,WALTER: guard
 walter_9c86849c.ogg,walter,neutral,Clara came looking at eight. We opened his office together.,WALTER: When was he missing?
 walter_dbf7314e.ogg,walter,neutral,I opened it for the search. That’s all I remember.,WALTER: Who entered his office?
 walter_f4136e97.ogg,walter,neutral,Clara told him he’d regret what he’d done. Around twenty to six.,WALTER: Any arguments?
-walter_65118fa7.ogg,walter,neutral,Thomas saved people in the flood. We lost our home anyway.,WALTER: Your father?
-walter_8b7e578d.ogg,walter,neutral,I found a letter after Dad died. Elias agreed to look into it.,WALTER: Why investigate Blackwater?
+walter_2d35a14d.ogg,walter,neutral,Thomas saved people in the flood. It cost him his life. We lost our home anyway.,WALTER: Your father?
+walter_f9fef63c.ogg,walter,neutral,"I found an old letter from Dad, kept all these years. Elias agreed to look into it.",WALTER: Why investigate Blackwater?
 walter_9db432c3.ogg,walter,neutral,You don’t know what you’re talking about.,WALTER: Accuse without proof
 detective_4f6fa866.ogg,detective,neutral,"I’m asking about the page, not judging your father.",WALTER: Reassure
 walter_7e349296.ogg,walter,neutral,No. I was on duty. I can only tell you about the office.,WALTER: Did you see Alden?

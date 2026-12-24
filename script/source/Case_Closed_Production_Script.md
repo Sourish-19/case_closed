@@ -18,11 +18,11 @@ This edition supersedes the earlier rescue version. Elias dies during an uninten
 
 # 02 / The hidden truth
 
-Thirty-seven years ago, flood defences failed at Blackwater after public maintenance money was diverted. Thomas, a municipal supervisor, signed a misleading safety report under pressure to protect his livelihood. He later rescued residents, including strangers, but his own family lost their home. His public medal did not make them wealthy. His son Walter now works security at the university built partly on redeveloped land.
+Thirty-seven years ago, flood defences failed at Blackwater after public maintenance money was diverted. Thomas, a municipal supervisor, signed a misleading safety report under pressure to protect his livelihood. During the flood he rescued residents, including strangers, and died on his last trip out (revised 2026-12-24). His medal was awarded after his death; his family kept a good name but lost their home and stayed poor. His son Walter now works security at the university built partly on redeveloped land.
 
 Alden knowingly helped produce the misleading historical account and built his career on it, receiving foundation support. No second scandal is needed. A municipal clerk wrote thirteen pages documenting the original records. Page thirteen links an obsolete catalogue number to the surviving ledger. The ledger was miscatalogued after a municipal transfer; it was not deliberately hidden by a new villain.
 
-Walter finds Thomas’s letter after his death and asks Elias to investigate. Clara performs much of the research. Elias promises joint credit but privately signs a sole-author agreement. His genuine ambition becomes selfishness. Edgar, dismissed from a newspaper after investigating the foundation, arranges to publish the findings independently. He uses his real name at the preview but does not advertise his profession; he fears losing access and exposing sources.
+Walter, who kept an old letter from his father all these years, brings it to Elias and asks him to investigate. Clara performs much of the research. Elias promises joint credit but privately signs a sole-author agreement. His genuine ambition becomes selfishness. Edgar, dismissed from a newspaper after investigating the foundation, arranges to publish the findings independently. He uses his real name at the preview but does not advertise his profession; he fears losing access and exposing sources.
 
 The university is preparing a Blackwater exhibition for tomorrow morning. Alden learns of the research through an access request and of the planned publication through Elias himself. He confronts Elias; the encounter ends in a fatal fall during a struggle. Alden knows he was involved, is frightened, and initially denies the later meeting. He does not know about the page theft. Walter removes page thirteen after learning about Thomas’s signature, intending to keep it private, not destroy it.
 
@@ -284,7 +284,7 @@ Granted by Walter when asked about his father or by Rowan follow-up. “Son, I s
 
 Photograph
 
-“Thomas receiving a rescue medal. Walter stands beside him as a child.” Context; unlocks father topic.
+“Thomas’s rescue medal, awarded after the flood. Walter holds it, still a child.” Context; unlocks father topic.
 
 Monitor
 
@@ -456,11 +456,11 @@ Any arguments?
 
 Your father? (photo or E11)
 
-“Thomas saved people in the flood. We lost our home anyway.”
+“Thomas saved people in the flood. It cost him his life. We lost our home anyway.”
 
 Why investigate Blackwater?
 
-“I found a letter after Dad died. Elias agreed to look into it.” Grant E11.
+“I found an old letter from Dad, kept all these years. Elias agreed to look into it.” Grant E11.
 
 Present E10
 

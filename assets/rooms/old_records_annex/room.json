@@ -226,9 +226,9 @@
    "name": "elias_dead",
    "file": "props/elias_dead.png",
    "x": 146,
-   "y": 214,
-   "w": 90,
-   "h": 82,
+   "y": 222,
+   "w": 100,
+   "h": 74,
    "depth": 250,
    "block": [
     146,

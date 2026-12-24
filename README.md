@@ -16,7 +16,7 @@
   <img alt="Phaser 4" src="https://img.shields.io/badge/Phaser-4-3b2a24?style=flat-square">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3b2a24?style=flat-square">
   <img alt="Vite" src="https://img.shields.io/badge/Vite-7-3b2a24?style=flat-square">
-  <img alt="Voiced" src="https://img.shields.io/badge/voiced%20lines-136-2f5b3a?style=flat-square">
+  <img alt="Voiced" src="https://img.shields.io/badge/voiced%20lines-137-2f5b3a?style=flat-square">
 </p>
 
 <p align="center">
@@ -82,7 +82,7 @@ Plus the night staff (the warden, the clerk, the librarian and the janitor), eac
 - **A notebook that keeps up.** Evidence, notes, suspects, timeline and locations, with page-turn animations and a page listing every suspect you've met.
 - **A final theory, not a multiple-choice guess.** Answer six questions, then cite the evidence that proves each claim. Only what you actually found counts.
 - **Three endings and an epilogue.** Each ending has its own wax seal, stamped onto the end screen beside your case file. How you treated people during the case changes who speaks at the end.
-- **Fully voiced.** All 136 lines are spoken, with the music dipping under every line.
+- **Fully voiced.** All 137 lines are spoken, with the music dipping under every line.
 - **An animated prologue.** Eight narrated scenes of Blackwater before, during and after the flood.
 - **Made for everyone.**
   - Subtitles, text speed, reduced motion and large text.
