@@ -206,12 +206,21 @@
  "props": [
   {
    "name": "table",
-   "file": "props/table.png",
+   "file": "props/table_main.png",
    "x": 228,
    "y": 140,
-   "w": 334,
+   "w": 296,
    "h": 164,
    "depth": 304
+  },
+  {
+   "name": "table_chair_right",
+   "file": "props/table_chair_right.png",
+   "x": 524,
+   "y": 140,
+   "w": 38,
+   "h": 164,
+   "depth": 194
   },
   {
    "name": "boxes",

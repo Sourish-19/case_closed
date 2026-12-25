@@ -35,7 +35,7 @@ const CHAR = 2;                                               // character scale
 const CAST = ['detective', 'rowan', 'alden', 'walter', 'clara', 'edgar'];
 // background people (the NPC kit): they stand beside exits that have no door drawn, so the way through reads; no dialogue, just solid
 const EXTRAS: Record<string, { who: string; pos: [number, number]; face: string }[]> = {
-  corridor_and_entrance: [{ who: 'npc_warden_wolf', pos: [182, 302], face: 'left' }, { who: 'npc_clerk_beaver', pos: [612, 300], face: 'right' }],
+  corridor_and_entrance: [{ who: 'npc_warden_wolf', pos: [164, 308], face: 'right' }, { who: 'npc_clerk_beaver', pos: [612, 300], face: 'right' }],
   library___main_hall: [{ who: 'npc_librarian_cat', pos: [272, 278], face: 'right' }],   // in front of the table, clear of it
   restricted_archive: [{ who: 'npc_janitor_raccoon', pos: [276, 258], face: 'right' }],
 };
@@ -43,7 +43,7 @@ const EXTRAS: Record<string, { who: string; pos: [number, number]; face: string 
 // Suspects stay on their authored spots (story framework: no daily schedules); they only glance around and turn to the detective.
 type LifeStep = { go?: [number, number]; wait?: number; face?: string };
 const ROUTINES: Record<string, LifeStep[]> = {
-  npc_warden_wolf: [{ wait: 4000, face: 'left' }, { go: [240, 304] }, { wait: 3500, face: 'up' }, { wait: 1800, face: 'right' }, { go: [182, 302] }, { wait: 3000, face: 'right' }],
+  npc_warden_wolf: [{ wait: 4000, face: 'right' }, { wait: 2500, face: 'left' }, { wait: 3000, face: 'right' }, { wait: 2000, face: 'up' }],   // guards the Security Room door: stays put, looks around
   npc_clerk_beaver: [{ wait: 3500, face: 'right' }, { wait: 2500, face: 'up' }, { go: [580, 300] }, { wait: 3200, face: 'left' }, { go: [612, 300] }, { wait: 2500, face: 'up' }],
   npc_librarian_cat: [{ wait: 3000, face: 'right' }, { go: [206, 278] }, { wait: 4500, face: 'up' }, { wait: 1500, face: 'left' }, { go: [272, 278] }],
   walter: [{ wait: 4000, face: 'left' }, { go: [430, 262] }, { wait: 4500, face: 'up' }, { go: [520, 258] }, { wait: 3000, face: 'up' }, { go: [480, 252] }, { wait: 3500, face: 'left' }],   // on duty: monitors, shift board, back to his post
@@ -54,7 +54,7 @@ document.documentElement.style.setProperty('--rw', String(VW)); document.documen
 type Rect = [number, number, number, number];
 type RoomData = {
   furniture?: number[][];                // [x, y, w, h, flag]: 1 = stand just behind (low table), 2 = has an overlay sprite (walk behind it)
-  props?: { name: string; file: string; x: number; y: number; w: number; h: number; depth: number; if?: string; block?: Rect }[];   // if: story condition to show it; block: floor it covers
+  props?: { name: string; file: string; x: number; y: number; w: number; h: number; depth: number; if?: string; block?: Rect; over?: number }[];   // if: story condition to show it; block: floor it covers
   depthScale?: [number, number, number, number];
   size?: [number, number]; walkable: [number, number][]; collision: Rect[];
   occluders: { rect: Rect; depth: number }[]; doors: { to: string; rect: Rect }[];
@@ -95,9 +95,10 @@ function toast(msg: string, icon?: string) {   // notification: optional kit ico
 // ---- dialogue: speaker portrait + name plate + typed text
 const speaker = (who: string) => STORY.extras?.[who] ? { name: STORY.extras[who].name, portrait: who } : who === 'detective' ? { name: 'THE DETECTIVE', portrait: 'fox' } : { name: STORY.characters[who]?.name ?? who.toUpperCase(), portrait: STORY.characters[who]?.portrait ?? who };
 let typeRate = 1, typeWho = 'detective', voiced = false;
-let dlgQueue: Line[] = [], dlgDone: (() => void) | null = null, typing = 0, full = '', shown = 0;
+let dlgQueue: Line[] = [], dlgDone: (() => void) | null = null, typing = 0, full = '', shown = 0, lineNo = 0;
 function say(lines: Line[], done?: () => void) {
   dlgQueue = lines.filter(l => l[2]); dlgDone = done ?? null; state.busy = true;
+  for (const l of dlgQueue) Audio.preloadVoice(take(l[0], l[2]));   // the whole conversation's voices start loading now
   if (!dlgQueue.length) { const f = dlgDone; dlgDone = null; f ? f() : (state.busy = false); return; }
   $('choices').classList.add('hidden'); $('dlg').classList.remove('hidden'); nextLine();
 }
@@ -109,8 +110,12 @@ function nextLine() {
   $('dlg').querySelector('.plate')!.textContent = sp.name;
   noteUnlisted(l[0], l[2]);
   Menus.snapPixels($('dlg'));
-  typeWho = l[0]; Audio.stopVoice(); const url = take(l[0], l[2]); voiced = !!url; if (url) Audio.voice(url);   // recorded take if one exists
-  full = l[2]; shown = 0; typing = 1; typeRate = ({ rowan: 0.85, alden: 0.8, walter: 0.9, clara: 1.15, edgar: 1.0 } as Record<string, number>)[l[0]] ?? 1.05;
+  typeWho = l[0]; Audio.stopVoice(); const url = take(l[0], l[2]); voiced = !!url;
+  full = l[2]; shown = 0; $('dlg').querySelector('p')!.textContent = '';
+  // the text types along with the voice: it waits for the recording to actually start (never longer than a moment)
+  const line = ++lineNo, start = () => { if (line === lineNo && !typing && shown === 0) typing = 1; };
+  typing = 0;
+  if (url) { Audio.voice(url, undefined, start); setTimeout(start, 2000); } else start(); typeRate = ({ rowan: 0.85, alden: 0.8, walter: 0.9, clara: 1.15, edgar: 1.0 } as Record<string, number>)[l[0]] ?? 1.05;
   ($('dlg').querySelector('.next') as HTMLElement).style.visibility = 'hidden';
 }
 function tickType() {
@@ -121,8 +126,16 @@ function tickType() {
   $('dlg').querySelector('p')!.textContent = full.slice(0, shown);
   if (shown >= full.length) { typing = 0; ($('dlg').querySelector('.next') as HTMLElement).style.visibility = 'visible'; }
 }
+// Esc in a conversation opens the pause screen over it: the line in progress is shown in full and its voice stops;
+// RESUME returns to the same conversation (the detective stays held while it is open)
+function escDialogue() {
+  if (!$('prologue').classList.contains('hidden') || !$('cover').classList.contains('hidden')) return;   // backstory / phone call: their own Esc
+  Audio.stopVoice();
+  if (typing || shown < full.length) { typing = 1; shown = full.length; tickType(); }
+  state.busy = true; Menus.pause();
+}
 function advanceDialogue() {
-  if (typing) { shown = full.length; tickType(); return; }
+  if (typing || shown < full.length) { typing = 1; shown = full.length; tickType(); return; }
   nextLine();
 }
 
@@ -269,11 +282,17 @@ function prologue(done: () => void) {
   // cover the screen in the same moment the menu closes, so the room behind never flashes through
   const pbox = $('prologue'), pcv = pbox.querySelector('canvas') as HTMLCanvasElement, pg = pcv.getContext('2d')!;
   pg.fillStyle = '#0d0a10'; pg.fillRect(0, 0, pcv.width, pcv.height); (pbox.querySelector('.pribbon') as HTMLElement).textContent = '';
+  // size the frame before it can be seen (its CSS scale comes from --pc), and keep it hidden until a scene is drawn
+  const fitP = () => document.documentElement.style.setProperty('--pc', String(Math.max(1, Math.floor(Math.min((innerWidth - 24) / 512, (innerHeight - 24) / 302) * 4) / 4)));
+  fitP(); pbox.classList.add('loading');
   pbox.classList.remove('hidden'); state.busy = true;
   if (!(prologue as any).ready) {                     // first time: load the eight scenes with the loading bar
     const ids = P.flatMap(s => s.ambient ? [s.id, s.ambient] : [s.id]);
     Loading.show('LOADING THE BACKSTORY', 'blackwater');
-    return Loading.images(ids.flatMap(id => [`/cinematics/prologue/${id}/base.png`, `/cinematics/prologue/${id}/fx_sheet.png`]), Loading.set)
+    const pics = ids.flatMap(id => [`/cinematics/prologue/${id}/base.png`, `/cinematics/prologue/${id}/fx_sheet.png`]);
+    const voices = [...new Set(P.flatMap(s => s.lines.map(l => take(l[0], l[2])).filter(Boolean) as string[]))];   // its narration loads with it
+    let picP = 0, vDone = 0; const step = () => Loading.set((picP * pics.length + vDone) / (pics.length + voices.length));
+    return Promise.all([Loading.images(pics, p => { picP = p; step(); }), ...voices.map(u => Audio.voiceReady(u).then(() => { vDone++; step(); }))])
       .then(() => { (prologue as any).ready = true; Loading.hide(); setTimeout(() => prologue(done), 360); });
   }
   const box = $('prologue'), frame = box.querySelector('.pframe') as HTMLElement, cv = box.querySelector('canvas') as HTMLCanvasElement;
@@ -286,12 +305,11 @@ function prologue(done: () => void) {
     return r;
   })();
   for (const s of P) { get(s.id); if (s.ambient) get(s.ambient); }
-  const fitP = () => document.documentElement.style.setProperty('--pc', String(Math.max(1, Math.floor(Math.min((innerWidth - 24) / 512, (innerHeight - 24) / 302) * 4) / 4)));
-  fitP(); addEventListener('resize', fitP);
+  addEventListener('resize', fitP);
   let cur = P[0].id, f = 0, live = true;
   const tick = setInterval(() => {                     // 12 fps: base once, effect frame over it
     const r = res[cur]; if (!r?.b.complete || !r.a) return;
-    g.drawImage(r.b, 0, 0);
+    g.drawImage(r.b, 0, 0); box.classList.remove('loading');   // first drawn frame: show the frame
     const a = r.a, n = a.frames, k = settings.reducedMotion ? 0 : a.loop ? f % n : Math.min(f, n - 1);
     if (r.f.complete) g.drawImage(r.f, (k % a.columns) * 480, Math.floor(k / a.columns) * 270, 480, 270, 0, 0, 480, 270);
     const s = P.find(x => x.id === cur); if (s?.ambient && !a.loop && f >= n) { cur = s.ambient; f = 0; return; }
@@ -623,7 +641,7 @@ class Room extends Phaser.Scene {
     for (const p of this.room.props ?? []) {
       const img = this.add.image(p.x, p.y, `prop:${ROOM}:${p.name}`).setOrigin(0).setScale(SCALE).setDepth(p.depth);
       if (p.if) img.setVisible(cond(p.if));            // shown only once a story condition holds
-      if (p.if || p.block) this.condProps.push({ p, img });   // block: solid floor (Elias's body)
+      if (p.if || p.block || p.over) this.condProps.push({ p, img });   // block: solid floor (Elias's body)
     }
     for (const [c, d] of Object.entries(this.chars))
       for (const [name, a] of Object.entries(d.animations))
@@ -669,7 +687,7 @@ class Room extends Phaser.Scene {
 
     const kb = this.input.keyboard!;
     for (const ev of ['E', 'SPACE', 'ENTER', 'N', 'TAB', 'ESC']) kb.removeAllListeners('keydown-' + ev);   // the scene restarts per room: no duplicate handlers
-    this.keys = kb.addKeys('UP,DOWN,LEFT,RIGHT,W,A,S,D,E,SPACE,ENTER,N,ESC') as any;
+    this.keys = kb.addKeys('UP,DOWN,LEFT,RIGHT,W,A,S,D,E,SPACE,ENTER,N,ESC,SHIFT') as any;
     kb.on('keydown-E', () => this.interact());
     kb.on('keydown-SPACE', () => this.interact());
     kb.on('keydown-ENTER', () => this.interact());
@@ -681,7 +699,8 @@ class Room extends Phaser.Scene {
       if (!$('present').classList.contains('hidden')) return ($('bPresentCancel') as HTMLButtonElement).click();
       const open = ['inspect', 'notebook'].some(id => !$(id).classList.contains('hidden'));
       if (open) { closeInspect(); if (!$('notebook').classList.contains('hidden')) shutNotebook(); }
-      else if ($('dlg').classList.contains('hidden')) { state.busy = true; Menus.pause(); }
+      else if (!$('dlg').classList.contains('hidden')) escDialogue();   // in a conversation: pause over it
+      else { state.busy = true; Menus.pause(); }
     });
     this.time.addEvent({ delay: 33, loop: true, callback: tickType });
 
@@ -979,9 +998,10 @@ class Room extends Phaser.Scene {
       if (k.UP.isDown || k.W.isDown || touchDir.up) vy = -1; else if (k.DOWN.isDown || k.S.isDown || touchDir.down) vy = 1;
     }
     const spd = this.chars.detective.walkSpeed1x;
+    const run = !!(vx || vy) && this.keys.SHIFT.isDown, pace = run ? 1.7 : 1;   // hold Shift to walk faster
     if (vx || vy) {
       const k = this.depth(this.fox.y);
-      const sx = vx * spd.side * CHAR * k * dt, sy = vy * spd.vertical * CHAR * k * dt;
+      const sx = vx * spd.side * CHAR * k * dt * pace, sy = vy * spd.vertical * CHAR * k * dt * pace;
       const nx = this.fox.x + sx, ny = this.fox.y + sy, fx = this.fox.x, fy = this.fox.y;
       if (this.free(nx, ny)) this.fox.setPosition(nx, ny);
       else if (sx && this.free(nx, fy)) this.fox.x = nx;
@@ -992,6 +1012,10 @@ class Room extends Phaser.Scene {
           if (sx && !sy) {
             if (this.free(nx, fy - k)) { this.fox.y -= Math.min(step, k); break; }
             if (this.free(nx, fy + k)) { this.fox.y += Math.min(step, k); break; }
+          }
+          if (sy && !sx) {                             // walking up/down against a corner: edge sideways round it
+            if (this.free(fx + k, ny)) { this.fox.x += Math.min(step, k); break; }
+            if (this.free(fx - k, ny)) { this.fox.x -= Math.min(step, k); break; }
           }
         }
       }
@@ -1005,9 +1029,13 @@ class Room extends Phaser.Scene {
       const a = this.chars.detective.animations[want.split(':')[1]];
       this.fox.setTexture(want).setOrigin(a.footAnchor[0] / a.frameWidth, a.footAnchor[1] / a.frameHeight).play(want);
     }
+    this.fox.anims.timeScale = run ? 1.6 : 1;          // the walk cycle keeps up with the faster pace
     this.fox.setDepth(this.fox.y).setScale(CHAR * this.depth(this.fox.y));
     const hw = 9 * CHAR * this.depth(this.fox.y);
-    for (const { p, img } of this.condProps) if (p.if && img.visible !== cond(p.if)) img.setVisible(cond(p.if));
+    for (const { p, img } of this.condProps) {
+      if (p.if && img.visible !== cond(p.if)) img.setVisible(cond(p.if));
+      if (p.over !== undefined) img.setDepth(this.fox.y < p.over ? this.fox.y + 0.5 : p.depth);   // behind it: drawn over the detective; otherwise under
+    }
     for (const { o, img } of this.occ)
       img.setVisible(this.fox.y < o.depth && this.fox.x + hw > o.rect[0] && this.fox.x - hw < o.rect[0] + o.rect[2]);
     this.foxShadow.setPosition(this.fox.x, this.fox.y).setDepth(this.fox.y - 1).setScale(CHAR / 2 * this.depth(this.fox.y));
@@ -1043,7 +1071,7 @@ class Room extends Phaser.Scene {
     if (best) {                                          // ...unless someone is standing right beside you and nearer than the doorway's middle
       const dd = this.room.doors[(best as { idx: number }).idx].rect, door = Math.hypot(x - (dd[0] + dd[2] / 2), y - (dd[1] + dd[3] / 2));
       const p = this.npcs.map(n => ({ n, d: Math.hypot(x - n.x, y - n.y) })).sort((a, b) => a.d - b.d)[0];
-      if (p && p.d < 44 && p.d < door) best = null;
+      if (p && p.d < 30 && p.d < door) best = null;   // only someone right beside you beats the doorway (the warden guards the security door)
     }
     if (!best) for (const n of this.npcs) {               // nearest person within reach
       const d = Math.hypot(x - n.x, y - n.y);
@@ -1057,7 +1085,7 @@ class Room extends Phaser.Scene {
     });
     if (hot) {
       const r = this.hots[(hot as { idx: number }).idx].rect, inFront = x >= r[0] && x <= r[0] + r[2];
-      if (!best || (inFront && (best.kind === 'door' || nd >= 40))) best = hot;
+      if (!best || (inFront && (best.kind === 'door' || nd >= 40)) || (best.kind === 'npc' && nd >= 56)) best = hot;   // an object in reach beats a person who isn't right beside you
     }
     this.near = best;
     const p = $('prompt');
@@ -1109,7 +1137,8 @@ function begin() {
 }
 Menus.init({
   hold: () => { state.busy = true; },
-  start: () => { Menus.close(); state.busy = false; (document.querySelector('#game canvas') as HTMLElement | null)?.focus(); if (S.phase !== 'opening' && S.phase !== 'finalized') storyMusic(); Audio.ambience('rain', RAIN[ROOM] ?? 0.2); begin(); },
+  start: () => { Menus.close(); state.busy = !$('dlg').classList.contains('hidden');   // back into an open conversation: still held
+    (document.querySelector('#game canvas') as HTMLElement | null)?.focus(); if (S.phase !== 'opening' && S.phase !== 'finalized') storyMusic(); Audio.ambience('rain', RAIN[ROOM] ?? 0.2); begin(); },
   reset: resetCase,
   getProgress: () => ({ ...saveStory(), tutorial: state.tutorial, fox: scene?.fox?.active ? [Math.round(scene.fox.x), Math.round(scene.fox.y)] : state.fox, v: 2 }),   // mid room change the sprite is being rebuilt
   setProgress: (raw: unknown) => {
@@ -1152,6 +1181,11 @@ function devJump() {
   if (Q.has('annex')) { S.evidence.add(KEY_OF.E13); S.evidence.add(KEY_OF.E07); }
   if (Q.has('interview')) { S.evidence.add(KEY_OF.E20); S.evidence.add(KEY_OF.E21); }   // &interview (with &dead): Rowan's "Interview Alden" is ready to ask   // &annex: Rowan's "Search the annex" is ready to ask
   if (Q.has('dead')) { S.flags.add('annexAuthorized'); S.flags.add('deathFound'); S.phase = 'death'; rowanInAnnex = true; if (ROOM === 'old_records_annex') travel(ROOM, null); }   // &dead: after the annex discovery
+  if (Q.has('theory')) {                           // &theory: the final theory, with the death found and every piece of evidence in hand
+    S.flags.add('annexAuthorized'); S.flags.add('deathFound'); S.phase = 'death';
+    for (const id of Object.keys(KEY_OF)) S.evidence.add(KEY_OF[id]);
+    setTimeout(openTheory, 200);
+  }
   if (Q.has('prologue')) {                          // &prologue: play the Blackwater backstory (after a click: browsers only allow sound after one)
     state.busy = true; toast('CLICK OR PRESS ANY KEY TO PLAY THE BACKSTORY', '/ui/ui_icon_exclaim.png');
     const go = () => { removeEventListener('pointerdown', go); removeEventListener('keydown', go); setTimeout(() => prologue(() => { state.busy = false; }), 60); };
@@ -1159,7 +1193,15 @@ function devJump() {
   }
   (document.querySelector('#game canvas') as HTMLElement | null)?.focus();
 }
-const bootTick = () => { Loading.set(bootArt * 0.6 + bootRoom * 0.4); if (bootArt >= 1 && bootRoom >= 1) { Loading.hide(); setTimeout(prefetchArt, 1500); setTimeout(devJump, 300); } };
+let voicesFetched = false;
+function prefetchVoices() {                            // every recorded line, quietly, two at a time (5.8 MB in all)
+  if (voicesFetched) return; voicesFetched = true;
+  const c = (navigator as any).connection; if (c?.saveData || /(^|-)2g$/.test(c?.effectiveType ?? '')) return;
+  const urls = [...new Set(allLines().map(l => take(l.who, l.text)).filter(Boolean) as string[])];
+  let i = 0; const next = () => { if (i < urls.length) fetch(urls[i++], { priority: 'low' } as RequestInit).catch(() => {}).finally(() => setTimeout(next, 30)); };
+  next(); next();
+}
+const bootTick = () => { Loading.set(bootArt * 0.6 + bootRoom * 0.4); if (bootArt >= 1 && bootRoom >= 1) { Loading.hide(); setTimeout(prefetchArt, 1500); setTimeout(prefetchVoices, 2500); setTimeout(devJump, 300); } };
 Loading.show('LOADING THE CASE', 'case');
 // browsers that cannot run the game at all: the broken projector, before anything else
 if (!document.createElement('canvas').getContext || !((window as any).AudioContext || (window as any).webkitAudioContext)) Menus.stateScreen('broken');

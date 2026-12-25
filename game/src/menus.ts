@@ -441,6 +441,7 @@ export function controls(back: () => void, first = false) {
   const k = (...keys: string[]) => keys.map(x => `<b class="kcap${x.length > 1 ? ' w' : ''}">${x}</b>`).join('');
   const rows: [string, string][] = [
     [k('↑', '←', '↓', '→') + '<i>or</i>' + k('W', 'A', 'S', 'D'), 'WALK'],
+    [k('SHIFT') + '<i>+</i>' + k('↑', '←', '↓', '→'), 'WALK FASTER'],
     [k('E'), 'INTERACT · EXAMINE · TALK'],
     [k('SPACE') + '<i>or</i>' + k('E'), 'CONTINUE DIALOGUE'],
     [k('N') + '<i>or</i>' + k('TAB'), 'NOTEBOOK'],

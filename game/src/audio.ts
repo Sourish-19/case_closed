@@ -129,15 +129,34 @@ if (import.meta.env.DEV) (window as any).audio = { debug };   // dev server only
 // ---------------------------------------------------------------- voices
 // recorded line: plays on the voice bus, music ducks underneath; returns a stop function
 let voiceEl: HTMLAudioElement | null = null;
-export function voice(url: string, onEnd?: () => void) {
+// takes are loaded ahead of time (a conversation's lines when it starts, the rest quietly in the background), so a line's
+// voice is ready the moment its text appears; each element is wired to the voice bus once and reused
+const vcache = new Map<string, HTMLAudioElement>(), wired = new WeakSet<HTMLAudioElement>();
+export function preloadVoice(url: string | null) {
+  if (!url || vcache.has(url)) return;
+  const el = new Audio(); el.crossOrigin = 'anonymous'; el.preload = 'auto'; el.src = url; el.load();
+  vcache.set(url, el);
+}
+// resolves once a take can play through (or fails, or 8 s pass): used to load the backstory's voices with its pictures
+export function voiceReady(url: string): Promise<void> {
+  preloadVoice(url); const el = vcache.get(url)!;
+  if (el.readyState >= 4) return Promise.resolve();
+  return new Promise(ok => { const t = setTimeout(ok, 8000); const done = () => { clearTimeout(t); ok(); };
+    el.addEventListener('canplaythrough', done, { once: true }); el.addEventListener('error', done, { once: true }); });
+}
+// onStart fires when the voice is actually audible (or at once when there is no sound), so text can start with it
+export function voice(url: string, onEnd?: () => void, onStart?: () => void) {
   stopVoice();
-  if (!ctx || !S.sound) return;
-  const el = new Audio(url); el.crossOrigin = 'anonymous';
-  ctx.createMediaElementSource(el).connect(voiceBus);
+  if (!ctx || !S.sound) { onStart?.(); return; }
+  preloadVoice(url);
+  const el = vcache.get(url)!;
+  if (!wired.has(el)) { ctx.createMediaElementSource(el).connect(voiceBus); wired.add(el); }
   duckGain.gain.setTargetAtTime(0.35, ctx.currentTime, 0.12);
   ambDuck.gain.setTargetAtTime(0.6, ctx.currentTime, 0.2);
   el.onended = () => { if (voiceEl === el) { voiceEl = null; unduck(); onEnd?.(); } };
-  el.play().catch(() => {}); voiceEl = el;
+  el.onplaying = () => { el.onplaying = null; onStart?.(); };
+  el.currentTime = 0;
+  el.play().catch(() => { el.onplaying = null; onStart?.(); }); voiceEl = el;
 }
 const unduck = () => { if (ctx) { duckGain.gain.setTargetAtTime(1, ctx.currentTime, 0.35); ambDuck.gain.setTargetAtTime(1, ctx.currentTime, 0.5); } };
 export function stopVoice() { if (voiceEl) { voiceEl.pause(); voiceEl = null; unduck(); } }

@@ -289,10 +289,11 @@ html:not(.boot) #wrap{visibility:hidden}   /* nothing until the script has sized
 #present .sheet{width:round(calc(var(--s)*440px),1px);max-height:round(calc(var(--s)*236px),1px);display:flex;flex-direction:column}
 #present .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:round(calc(var(--s)*3px),1px);overflow-y:auto;padding:round(calc(var(--s)*2px),1px)}
 #present .row{display:flex;justify-content:center;margin-top:round(calc(var(--s)*5px),1px)}
-.pitem{display:flex;align-items:center;gap:round(calc(var(--s)*4px),1px);padding:round(calc(var(--s)*3px),1px);background:#efdcb8;border:round(calc(var(--s)*1px),1px) solid #b8946a;border-radius:round(calc(var(--s)*2px),1px);cursor:var(--hand);text-align:left;font:round(calc(var(--s)*6px),1px)/1.2 "Pixelify Sans",sans-serif;color:#2b1f22;outline:none}
+.pitem{display:flex;align-items:center;gap:round(calc(var(--s)*4px),1px);padding:0 round(calc(var(--s)*2px),1px);min-height:round(calc(var(--s)*18px),1px);box-sizing:border-box;border:solid;border-width:round(calc(var(--s)*6px),1px) round(calc(var(--s)*8px),1px);border-image:url(/ui/ui_btn2_parchment_default.png) 8 9 fill / round(calc(var(--s)*6px),1px) round(calc(var(--s)*8px),1px) stretch;background:none;image-rendering:pixelated;cursor:var(--hand);text-align:left;font:round(calc(var(--s)*6px),1px)/1.2 "Pixelify Sans",sans-serif;color:#2b1f22;outline:none}
 .pitem img{width:round(calc(var(--s)*14px),1px);height:round(calc(var(--s)*14px),1px);object-fit:contain;image-rendering:pixelated;flex:none}
-.pitem:hover,.pitem:focus-visible{background:#e6cb9c;border-color:#7a2a26}
-.pitem.on{background:#d9b47c;border-color:#7a2a26;box-shadow:inset 0 0 0 round(calc(var(--s)*1px),1px) #7a2a26}
+.pitem:hover,.pitem:focus-visible{border-image-source:url(/ui/ui_btn2_parchment_hover.png)}
+.pitem:active{border-image-source:url(/ui/ui_btn2_parchment_pressed.png)}
+.pitem.on{border-image-source:url(/ui/ui_btn2_parchment_selected.png)}
 #menu .mtheory{max-width:round(calc(var(--k)*300px),1px);gap:round(calc(var(--k)*4px),1px)}
 #menu .mtheory .mtitle{font-size:round(calc(var(--k)*8px),1px);line-height:1.3}
 #menu .mtopts{display:flex;flex-direction:column;gap:round(calc(var(--k)*3px),1px);align-items:center}
@@ -318,6 +319,7 @@ html:not(.boot) #wrap{visibility:hidden}   /* nothing until the script has sized
 /* Blackwater backstory (BW01-BW08) before the call: the scenes in the stone frame, narration in the game's own dialogue box */
 #prologue{position:fixed;inset:0;z-index:55;background:#0d0a10;display:grid;place-items:center}
 #prologue .pframe{--s:var(--pc);position:relative;width:round(calc(var(--pc)*480px),1px);height:round(calc(var(--pc)*270px),1px);box-sizing:content-box;border:round(calc(var(--pc)*16px),1px) solid;border-image:url(/ui/ui_frame_stone_room.png) 16 / round(calc(var(--pc)*16px),1px) stretch;image-rendering:pixelated}
+#prologue.loading .pframe{visibility:hidden}
 #prologue canvas{display:block;width:100%;height:100%;image-rendering:pixelated;transition:opacity .35s}
 #prologue canvas.fade{opacity:0}
 #prologue .pribbon{position:absolute;left:round(calc(var(--s)*8px),1px);top:round(calc(var(--s)*8px),1px);height:round(calc(var(--s)*24px),1px);padding:0 round(calc(var(--s)*6px),1px);border:solid;border-width:round(calc(var(--s)*8px),1px) round(calc(var(--s)*14px),1px);border-image:url(/ui/ui_btn2_ribbon_default.png) 9 16 fill / round(calc(var(--s)*8px),1px) round(calc(var(--s)*14px),1px) stretch;display:flex;align-items:center;font:round(calc(var(--s)*6px),1px)/1 Silkscreen,monospace;color:#f4ce82;text-shadow:0 round(calc(var(--s)*1px),1px) 0 #000a;white-space:nowrap;image-rendering:pixelated}
